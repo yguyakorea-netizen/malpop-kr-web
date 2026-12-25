@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 4,330개(설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 1,000개 + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
+<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 4,330개(설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 1,000개 + 📚 필수 단어장 1,000개(10개 언어 · 한글 발음·뜻·예문·1탭 플래시카드) + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
 <title>말팝 — 하루 1분, 10개 언어 회화</title>
 <link rel="canonical" href="https://kr.malpop.com/">
 <link rel="manifest" href="manifest.json">
@@ -403,6 +403,57 @@ body.phon-off .pat-phon{display:none !important}
 .quiz-view .mpq-brand{margin-right:auto;min-width:0;overflow:hidden}
 .quiz-view .mpq-brand-sub{flex:none}
 .quiz-view .mpq-pro-pill{margin-left:auto}
+
+/* ───────── 📚 10개 언어 필수 단어장 1,000개 (v1.7) ───────── */
+.quiz-banner.vocab-banner{background:linear-gradient(120deg,#EAF6EF 0%,#FFFFFF 62%);border-color:#BFE3D2;margin-top:8px}
+.quiz-banner.vocab-banner .qb-ico{background:var(--mint);color:var(--mint-ink)}
+.quiz-banner.vocab-banner .qb-badge{background:var(--green)}
+.quiz-banner.vocab-banner .qb-txt b{flex-wrap:wrap;white-space:normal;row-gap:2px}
+#vocabLangTabs{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+#vocabCatTabs{flex-wrap:wrap;overflow-x:visible;row-gap:5px}
+.voc-intro-ico{background:var(--mint);color:var(--mint-ink)}
+.voc-word{font-size:25px;font-weight:800;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+.voc-pinyin{margin-top:2px}
+.voc-reading{margin-top:2px}
+.voc-phon{font-size:14px;color:var(--coral-d);font-weight:800;margin-top:4px}
+.voc-card .voc-ko{font-size:13.5px;font-weight:700;color:var(--ink-2);margin-top:4px}
+.voc-ex{margin-top:9px;background:var(--bg-2);border-radius:12px;padding:8px 10px}
+.voc-ex-text{font-size:14px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.voc-ex-ko{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+.voc-card.locked .voc-word,.voc-card.locked .voc-pinyin,.voc-card.locked .voc-reading,.voc-card.locked .voc-phon,.voc-card.locked .voc-ko,.voc-card.locked .voc-ex{filter:blur(5.5px);opacity:.5;user-select:none}
+.voc-actions .act.listen{flex:none;padding:0 16px}
+.voc-state-card{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:22px;padding:30px 16px;margin-top:10px;color:var(--ink-2);font-size:12.5px;box-shadow:var(--shadow)}
+.voc-state-card b{font-size:15px;font-weight:800;color:var(--ink)}
+.voc-state-ico{font-size:30px;line-height:1}
+.voc-state-card .more-btn{margin-top:8px}
+/* 🃏 플래시카드 */
+.voc-flash-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 2px 0}
+.voc-flash{position:relative;width:100%;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;background:linear-gradient(170deg,#FFFDF8 0%,#FFFFFF 60%);border:1.5px solid var(--line);border-radius:26px;padding:34px 18px 22px;box-shadow:var(--shadow);cursor:pointer;user-select:none;transition:transform .12s ease,border-color .12s ease;animation:vocPop .18s ease both}
+.voc-flash:active{transform:scale(.99)}
+@keyframes vocPop{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:none}}
+.voc-flash.flipped{border-color:var(--coral-line);background:linear-gradient(170deg,#FFF7F2 0%,#FFFFFF 60%)}
+.voc-flash-hint{position:absolute;top:11px;left:0;right:0;font-size:11px;font-weight:700;color:var(--ink-3)}
+.voc-flash-face{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.voc-flash-side{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--ink-3);background:var(--bg-2);padding:3px 9px;border-radius:999px}
+.voc-flash:not(.flipped) .voc-flash-back{display:none}
+.voc-flash.flipped .voc-flash-front{display:none}
+.voc-flash-word{font-size:31px;line-height:1.25;margin-top:4px}
+.voc-flash-phon{font-size:19px;margin-top:2px}
+.voc-flash-ko{font-size:18px;font-weight:800;line-height:1.35;color:var(--ink);margin-top:2px}
+.voc-flash-ex{width:100%;text-align:left;margin-top:8px}
+.voc-flash-listen{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#FFF4E8;font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:8px}
+.voc-flash-listen.playing{background:var(--coral-cta)}
+.voc-flash-ex-listen{margin-top:10px}
+.voc-flash-nav{display:flex;gap:8px}
+.voc-flash-nav button{flex:1;height:46px;border-radius:14px;font-weight:800;font-size:13.5px}
+.voc-flash-nav .voc-flip-nav{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
+.voc-flash-nav .voc-flip-nav:disabled{opacity:.4;box-shadow:none}
+.voc-flash-nav .voc-flip-main{background:var(--coral-soft);border:1px solid var(--coral-line);color:var(--coral-d)}
+.voc-flash-tip{font-size:11.5px;color:var(--ink-3);font-weight:600;text-align:center;line-height:1.45;margin:0 4px 4px}
+.voc-flash-locked{cursor:pointer;border-style:dashed;border-color:var(--sand-line);background:linear-gradient(170deg,#FFF9EC 0%,#FFFFFF 60%);gap:6px}
+.voc-flash-locked b{font-size:16px;font-weight:800;color:var(--ink)}
+.voc-flash-locked p{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.voc-flash-pro-btn{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:var(--coral-cta);color:#fff;font-weight:800;font-size:13.5px;margin-top:6px}
 /* ───────── Web preview banner + footer (standalone site kr.malpop.com) ───────── */
 .webpreview-bar{display:flex;align-items:center;gap:8px;background:var(--ink);color:#FFF4E8;padding:8px 14px;font-size:11.5px;font-weight:700;line-height:1.3}
 .webpreview-bar .wp-back{color:#FFB4A5;text-decoration:none;font-weight:800;white-space:nowrap;flex:none}
@@ -516,6 +567,12 @@ body.phon-off .pat-phon{display:none !important}
   .quiz-view .mpq-badge-note{font-size:11.5px}
   .quiz-view .mpq-toast{bottom:28px}
 }
+
+/* ───────── PC 와이드 — 📚 v1.7 필수 단어장 화면 정렬 (≥900px) ───────── */
+@media (min-width:900px){
+  #vocabScroll>.voc-state-card{grid-column:1 / -1}
+  #vocabScroll>.voc-flash-meta,#vocabScroll>.voc-flash,#vocabScroll>.voc-flash-nav,#vocabScroll>.voc-flash-tip{grid-column:1 / -1;justify-self:center;width:100%;max-width:620px}
+}
 </style>
 <link rel="stylesheet" href="quiz.css">
 </head>
@@ -557,6 +614,15 @@ body.phon-off .pat-phon{display:none !important}
       <span class="qb-txt">
         <b>오늘의 1분 퀴즈 <span class="qb-badge">데일리 5문제</span></b>
         <small id="quizBannerSub">70문제 중 오늘의 5문제 · 1분이면 끝</small>
+      </span>
+      <span class="qb-go" aria-hidden="true">›</span>
+    </button>
+
+    <button class="quiz-banner vocab-banner" id="vocabBanner" type="button" aria-label="10개 언어 필수 단어장 1,000개 열기">
+      <span class="qb-ico" aria-hidden="true">📚</span>
+      <span class="qb-txt">
+        <b>필수 단어장 1,000개 <span class="qb-badge">10개 언어</span></b>
+        <small id="vocabBannerSub">50개 무료 · 950개 Pro · 1탭 플래시카드</small>
       </span>
       <span class="qb-go" aria-hidden="true">›</span>
     </button>
@@ -738,6 +804,22 @@ body.phon-off .pat-phon{display:none !important}
     <div class="pack-scroll" id="patScroll"></div>
   </section>
 
+  <!-- ════════ 📚 10개 언어 필수 단어장 1,000개 (v1.7) ════════ -->
+  <section id="viewVocab" class="pack vocab-view" hidden aria-label="10개 언어 필수 단어장 1,000개">
+    <header class="pack-top">
+      <button class="icon-btn" id="vocabBackBtn" aria-label="뒤로">←</button>
+      <div class="chat-title"><b>📚 필수 단어장 1,000개</b><span id="vocabSubtitle">MalPop · 10개 언어 × 100개 필수 단어 1,000개</span></div>
+      <span class="free-chip" id="vocabFreeChip">무료 50개</span>
+    </header>
+    <div class="modetabs" id="vocabModeTabs" role="tablist" aria-label="학습 모드">
+      <button type="button" class="mode-tab on" data-vmode="card" role="tab" aria-selected="true">📇 단어 카드</button>
+      <button type="button" class="mode-tab" data-vmode="flash" role="tab" aria-selected="false">🃏 플래시카드</button>
+    </div>
+    <div class="ctabs" id="vocabLangTabs" role="tablist" aria-label="언어 선택"></div>
+    <div class="mtabs" id="vocabCatTabs" role="tablist" aria-label="주제 필터"></div>
+    <div class="pack-scroll" id="vocabScroll"></div>
+  </section>
+
   <!-- ════════ 🔖 저장한 표현 (v1.1 — 노트 탭 대체) ════════ -->
   <section id="viewSaved" class="saved" hidden aria-label="저장한 표현">
     <header class="chat-top">
@@ -856,11 +938,12 @@ body.phon-off .pat-phon{display:none !important}
       </div>
       <span class="pro-tag">★ MALPOP PRO</span>
       <h2 id="pwTitle">오늘 1분이, 매일의 회화 습관이 돼요</h2>
-      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 1,000개 · 오늘의 1분 퀴즈 · 광고 제거</p>
+      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 1,000개 · 필수 단어 1,000개 · 오늘의 1분 퀴즈 · 광고 제거</p>
       <ul class="feat">
         <li><span class="ck">✓</span><span>무제한 대화<small>하루 3회 제한 없이, 10가지 상황을 하고 싶을 때마다</small></span></li>
         <li><span class="ck">🔥</span><span><span id="packFeatTitle">10개 언어 4,330문장 전체</span><small id="packFeatSub">영·중·일 3,000 + 스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 1,330문장(설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기</small></span></li>
         <li><span class="ck">🎯</span><span>핵심 패턴 1,000개 전체<small>10개 언어 각 100개씩 · 총 1,000개 핵심 패턴 전부 열람</small></span></li>
+        <li><span class="ck">📚</span><span>필수 단어장 1,000개 전체<small>10개 언어 × 100개 필수 단어 · 한글 발음·뜻·예문 · 1탭 플래시카드</small></span></li>
         <li><span class="ck">🎮</span><span>오늘의 1분 퀴즈 다시 도전<small>Pro는 오늘 문제를 뺀 새 5문제로 한 번 더 · 데일리 5문제는 무료</small></span></li>
         <li><span class="ck">🔁</span><span>3회 반복 학습 무제한<small>1.0x → 0.75x → 따라 말하기, 모든 패턴에서</small></span></li>
         <li><span class="ck">✓</span><span>광고 제거<small>배너 광고 없이 1분에 집중해요</small></span></li>
@@ -1344,13 +1427,14 @@ function toast(msg) {
 function hideAllViews() {
   el.viewChat.hidden = true;
   el.viewHome.hidden = true;
-  ['viewPack', 'viewPatterns', 'viewSaved', 'viewQuiz'].forEach((id) => {
+  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz'].forEach((id) => {
     const n = document.getElementById(id); if (n) n.hidden = true;
   });
 }
 function showHome() {
   stopTimer(); stopSpeech(); stopListening();
   if (typeof stopPackRec === 'function') { try { stopPackRec(); } catch (e) {} }
+  if (typeof hideVocab === 'function') { try { hideVocab(); } catch (e) {} }
   const rep = document.getElementById('repeatModal');
   if (rep && !rep.hidden && window.__malpopPatterns) { try { window.__malpopPatterns.closeRepeat(); } catch (e) {} }
   hideAllViews();
@@ -1716,9 +1800,13 @@ function openPaywall(reason) {
     $('#pwTitle').textContent = '오늘의 1분 퀴즈, Pro로 한 번 더!';
     sub.textContent = '오늘 문제를 뺀 새 5문제로 다시 도전 + 10개 언어 4,330문장 · 핵심 패턴 1,000개 전체 + 광고 제거';
     $('#pwCta').textContent = '7일 무료로 시작하기';
+  } else if (pwReason === 'vocab') {
+    $('#pwTitle').textContent = '필수 단어 1,000개, 전부 열어볼까요?';
+    sub.textContent = '10개 언어 × 100개 필수 단어 · 한글 발음·뜻·예문 · 1탭 플래시카드 — 50개 무료, 950개 Pro';
+    $('#pwCta').textContent = '7일 무료로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
-    sub.textContent = '무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 1,000개 · 오늘의 1분 퀴즈 · 광고 제거';
+    sub.textContent = '무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 1,000개 · 필수 단어 1,000개 · 오늘의 1분 퀴즈 · 광고 제거';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   }
   updatePwFine();
@@ -1738,6 +1826,7 @@ $('#scenarioGrid').addEventListener('click', (e) => {
 });
 $('#homeProBtn').addEventListener('click', () => openPaywall('pro'));
 $('#quizBanner').addEventListener('click', () => showQuiz());
+$('#vocabBanner').addEventListener('click', () => { if (window.__malpopVocab) window.__malpopVocab.openVocab(); });
 $('#quizBackBtn').addEventListener('click', () => showHome());
 $('#backBtn').addEventListener('click', () => { state.endedShown = false; showHome(); });
 $('#micBtn').addEventListener('click', () => { if (listening) stopListening(); else startListening(); });
@@ -1782,7 +1871,7 @@ function wireBackButton() {
       if (rep && !rep.hidden && window.__malpopPatterns) { window.__malpopPatterns.closeRepeat(); return; }
       if (!el.paywall.hidden) { closePaywall(); return; }
       if (!el.viewChat.hidden) { state.endedShown = false; showHome(); return; }
-      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewQuiz'];
+      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz'];
       for (let i = 0; i < ids.length; i++) {
         const n = document.getElementById(ids[i]);
         if (n && !n.hidden) { showHome(); return; }
@@ -1865,6 +1954,7 @@ wireBackButton();
 <script src="saved.js"></script>
 <script src="smalltalk.js"></script>
 <script src="patterns-ui.js"></script>
+<script src="vocab-ui.js"></script>
 <script>
 /* 🎮 오늘의 1분 퀴즈 (v1.5) — 퀴즈 엔진보다 먼저 옵션 선언.
    · Pro 상태: Google Play Billing 연결 전까지 항상 false (window.APP_IS_PRO) */

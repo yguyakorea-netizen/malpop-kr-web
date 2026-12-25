@@ -81,7 +81,7 @@ function renderSaved() {
   if (!savedItems.length) {
     const empty = document.createElement('div');
     empty.className = 'saved-empty';
-    empty.innerHTML = '<b>아직 저장한 표현이 없어요</b>스몰톡·패턴 카드의 ☆를 누르면<br>여기에 차곡차곡 모여요.';
+    empty.innerHTML = '<b>아직 저장한 표현이 없어요</b>스몰톡·패턴·단어 카드의 ☆를 누르면<br>여기에 차곡차곡 모여요.';
     list.appendChild(empty);
     return;
   }
@@ -91,7 +91,7 @@ function renderSaved() {
     const top = document.createElement('div');
     top.className = 'lc-top';
     top.innerHTML = '<span class="lc-tag">' + escSaved((it.flag || '') + ' ' + (it.langName || '')) + '</span>' +
-      '<span class="lc-mood m1">' + escSaved(it.type === 'pattern' ? '🎯 패턴' : '🔥 ' + (it.tag || '스몰톡')) + '</span>';
+      '<span class="lc-mood m1">' + escSaved(it.type === 'pattern' ? '🎯 패턴' : (it.type === 'vocab' ? '📚 단어' : '🔥 ' + (it.tag || '스몰톡'))) + '</span>';
     card.appendChild(top);
     const main = document.createElement('p');
     main.className = 'saved-main';
@@ -146,7 +146,7 @@ function openSaved() {
   if (typeof stopSpeech === 'function') stopSpeech();
   if (typeof stopListening === 'function') stopListening();
   if (typeof stopPackRec === 'function') { try { stopPackRec(); } catch (e) {} }
-  ['viewHome', 'viewChat', 'viewPack', 'viewPatterns'].forEach((id) => {
+  ['viewHome', 'viewChat', 'viewPack', 'viewPatterns', 'viewVocab', 'viewQuiz'].forEach((id) => {
     const n = document.getElementById(id); if (n) n.hidden = true;
   });
   savedView.hidden = false;
