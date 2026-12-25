@@ -1,7 +1,7 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 🎯 핵심 패턴 510개 · 🔁 3회 반복 학습 · 🔤 쉬운 한글 발음 토글 · v1.4
+   말팝 MalPop — 🎯 핵심 패턴 1,000개 · 🔁 3회 반복 학습 · 🔤 쉬운 한글 발음 토글 · v1.6
    · 데이터: patterns-{en,zh,ja,es,vi,th,fr,de,id,pt}.js (window.MALPOP_PATTERNS)
-   · 영어·중국어·일본어 각 100개 + 스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 각 30개 = 510개 (10개 주제)
+   · 10개 언어 각 100개(10개 주제 × 10개) = 1,000개 · 예문 2,000개 · 0 중복
    · 언어별 앞 3개 무료 체험 / 나머지 Pro 잠금 → 탭하면 기존 페이월
    · 3회 반복: ① 1.0x 듣기 → ② 0.75x 느리게 → ③ 따라 말하기 (SpeechRecognition, 미지원·실패 시 “말했어요! 다음”)
    · 발음 표기 토글: phonetic_ko(쉬운 한글 발음)를 카드·모달에서 즉시 ON/OFF
@@ -9,6 +9,7 @@
    · v1.1: 카드 30장씩 '더 보기' 분할 렌더, ☆ 저장(찜) 버튼, 가짜 무음 대기 제거
    · v1.2: 신규 4개 언어(es·vi·th·fr) 패턴 30개씩 추가, 7개 언어 탭
    · v1.4: de(독일어)·id(인도네시아어)·pt(포르투갈어 PT-BR) 패턴 30개씩 추가 → 10개 언어 510개
+   · v1.6: 확장 7개 언어(es·vi·th·fr·de·id·pt) 핵심 패턴 30 → 100개씩 확장 → 10개 언어 각 100개 = 1,000개 (예문 2,000개)
    · 로드 순서: data-*.js → patterns-*.js → saved.js → smalltalk.js → 이 파일
    ═════════════════════════════════════════════════════════════ */
 'use strict';
@@ -80,7 +81,7 @@ function refreshPatternLabels() {
   const t = patTotals();
   const set = (id, text) => { const n = document.getElementById(id); if (n) n.textContent = text; };
   set('patternCount', fmtCount(t.items) + '개 패턴');
-  set('patSubtitle', 'MalPop · 핵심 패턴 ' + t.items + '개, 3회 반복');
+  set('patSubtitle', 'MalPop · 핵심 패턴 ' + fmtCount(t.items) + '개, 3회 반복');
   set('patFreeChip', '무료 ' + t.free + '개');
 }
 
@@ -209,7 +210,7 @@ function appendPatCards() {
   }
 }
 
-/* ── 패턴 300 뷰 렌더 ── */
+/* ── 패턴 1,000 뷰 렌더 ── */
 function renderPatterns() {
   const L = patLang();
   const items = patList(L.id);
@@ -276,7 +277,7 @@ function renderPatterns() {
       '<span class="pat-intro-ico">🎯</span>' +
       '<div class="pack-intro-txt">' +
         '<b>핵심 말하기 패턴 ' + items.length + '개 · ' + L.flag + ' ' + escHtml(L.name) + '</b>' +
-        '<span class="tutor-tag">하나만 외우면 열 문장이 술술 — 영·중·일 100개씩 + 확장 7개 언어 30개씩</span>' +
+        '<span class="tutor-tag">하나만 외우면 열 문장이 술술 — 10개 언어 각 100개씩 · 총 1,000개</span>' +
       '</div>' +
       '<span class="pack-intro-cnt">' + (patCat === '전체'
         ? items.length + '개 중 ' + freeCount + '개 무료'
@@ -291,8 +292,8 @@ function renderPatterns() {
   cta.className = 'pack-cta';
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
-    '<h3>핵심 패턴 ' + t.items + '개, 전부 열어볼까요?</h3>' +
-    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 3개씩 무료 체험 ' + t.free + '개<br>Pro는 핵심 패턴 ' + t.items + '개와 3회 반복 학습 무제한, 스몰톡 ' + (stTotal ? fmtCount(stTotal) + '문장' : '4,330문장') + '까지</p>' +
+    '<h3>핵심 패턴 ' + fmtCount(t.items) + '개, 전부 열어볼까요?</h3>' +
+    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 3개씩 무료 체험 ' + t.free + '개<br>Pro는 핵심 패턴 ' + fmtCount(t.items) + '개와 3회 반복 학습 무제한, 스몰톡 ' + (stTotal ? fmtCount(stTotal) + '문장' : '4,330문장') + '까지</p>' +
     '<button type="button" id="patCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
   cta.querySelector('#patCtaBtn').addEventListener('click', () => openPaywall('pattern'));

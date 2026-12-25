@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 4,330개(설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 510개 + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
+<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 4,330개(설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 1,000개 + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
 <title>말팝 — 하루 1분, 10개 언어 회화</title>
 <link rel="canonical" href="https://kr.malpop.com/">
 <link rel="manifest" href="manifest.json">
@@ -252,6 +252,9 @@ body.admob-on .toast{bottom:148px}
 .mtab{flex:none;display:inline-flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .mtab.on{background:var(--coral-soft);border-color:var(--coral-line);color:var(--coral-d)}
 .mtab .mt-n{font-size:10.5px;font-weight:800;opacity:.65}
+/* v1.6: 핵심 패턴 언어·주제 칩 — 오른쪽 잘림 없이 줄바꿈 */
+#patLangTabs{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+#patCatTabs{flex-wrap:wrap;overflow-x:visible;row-gap:5px}
 .pack-scroll{flex:1;overflow-y:auto;padding:0 14px 26px;display:flex;flex-direction:column;gap:10px}
 .pack-intro{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 12px;box-shadow:var(--shadow);margin:2px 0 1px}
 .pack-intro-top{display:flex;align-items:center;gap:10px}
@@ -639,12 +642,12 @@ body.phon-off .pat-phon{display:none !important}
         </span>
         <span class="go">›</span>
       </button>
-      <button class="sc sc-wide pat-wide" data-id="patterns" aria-label="핵심 패턴 510개 열기">
+      <button class="sc sc-wide pat-wide" data-id="patterns" aria-label="핵심 패턴 1,000개 열기">
         <span class="ico">🎯</span>
         <span class="wide-txt">
-          <span class="t">핵심 패턴 510개 <span class="badge sky">3회 반복</span></span>
+          <span class="t">핵심 패턴 1,000개 <span class="badge sky">3회 반복</span></span>
           <span class="d">하나만 외우면 열 문장이 나와요 — 🇺🇸🇨🇳🇯🇵🇪🇸🇻🇳🇹🇭🇫🇷🇩🇪🇮🇩🇵🇹</span>
-          <span class="m"><span id="patternCount">510개 패턴</span><span class="dot"></span><span>1.0x → 0.75x → 따라 말하기</span></span>
+          <span class="m"><span id="patternCount">1,000개 패턴</span><span class="dot"></span><span>1.0x → 0.75x → 따라 말하기</span></span>
         </span>
         <span class="go">›</span>
       </button>
@@ -707,7 +710,7 @@ body.phon-off .pat-phon{display:none !important}
     </header>
     <div class="modetabs" id="packModeTabs" role="tablist" aria-label="학습 모드">
       <button type="button" class="mode-tab on" data-mode="pack" role="tab" aria-selected="true">🔥 상황 4,330</button>
-      <button type="button" class="mode-tab" data-mode="patterns" role="tab" aria-selected="false">🎯 핵심 패턴 510</button>
+      <button type="button" class="mode-tab" data-mode="patterns" role="tab" aria-selected="false">🎯 핵심 패턴 1,000</button>
     </div>
     <div class="ctabs" id="ctabs" role="tablist" aria-label="언어 선택"></div>
     <div class="ttabs" id="tutorTabs" role="tablist" aria-label="튜터 선택"></div>
@@ -715,16 +718,16 @@ body.phon-off .pat-phon{display:none !important}
     <div class="pack-scroll" id="packScroll"></div>
   </section>
 
-  <!-- ════════ PATTERNS 510 ════════ -->
-  <section id="viewPatterns" class="pack" hidden aria-label="핵심 패턴 510">
+  <!-- ════════ PATTERNS 1,000 ════════ -->
+  <section id="viewPatterns" class="pack" hidden aria-label="핵심 패턴 1,000">
     <header class="pack-top">
       <button class="icon-btn" id="patBackBtn" aria-label="뒤로">←</button>
-      <div class="chat-title"><b>🎯 핵심 패턴 510</b><span id="patSubtitle">MalPop · 핵심 패턴 510개, 3회 반복</span></div>
+      <div class="chat-title"><b>🎯 핵심 패턴 1,000</b><span id="patSubtitle">MalPop · 핵심 패턴 1,000개, 3회 반복</span></div>
       <span class="free-chip" id="patFreeChip">무료 30개</span>
     </header>
     <div class="modetabs" id="patModeTabs" role="tablist" aria-label="학습 모드">
       <button type="button" class="mode-tab" data-mode="pack" role="tab" aria-selected="false">🔥 상황 4,330</button>
-      <button type="button" class="mode-tab on" data-mode="patterns" role="tab" aria-selected="true">🎯 핵심 패턴 510</button>
+      <button type="button" class="mode-tab on" data-mode="patterns" role="tab" aria-selected="true">🎯 핵심 패턴 1,000</button>
     </div>
     <div class="ctabs" id="patLangTabs" role="tablist" aria-label="언어 선택"></div>
     <div class="mtabs" id="patCatTabs" role="tablist" aria-label="주제 필터"></div>
@@ -853,11 +856,11 @@ body.phon-off .pat-phon{display:none !important}
       </div>
       <span class="pro-tag">★ MALPOP PRO</span>
       <h2 id="pwTitle">오늘 1분이, 매일의 회화 습관이 돼요</h2>
-      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 510개 · 오늘의 1분 퀴즈 · 광고 제거</p>
+      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 1,000개 · 오늘의 1분 퀴즈 · 광고 제거</p>
       <ul class="feat">
         <li><span class="ck">✓</span><span>무제한 대화<small>하루 3회 제한 없이, 10가지 상황을 하고 싶을 때마다</small></span></li>
         <li><span class="ck">🔥</span><span><span id="packFeatTitle">10개 언어 4,330문장 전체</span><small id="packFeatSub">영·중·일 3,000 + 스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 1,330문장(설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기</small></span></li>
-        <li><span class="ck">🎯</span><span>핵심 패턴 510개 전체<small>영·중·일 300 + 확장 7개 언어 210 핵심 패턴 전부 열람</small></span></li>
+        <li><span class="ck">🎯</span><span>핵심 패턴 1,000개 전체<small>10개 언어 각 100개씩 · 총 1,000개 핵심 패턴 전부 열람</small></span></li>
         <li><span class="ck">🎮</span><span>오늘의 1분 퀴즈 다시 도전<small>Pro는 오늘 문제를 뺀 새 5문제로 한 번 더 · 데일리 5문제는 무료</small></span></li>
         <li><span class="ck">🔁</span><span>3회 반복 학습 무제한<small>1.0x → 0.75x → 따라 말하기, 모든 패턴에서</small></span></li>
         <li><span class="ck">✓</span><span>광고 제거<small>배너 광고 없이 1분에 집중해요</small></span></li>
@@ -1703,19 +1706,19 @@ function openPaywall(reason) {
     const list = (window.__malpop && window.__malpop.SMALLTALK) || [];
     const total = list.reduce((n, c) => n + c.lines.length, 0) || 4330;
     $('#pwTitle').textContent = '스몰톡 멘트 ' + total.toLocaleString('ko-KR') + '개, 전부 열어볼까요?';
-    sub.textContent = '10개 언어 스몰톡·상황멘트 4,330문장 + 핵심 패턴 510개 + 무제한 대화';
+    sub.textContent = '10개 언어 스몰톡·상황멘트 4,330문장 + 핵심 패턴 1,000개 + 무제한 대화';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   } else if (pwReason === 'pattern') {
-    $('#pwTitle').textContent = '핵심 패턴 510개, 전부 열어볼까요?';
-    sub.textContent = '영·중·일 300 + 스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 210 핵심 패턴 510개 + 3회 반복 학습 무제한 + 4,330문장 전체';
+    $('#pwTitle').textContent = '핵심 패턴 1,000개, 전부 열어볼까요?';
+    sub.textContent = '10개 언어 각 100개씩 · 총 1,000개 핵심 패턴 + 3회 반복 학습 무제한 + 4,330문장 전체';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   } else if (pwReason === 'quiz') {
     $('#pwTitle').textContent = '오늘의 1분 퀴즈, Pro로 한 번 더!';
-    sub.textContent = '오늘 문제를 뺀 새 5문제로 다시 도전 + 10개 언어 4,330문장 · 핵심 패턴 510개 전체 + 광고 제거';
+    sub.textContent = '오늘 문제를 뺀 새 5문제로 다시 도전 + 10개 언어 4,330문장 · 핵심 패턴 1,000개 전체 + 광고 제거';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
-    sub.textContent = '무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 510개 · 오늘의 1분 퀴즈 · 광고 제거';
+    sub.textContent = '무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 1,000개 · 오늘의 1분 퀴즈 · 광고 제거';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   }
   updatePwFine();
