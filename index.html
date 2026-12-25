@@ -391,6 +391,75 @@ body.phon-off .pat-phon{display:none !important}
 .webpreview-foot{margin:14px 2px 0;text-align:center;font-size:11.5px;line-height:1.65;color:var(--ink-3)}
 .webpreview-foot a{color:var(--ink-2);font-weight:700;text-decoration:none}
 .webpreview-foot a:hover{text-decoration:underline}
+/* ───────── PC 와이드 화면 (v1.5 · ≥900px) — 모바일(≤899px)은 기존 그대로 ───────── */
+.home-top,.wide-grid{display:contents}
+@media (min-width:900px){
+  body{background:#F4ECDD}
+  .app{max-width:1080px;box-shadow:0 0 80px -40px rgba(21,36,63,.4)}
+  .webpreview-bar{padding:10px 36px;font-size:12.5px}
+  .home{padding:8px 36px calc(var(--nav-h) + 40px)}
+  .top{padding:12px 0 10px}
+  .brand{font-size:20px}
+  .brand .logo-img{width:38px;height:38px;border-radius:12px}
+  .home-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  .hero{padding:18px 22px;border-radius:28px}
+  .avatar-big{width:104px;height:104px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:14px;margin-top:6px}
+  .streak{font-size:12.5px;margin-bottom:8px}
+  .meter{margin-top:0;padding:16px 20px;border-radius:24px;display:flex;flex-direction:column;justify-content:center}
+  .meter-top span{font-size:14px}
+  .meter-top b{font-size:15px}
+  .segs{margin-top:11px;gap:8px}
+  .segs i{height:9px}
+  .meter small{font-size:12px;margin-top:9px}
+  .sec-head{margin:22px 2px 12px}
+  .sec-head h2{font-size:18px}
+  .sec-head span{font-size:12.5px}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .sc{min-height:140px;padding:16px 16px 14px;border-radius:22px}
+  .sc .ico{width:44px;height:44px;border-radius:14px;font-size:24px;margin-bottom:12px}
+  .sc .t{font-size:16.5px}
+  .sc .d{font-size:12.5px}
+  .sc .m{font-size:11.5px;margin-top:10px}
+  .wide-grid{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .sc-wide{grid-column:auto;flex-direction:column;align-items:flex-start;gap:0;padding:16px 16px 14px;border-radius:22px}
+  .sc-wide .ico{width:46px;height:46px;font-size:24px;margin-bottom:12px}
+  .sc-wide .wide-txt{flex:1;width:100%}
+  .sc-wide .t{font-size:15.5px}
+  .sc-wide .d{font-size:12px;margin-top:5px;flex:1}
+  .sc-wide .m{margin-top:10px;font-size:11px}
+  .sc-wide .go{position:absolute;right:14px;top:12px;font-size:24px}
+  .tip{margin-top:14px;padding:12px 16px;border-radius:20px}
+  .tip p{font-size:13px}
+  .webpreview-foot{margin-top:22px;font-size:12px}
+  .nav-in{max-width:1080px;padding:0 20px;gap:6px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:18px 18px 0 0}
+  .nav button{font-size:12px}
+  .nav button .ni{font-size:20px}
+  /* 내부 화면(대화·스몰톡·패턴·저장)도 같은 폭으로 */
+  .chat{max-width:1080px}
+  .chat-top{padding:14px 36px 10px}
+  .chat-scroll{padding:4px 36px 14px}
+  .composer{padding:10px 36px 14px}
+  .bubble{max-width:62%}
+  .fix{max-width:560px}
+  .pack{max-width:1080px}
+  .pack-top{padding:14px 36px 8px}
+  .modetabs{margin:0 36px 10px}
+  .ctabs{padding:4px 36px 10px}
+  .ttabs{padding:0 36px 8px}
+  .mtabs{padding:0 36px 8px}
+  .pat-tools{padding:0 36px 10px}
+  .pack-scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;padding:0 36px 30px}
+  .pack-scroll>.pack-intro,.pack-scroll>.pack-cta,.pack-scroll>.more-btn{grid-column:1 / -1}
+  .saved{max-width:1080px;padding:8px 36px 40px}
+  .saved-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .saved-empty{grid-column:1 / -1}
+}
+@media (min-width:900px) and (max-width:1023px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid>.sc:nth-child(9),.grid>.sc:nth-child(10){grid-column:span 2}
+}
 </style>
 </head>
 <body>
@@ -398,7 +467,7 @@ body.phon-off .pat-phon{display:none !important}
 
   <!-- Web preview banner — standalone site (kr.malpop.com) -->
   <div class="webpreview-bar" role="note">
-    <a class="wp-back" href="https://malpop.com/">← MalPop</a>
+    <a class="wp-back" href="https://kr.malpop.com/">← 말팝 홈</a>
     <span class="wp-txt">웹 미리보기 — Google Play 클로즈드 베타 곧 출시</span>
   </div>
 
@@ -409,6 +478,7 @@ body.phon-off .pat-phon{display:none !important}
       <button class="pro-pill" id="homeProBtn">Pro <i>·</i> 월 9,900원</button>
     </header>
 
+    <div class="home-top">
     <div class="hero">
       <div class="avatar-big"><img src="assets/malpop-tutor-emily.webp" alt="1분 회화 파트너 에밀리" width="92" height="92"><span class="live"></span></div>
       <div class="hero-txt">
@@ -422,6 +492,7 @@ body.phon-off .pat-phon{display:none !important}
       <div class="meter-top"><span>오늘 무료</span><b><em id="remainTxt">0 / 3회</em> 사용</b></div>
       <div class="segs" id="segs" aria-hidden="true"><i></i><i></i><i></i></div>
       <small>하루 3회 무료 · 매일 자정에 새로 채워져요</small>
+    </div>
     </div>
 
     <div class="sec-head"><h2>오늘 말할 상황</h2><span>1분 실전 대화 10종 · 매일 1분</span></div>
@@ -486,6 +557,7 @@ body.phon-off .pat-phon{display:none !important}
         <span class="d">테이블 예약 · 시간 변경<br>이름 확인 · 마무리</span>
         <span class="m"><span>1분</span><span class="dot"></span><span>초급</span></span>
       </button>
+      <div class="wide-grid">
       <button class="sc sc-wide" data-id="smalltalk" aria-label="해외 스몰톡·작업멘트 열기">
         <span class="ico">🔥</span>
         <span class="wide-txt">
@@ -513,6 +585,7 @@ body.phon-off .pat-phon{display:none !important}
         </span>
         <span class="go">›</span>
       </button>
+      </div>
     </div>
 
     <div class="tip">
@@ -522,7 +595,7 @@ body.phon-off .pat-phon{display:none !important}
     </div>
 
     <p class="webpreview-foot">
-      <a href="privacy.html">개인정보처리방침</a> · <a href="mailto:onviatrading365@gmail.com">onviatrading365@gmail.com</a>
+      <a href="privacy.html">개인정보처리방침</a> · <a href="mailto:onviatrading365@gmail.com">onviatrading365@gmail.com</a> · <a href="https://malpop.com/">malpop.com</a>
     </p>
 
     <nav class="nav" aria-label="하단 메뉴">

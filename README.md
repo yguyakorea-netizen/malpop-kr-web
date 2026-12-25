@@ -5,7 +5,8 @@
 - 버전: **말팝 v1.4.0** (`onvia-play-apps/malpop/www/` 커밋 `78ab978`) 기반
 - 학습 언어 10개: EN · 中文 · 日本語 · ES · VI · TH · FR · DE · ID · PT-BR
 - 콘텐츠: 스몰톡·상황멘트 **4,330**문장(그중 설렘·플러팅 100개씩 **1,000**개) · 핵심 패턴 **510**개(예문 1,020) · 1분 실전 대화 **10**종 · AI 튜터 **13**명
-- 웹 기능: 무료 체험용 내장 MP3 23개(`assets/audio/free/`), `tts.js` v1.3 MP3-first 로직 + v1.4의 de-DE/id-ID/pt-BR 지원 병합, `← MalPop` 상단 미리보기 바(https://malpop.com/), `translate="no"` 보호, 푸터 `onviatrading365@gmail.com`
+- 웹 기능: 무료 체험용 내장 MP3 23개(`assets/audio/free/`), `tts.js` v1.3 MP3-first 로직 + v1.4의 de-DE/id-ID/pt-BR 지원 병합, `← 말팝 홈` 상단 바(https://kr.malpop.com/ 자체 홈), `translate="no"` 보호, 푸터 `onviatrading365@gmail.com` · `malpop.com` 링크
+- PC 와이드 레이아웃(v1.5): `≥900px`에서 `max-width: 1080px` · 상황 카드 5열(900~1023px은 4열) · 와이드 바로가기 3열 · 스몰톡·패턴 2열 · 하단 내비 1080px. 모바일(≤899px)은 기존 2열 그대로
 - 상위 허브: https://malpop.com/
 - 개인정보처리방침: https://kr.malpop.com/privacy.html
 
