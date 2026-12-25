@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 4,330개(설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 510개.">
+<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 4,330개(설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 510개 + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
 <title>말팝 — 하루 1분, 10개 언어 회화</title>
 <link rel="canonical" href="https://kr.malpop.com/">
 <link rel="manifest" href="manifest.json">
@@ -105,8 +105,8 @@ img{max-width:100%}
 .sc-wide .go{flex:none;font-size:22px;color:var(--ink-3);font-weight:700}
 
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
-.nav-in{pointer-events:auto;width:100%;max-width:480px;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
-.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.nav-in{pointer-events:auto;width:100%;max-width:480px;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:0 2px;font-size:10.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
 .nav button .ni{font-size:18px;line-height:1}
 .nav button.on{color:var(--coral-d)}
 
@@ -383,6 +383,23 @@ body.phon-off .pat-phon{display:none !important}
 .saved-card .saved-main{font-size:16.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
 .saved-card .saved-sub{font-size:12.5px;color:var(--coral-d);font-weight:700;margin-top:2px}
 .saved-card .act.remove{flex:none;padding:0 14px;background:var(--bg-2);color:var(--ink-2)}
+
+/* ───────── 🎮 오늘의 1분 퀴즈 (v1.5) ───────── */
+.quiz-banner{width:100%;display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px 9px 10px;background:linear-gradient(120deg,#FFF3EC 0%,#FFFFFF 62%);border:1px solid var(--coral-line);border-radius:18px;text-align:left;box-shadow:var(--shadow);transition:transform .12s ease}
+.quiz-banner:active{transform:scale(.985)}
+.quiz-banner .qb-ico{flex:none;width:36px;height:36px;border-radius:12px;background:var(--coral-soft);display:grid;place-items:center;font-size:19px}
+.quiz-banner .qb-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.quiz-banner .qb-txt b{font-size:14px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.quiz-banner .qb-badge{flex:none;font-size:9.5px;font-weight:800;color:#fff;background:var(--coral-cta);padding:2px 6px;border-radius:999px;line-height:1.25}
+.quiz-banner .qb-txt small{font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quiz-banner .qb-go{flex:none;font-size:20px;font-weight:700;color:var(--ink-3);line-height:1}
+.quiz-view{background:var(--bg)}
+.quiz-view .mpq-app{max-width:480px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.quiz-view .mpq-top{height:40px;gap:6px;justify-content:flex-start}
+.quiz-view .mpq-back{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;font-weight:800;color:var(--ink);line-height:1}
+.quiz-view .mpq-brand{margin-right:auto;min-width:0;overflow:hidden}
+.quiz-view .mpq-brand-sub{flex:none}
+.quiz-view .mpq-pro-pill{margin-left:auto}
 /* ───────── Web preview banner + footer (standalone site kr.malpop.com) ───────── */
 .webpreview-bar{display:flex;align-items:center;gap:8px;background:var(--ink);color:#FFF4E8;padding:8px 14px;font-size:11.5px;font-weight:700;line-height:1.3}
 .webpreview-bar .wp-back{color:#FFB4A5;text-decoration:none;font-weight:800;white-space:nowrap;flex:none}
@@ -460,7 +477,44 @@ body.phon-off .pat-phon{display:none !important}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .grid>.sc:nth-child(9),.grid>.sc:nth-child(10){grid-column:span 2}
 }
+
+/* ───────── PC 와이드 — 🎮 1분 퀴즈 화면도 1080px 폭으로 (≥900px) ───────── */
+@media (min-width:900px){
+  .quiz-view .mpq-app{max-width:1080px;padding:14px 36px 48px}
+  .quiz-view .mpq-top{height:48px;gap:8px}
+  .quiz-view .mpq-brand-name{font-size:21px}
+  .quiz-view .mpq-board{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:stretch;margin-top:10px}
+  .quiz-view .mpq-hero{margin-top:0;padding:22px 24px;border-radius:28px;display:flex;flex-direction:column;justify-content:center}
+  .quiz-view .mpq-hero-title{font-size:26px;margin-top:10px}
+  .quiz-view .mpq-hero-sub{font-size:13px;margin-top:4px}
+  .quiz-view .mpq-progress-head{margin-top:16px}
+  .quiz-view .mpq-dot{width:30px;height:6px}
+  .quiz-view .mpq-count{font-size:12.5px}
+  .quiz-view .mpq-bar{height:8px;margin-top:8px}
+  .quiz-view .mpq-qcard,.quiz-view .mpq-badge-card{margin-top:0;padding:20px 22px;border-radius:28px}
+  .quiz-view .mpq-q-prompt{font-size:15px;margin-top:11px}
+  .quiz-view .mpq-phrase-box{padding:15px 16px 14px;border-radius:20px}
+  .quiz-view .mpq-phrase{font-size:22px}
+  .quiz-view .mpq-phrase.is-cjk{font-size:24px}
+  .quiz-view .mpq-phonetic{font-size:12.5px}
+  .quiz-view .mpq-listen-btn{font-size:12.5px;padding:8px 14px}
+  .quiz-view .mpq-options{gap:8px;margin-top:13px}
+  .quiz-view .mpq-opt{min-height:52px;padding:12px 14px}
+  .quiz-view .mpq-opt-txt{font-size:14px}
+  .quiz-view .mpq-feedback{padding:12px 14px}
+  .quiz-view .mpq-fb-answer{font-size:13px}
+  .quiz-view .mpq-fb-tip{font-size:11.5px}
+  .quiz-view .mpq-next-btn{padding:13px;font-size:13.5px}
+  .quiz-view .mpq-badge-card{padding:24px 22px 20px}
+  .quiz-view .mpq-badge-title{font-size:23px}
+  .quiz-view .mpq-badge-sub{font-size:12.5px}
+  .quiz-view .mpq-badge-score b{font-size:40px}
+  .quiz-view .mpq-badge-score span{font-size:16px}
+  .quiz-view .mpq-badge-note{font-size:11.5px}
+  .quiz-view .mpq-toast{bottom:28px}
+}
 </style>
+<link rel="stylesheet" href="quiz.css">
 </head>
 <body>
 <div class="app">
@@ -494,6 +548,15 @@ body.phon-off .pat-phon{display:none !important}
       <small>하루 3회 무료 · 매일 자정에 새로 채워져요</small>
     </div>
     </div>
+
+    <button class="quiz-banner" id="quizBanner" type="button" aria-label="오늘의 1분 퀴즈 열기">
+      <span class="qb-ico" aria-hidden="true">🎮</span>
+      <span class="qb-txt">
+        <b>오늘의 1분 퀴즈 <span class="qb-badge">데일리 5문제</span></b>
+        <small id="quizBannerSub">70문제 중 오늘의 5문제 · 1분이면 끝</small>
+      </span>
+      <span class="qb-go" aria-hidden="true">›</span>
+    </button>
 
     <div class="sec-head"><h2>오늘 말할 상황</h2><span>1분 실전 대화 10종 · 매일 1분</span></div>
     <div class="grid" id="scenarioGrid">
@@ -602,6 +665,7 @@ body.phon-off .pat-phon{display:none !important}
       <div class="nav-in">
         <button class="on" data-tab="today"><span class="ni">🏠</span>오늘</button>
         <button data-tab="scenes"><span class="ni">🗂️</span>상황</button>
+        <button data-tab="quiz"><span class="ni">🎮</span>퀴즈</button>
         <button data-tab="saved"><span class="ni">🔖</span>저장<span class="nav-badge" id="navSavedCount" hidden></span></button>
         <button data-tab="pro"><span class="ni">👑</span>Pro</button>
       </div>
@@ -679,6 +743,102 @@ body.phon-off .pat-phon{display:none !important}
     </header>
     <div class="saved-list" id="savedList"></div>
   </section>
+
+  <!-- ════════ 🎮 오늘의 1분 퀴즈 (v1.5) ════════ -->
+  <section id="viewQuiz" class="quiz-view" hidden aria-label="오늘의 1분 퀴즈">
+    <div class="mpq-app" id="malpopQuiz" data-demo="0" data-single-mode="ko" data-src="quiz-data.json">
+
+      <!-- ── Header ─────────────────────────────────────────────────────────── -->
+      <header class="mpq-top">
+        <button class="mpq-back" id="quizBackBtn" type="button" aria-label="뒤로">←</button>
+        <div class="mpq-brand">
+          <img class="mpq-logo" src="assets/malpop-logo-v2.webp" alt="MalPop" width="32" height="32">
+          <span class="mpq-brand-name">Mal<span class="pop">Pop</span></span>
+          <span class="mpq-brand-sub">🎮 1분 퀴즈</span>
+        </div>
+        <button class="mpq-pro-pill" id="mpqProPill" type="button" aria-pressed="false" title="Pro"><span aria-hidden="true">👑</span> Pro</button>
+      </header>
+
+      <!-- ── Mode switch ────────────────────────────────────────────────────── -->
+      <div class="mpq-mode-switch" role="tablist" aria-label="퀴즈 모드">
+        <button class="mpq-mode-btn is-active" type="button" role="tab" aria-selected="true" data-mode="ko" id="mpqModeKo">
+          <span class="mb-flag" aria-hidden="true">🎮</span>
+          <span class="mb-txt"><b>말팝</b><small>한국인용 · 해외 한마디</small></span>
+        </button>
+        <button class="mpq-mode-btn" type="button" role="tab" aria-selected="false" data-mode="global" id="mpqModeGlobal">
+          <span class="mb-flag" aria-hidden="true">🌍</span>
+          <span class="mb-txt"><b>MalPop Korean</b><small>Global · Dialect &amp; Slang</small></span>
+        </button>
+      </div>
+
+      <!-- ── Global learner language pills (10 languages) ───────────────────── -->
+      <div class="mpq-lang-row" id="mpqLangRow" role="tablist" aria-label="Quiz language" hidden></div>
+
+      <main class="mpq-board" id="mpqBoard">
+
+        <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+        <section class="mpq-hero" id="mpqHero" aria-label="오늘의 퀴즈">
+          <div class="mpq-hero-date">
+            <span class="mpq-date-chip" id="mpqDateChip">12월 25일 금요일</span>
+            <span class="mpq-streak-chip" id="mpqStreakChip">🌱 오늘 첫 도전</span>
+          </div>
+          <h1 class="mpq-hero-title" id="mpqHeroTitle">🎮 오늘의 1분 퀴즈</h1>
+          <p class="mpq-hero-sub" id="mpqHeroSub">해외 한마디 + 설렘 멘트 — 5문제, 1분이면 끝!</p>
+          <div class="mpq-progress-head">
+            <div class="mpq-dots" id="mpqDots" aria-hidden="true"></div>
+            <span class="mpq-count" id="mpqQCount">1 / 5</span>
+          </div>
+          <div class="mpq-bar"><i id="mpqBarFill"></i></div>
+        </section>
+
+        <!-- ── Question card ────────────────────────────────────────────────── -->
+        <section class="mpq-qcard" id="mpqQcard" aria-live="polite">
+          <div class="mpq-q-top">
+            <span class="mpq-chip-tag" id="mpqQChip">💘 설렘 멘트</span>
+            <span class="mpq-q-kind" id="mpqQKind">영어</span>
+          </div>
+          <p class="mpq-q-prompt" id="mpqQPrompt">이 표현, 무슨 뜻일까요?</p>
+          <div class="mpq-phrase-box">
+            <p class="mpq-phrase" id="mpqQPhrase" lang="en" translate="no"></p>
+            <p class="mpq-phonetic" id="mpqQPhon" translate="no"></p>
+            <div class="mpq-listen-row">
+              <button class="mpq-listen-btn" id="mpqListenBtn" type="button" aria-label="듣기"><span aria-hidden="true">🔊</span> 듣기</button>
+              <span class="mpq-listen-hint" id="mpqListenHint">영어 · 1.0x</span>
+            </div>
+          </div>
+          <div class="mpq-options" id="mpqOptions" role="group" aria-label="보기"></div>
+          <div class="mpq-feedback" id="mpqFeedback" hidden>
+            <div class="mpq-fb-head"><span id="mpqFbIcon" aria-hidden="true">✅</span><b id="mpqFbHead">정답!</b></div>
+            <p class="mpq-fb-answer" id="mpqFbAnswer"></p>
+            <p class="mpq-fb-tip" id="mpqFbTip"></p>
+            <button class="mpq-next-btn" id="mpqNextBtn" type="button">다음 문제 →</button>
+          </div>
+        </section>
+
+        <!-- ── Completion badge card ────────────────────────────────────────── -->
+        <section class="mpq-badge-card" id="mpqBadgeCard" hidden aria-live="polite">
+          <div class="mpq-badge-ribbon" id="mpqBadgeRibbon">오늘의 퀴즈 완료</div>
+          <img class="mpq-badge-mascot" src="assets/malpop-mascot.webp" alt="" width="62" height="62">
+          <div class="mpq-badge-stamp" id="mpqBadgeStamp" aria-hidden="true">🏆</div>
+          <h2 class="mpq-badge-title" id="mpqBadgeTitle">퀴즈 마스터!</h2>
+          <p class="mpq-badge-sub" id="mpqBadgeSub">5문제 중 5문제 정답</p>
+          <div class="mpq-badge-score"><b id="mpqBadgeScore">5</b><span>/5</span></div>
+          <div class="mpq-badge-answers" id="mpqBadgeAnswers" aria-hidden="true"></div>
+          <div class="mpq-badge-meta">
+            <span class="mpq-badge-streak" id="mpqBadgeStreak">🔥 1일 연속</span>
+            <span class="mpq-badge-date" id="mpqBadgeDate">12월 25일</span>
+          </div>
+          <div class="mpq-badge-actions">
+            <button class="mpq-retry-btn" id="mpqRetryBtn" type="button"><span aria-hidden="true">👑</span> 다시 도전하기 <span class="mpq-pro-mini">Pro</span></button>
+            <p class="mpq-retry-note" id="mpqRetryNote">Pro는 무제한 다시 풀기</p>
+            <p class="mpq-badge-note" id="mpqBadgeNote">내일 새로운 5문제로 또 만나요</p>
+          </div>
+        </section>
+      </main>
+
+      <div class="mpq-toast" id="mpqToast" role="status" aria-live="polite"></div>
+    </div>
+  </section>
 </div>
 
 <!-- ════════ PAYWALL ════════ -->
@@ -693,11 +853,12 @@ body.phon-off .pat-phon{display:none !important}
       </div>
       <span class="pro-tag">★ MALPOP PRO</span>
       <h2 id="pwTitle">오늘 1분이, 매일의 회화 습관이 돼요</h2>
-      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 510개 · 광고 제거</p>
+      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 510개 · 오늘의 1분 퀴즈 · 광고 제거</p>
       <ul class="feat">
         <li><span class="ck">✓</span><span>무제한 대화<small>하루 3회 제한 없이, 10가지 상황을 하고 싶을 때마다</small></span></li>
         <li><span class="ck">🔥</span><span><span id="packFeatTitle">10개 언어 4,330문장 전체</span><small id="packFeatSub">영·중·일 3,000 + 스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 1,330문장(설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기</small></span></li>
         <li><span class="ck">🎯</span><span>핵심 패턴 510개 전체<small>영·중·일 300 + 확장 7개 언어 210 핵심 패턴 전부 열람</small></span></li>
+        <li><span class="ck">🎮</span><span>오늘의 1분 퀴즈 다시 도전<small>Pro는 오늘 문제를 뺀 새 5문제로 한 번 더 · 데일리 5문제는 무료</small></span></li>
         <li><span class="ck">🔁</span><span>3회 반복 학습 무제한<small>1.0x → 0.75x → 따라 말하기, 모든 패턴에서</small></span></li>
         <li><span class="ck">✓</span><span>광고 제거<small>배너 광고 없이 1분에 집중해요</small></span></li>
       </ul>
@@ -1141,6 +1302,30 @@ function renderHome() {
     if (i < used) s.className = 'on';
     el.segs.appendChild(s);
   }
+  renderQuizBanner();
+}
+
+/* ── 🎮 오늘의 1분 퀴즈 (v1.5) — 홈 배너·퀴즈 탭 ── */
+const QUIZ_PROGRESS_KEY = 'malpop_quiz_v1:progress:ko';
+function loadQuizProgress() {
+  try {
+    const p = JSON.parse(localStorage.getItem(QUIZ_PROGRESS_KEY) || 'null');
+    return (p && typeof p === 'object') ? p : null;
+  } catch (e) { return null; }
+}
+function renderQuizBanner() {
+  const sub = document.getElementById('quizBannerSub');
+  if (!sub) return;
+  const p = loadQuizProgress();
+  const d = p && p.days && p.days[todayKey()];
+  if (d && typeof d.score === 'number') {
+    const st = (p.streak || 0) > 0 ? ' · 🔥 ' + p.streak + '일 연속' : '';
+    sub.textContent = '오늘 완료! ' + d.score + '/' + (d.total || 5) + ' 정답' + st;
+  } else if (p && (p.streak || 0) > 0) {
+    sub.textContent = '데일리 5문제 · 🔥 ' + p.streak + '일 연속 도전 중';
+  } else {
+    sub.textContent = '70문제 중 오늘의 5문제 · 1분이면 끝';
+  }
 }
 
 /* ── 토스트 ── */
@@ -1156,7 +1341,7 @@ function toast(msg) {
 function hideAllViews() {
   el.viewChat.hidden = true;
   el.viewHome.hidden = true;
-  ['viewPack', 'viewPatterns', 'viewSaved'].forEach((id) => {
+  ['viewPack', 'viewPatterns', 'viewSaved', 'viewQuiz'].forEach((id) => {
     const n = document.getElementById(id); if (n) n.hidden = true;
   });
 }
@@ -1172,6 +1357,18 @@ function showHome() {
   el.ring.classList.remove('speaking', 'listening');
   renderHome();
   try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function showQuiz() {
+  stopTimer(); stopSpeech(); stopListening();
+  if (typeof stopPackRec === 'function') { try { stopPackRec(); } catch (e) {} }
+  const rep = document.getElementById('repeatModal');
+  if (rep && !rep.hidden && window.__malpopPatterns) { try { window.__malpopPatterns.closeRepeat(); } catch (e) {} }
+  hideAllViews();
+  const qv = document.getElementById('viewQuiz');
+  if (qv) qv.hidden = false;
+  try { window.scrollTo(0, 0); } catch (e) {}
+  try { document.dispatchEvent(new CustomEvent('malpop:quiz-open')); } catch (e) {}
 }
 
 /* ── 타이머 ── */
@@ -1512,9 +1709,13 @@ function openPaywall(reason) {
     $('#pwTitle').textContent = '핵심 패턴 510개, 전부 열어볼까요?';
     sub.textContent = '영·중·일 300 + 스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 210 핵심 패턴 510개 + 3회 반복 학습 무제한 + 4,330문장 전체';
     $('#pwCta').textContent = '7일 무료로 시작하기';
+  } else if (pwReason === 'quiz') {
+    $('#pwTitle').textContent = '오늘의 1분 퀴즈, Pro로 한 번 더!';
+    sub.textContent = '오늘 문제를 뺀 새 5문제로 다시 도전 + 10개 언어 4,330문장 · 핵심 패턴 510개 전체 + 광고 제거';
+    $('#pwCta').textContent = '7일 무료로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
-    sub.textContent = '무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 510개 · 광고 제거';
+    sub.textContent = '무제한 대화 · 10개 언어 4,330문장 · 핵심 패턴 510개 · 오늘의 1분 퀴즈 · 광고 제거';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   }
   updatePwFine();
@@ -1533,6 +1734,8 @@ $('#scenarioGrid').addEventListener('click', (e) => {
   openScenario(card.dataset.id);
 });
 $('#homeProBtn').addEventListener('click', () => openPaywall('pro'));
+$('#quizBanner').addEventListener('click', () => showQuiz());
+$('#quizBackBtn').addEventListener('click', () => showHome());
 $('#backBtn').addEventListener('click', () => { state.endedShown = false; showHome(); });
 $('#micBtn').addEventListener('click', () => { if (listening) stopListening(); else startListening(); });
 $('#sendBtn').addEventListener('click', () => handleSend(el.input.value));
@@ -1556,6 +1759,7 @@ document.querySelectorAll('.nav button').forEach((b) => {
     const tab = b.dataset.tab;
     if (tab === 'today') { showHome(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
     else if (tab === 'scenes') { if (typeof openPack === 'function') openPack(); }
+    else if (tab === 'quiz') { showQuiz(); }
     else if (tab === 'saved') { if (typeof openSaved === 'function') openSaved(); }
     else if (tab === 'pro') openPaywall('pro');
   });
@@ -1575,7 +1779,7 @@ function wireBackButton() {
       if (rep && !rep.hidden && window.__malpopPatterns) { window.__malpopPatterns.closeRepeat(); return; }
       if (!el.paywall.hidden) { closePaywall(); return; }
       if (!el.viewChat.hidden) { state.endedShown = false; showHome(); return; }
-      const ids = ['viewSaved', 'viewPatterns', 'viewPack'];
+      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewQuiz'];
       for (let i = 0; i < ids.length; i++) {
         const n = document.getElementById(ids[i]);
         if (n && !n.hidden) { showHome(); return; }
@@ -1627,9 +1831,10 @@ loadState();
 renderHome();
 window.__malpop = {
   state, DAILY_FREE, toast, openScenario, startSession, chargeSession, handleChoice, handleSend,
-  finishSession, openPaywall, closePaywall, showHome, renderHome, initAdMob, ADMOB_BANNER_ID,
+  finishSession, openPaywall, closePaywall, showHome, showQuiz, renderHome, initAdMob, ADMOB_BANNER_ID,
   todayKey, yesterdayKey
 };
+document.addEventListener('malpop:quiz-complete', () => { try { renderQuizBanner(); } catch (e) {} });
 initAdMob();
 wireBackButton();
 </script>
@@ -1657,5 +1862,17 @@ wireBackButton();
 <script src="saved.js"></script>
 <script src="smalltalk.js"></script>
 <script src="patterns-ui.js"></script>
+<script>
+/* 🎮 오늘의 1분 퀴즈 (v1.5) — 퀴즈 엔진보다 먼저 옵션 선언.
+   · Pro 상태: Google Play Billing 연결 전까지 항상 false (window.APP_IS_PRO) */
+window.APP_IS_PRO = false;
+window.MALPOP_QUIZ_OPTIONS = {
+  dataUrl: 'quiz-data.json',
+  isPro: function () { return window.APP_IS_PRO === true; },
+  onNeedPro: function (ctx) { openPaywall('quiz'); },
+  onProRetry: function (ctx) {}
+};
+</script>
+<script src="quiz-engine.js"></script>
 </body>
 </html>

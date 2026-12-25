@@ -1,8 +1,8 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 🔊 음성 재생 브리지 (v1.4 web — v1.3 MP3-first + v1.4 10개 언어)
+   말팝 MalPop — 🔊 음성 재생 브리지 (v1.5 web — v1.3 MP3-first + v1.4 10개 언어 + v1.5 32 MP3)
    재생 우선순위
-     1) 내장 MP3 (assets/audio/free/*.mp3, 23개) — 7개 언어(EN·中文·日本語·ES·VI·TH·FR)
-        무료 체험 스몰톡 21개 + 💘 플러팅 2개. de/id/pt 는 내장 MP3 없이 2)~3)로 폴백.
+     1) 내장 MP3 (assets/audio/free/*.mp3, 32개) — 10개 언어(EN·中文·日本語·ES·VI·TH·FR·DE·ID·PT)
+        무료 체험 스몰톡 30개 + 💘 플러팅 2개. 모든 언어가 첫 3개 무료 카드를 MP3로 재생.
         · HTMLAudioElement + playbackRate 로 1.0x / 0.75x (음높이는 그대로)
      2) Capacitor 네이티브 TTS (Android WebView) — @capacitor-community/text-to-speech
      3) Web Speech API speechSynthesis — 데스크톱/브라우저 미리보기
@@ -46,6 +46,15 @@
     "fr-FR|Bonjour !": "assets/audio/free/fr-01.mp3",
     "fr-FR|Bonsoir !": "assets/audio/free/fr-02.mp3",
     "fr-FR|Salut !": "assets/audio/free/fr-03.mp3",
+    "de-DE|Hallo! Wie geht's?": "assets/audio/free/de-01.mp3",
+    "de-DE|Guten Morgen.": "assets/audio/free/de-02.mp3",
+    "de-DE|Guten Tag.": "assets/audio/free/de-03.mp3",
+    "id-ID|Halo! Apa kabar?": "assets/audio/free/id-01.mp3",
+    "id-ID|Selamat pagi.": "assets/audio/free/id-02.mp3",
+    "id-ID|Selamat siang.": "assets/audio/free/id-03.mp3",
+    "pt-BR|Oi! Tudo bem?": "assets/audio/free/pt-01.mp3",
+    "pt-BR|Bom dia.": "assets/audio/free/pt-02.mp3",
+    "pt-BR|Boa tarde.": "assets/audio/free/pt-03.mp3",
     "en-US|You've got a great smile — is the weather always this warm here?": "assets/audio/free/en-flirt-02.mp3",
     "en-US|No pressure, but if you're free this weekend, I'd love a local's tour.": "assets/audio/free/en-flirt-03.mp3"
   };
