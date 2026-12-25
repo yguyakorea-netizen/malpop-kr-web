@@ -1,0 +1,26 @@
+# 말팝 (MalPop) — standalone web app (kr.malpop.com)
+
+한국어 사용자를 위한 1분 회화 파트너 **말팝 v1.4.0**의 독립 웹 사이트 저장소입니다. GitHub Pages(`main` 브랜치 루트)에서 **https://kr.malpop.com/** 로 서비스됩니다.
+
+- 버전: **말팝 v1.4.0** (`onvia-play-apps/malpop/www/` 커밋 `78ab978`) 기반
+- 학습 언어 10개: EN · 中文 · 日本語 · ES · VI · TH · FR · DE · ID · PT-BR
+- 콘텐츠: 스몰톡·상황멘트 **4,330**문장(그중 설렘·플러팅 100개씩 **1,000**개) · 핵심 패턴 **510**개(예문 1,020) · 1분 실전 대화 **10**종 · AI 튜터 **13**명
+- 웹 기능: 무료 체험용 내장 MP3 23개(`assets/audio/free/`), `tts.js` v1.3 MP3-first 로직 + v1.4의 de-DE/id-ID/pt-BR 지원 병합, `← MalPop` 상단 미리보기 바(https://malpop.com/), `translate="no"` 보호, 푸터 `onviatrading365@gmail.com`
+- 상위 허브: https://malpop.com/
+- 개인정보처리방침: https://kr.malpop.com/privacy.html
+
+## 구조
+
+| 파일 | 설명 |
+|---|---|
+| `index.html` | 단일 페이지 앱 (홈·상황 4,330·핵심 패턴 510·1분 실전 대화 10종·플러팅 1,000·튜터) |
+| `data-{en,zh,ja,es,vi,th,fr,de,id,pt}.js` | 스몰톡 데이터 (10개 언어, 4,330문장) |
+| `patterns-{...}.js` / `patterns-ui.js` | 핵심 패턴 510개 및 화면 로직 |
+| `smalltalk.js` / `saved.js` / `tts.js` | 상황멘트 화면·저장함·음성 브리지 |
+| `assets/` | 로고·튜터 이미지, `assets/audio/free/` 무료 체험 MP3 23개 |
+| `manifest.json` / `icon-*.png` | PWA 매니페스트·아이콘 |
+| `privacy.html` | 개인정보처리방침 |
+
+## 도메인
+
+`CNAME` 파일에 `kr.malpop.com`이 설정되어 있고, 가비아 DNS의 CNAME 레코드가 `yguyakorea-netizen.github.io.`를 가리킵니다. HTTPS는 GitHub Pages 무료 인증서(Enforce HTTPS)로 제공됩니다.

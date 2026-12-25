@@ -1,0 +1,469 @@
+/* ═════════════════════════════════════════════════════════════
+   말팝 MalPop — 🔥 해외 스몰톡·상황멘트 팩 (4,330개) · v1.4
+   10개 언어 × 10개 상황 = 4,330문장 (영어 1,000 · 중국어 1,000 · 일본어 1,000 · 스페인어 190 · 베트남어 190 · 태국어 190 · 프랑스어 190 · 독일어 190 · 인도네시아어 190 · 포르투갈어(PT-BR) 190)
+   · 데이터: data-{en,zh,ja,es,vi,th,fr,de,id,pt}.js (window.MALPOP_DATA) — 이 파일보다 먼저 로드
+   · 확장 7개 언어(es·vi·th·fr·de·id·pt)는 상황: 인사 / 카페 / 음식 / 쇼핑 / 길 찾기 / 여행 / 감정 표현 / 설렘 멘트(100) / 고백·사과 / 긴급 상황
+   · 기존 3개 언어(en·zh·ja)는 그대로: 일상·인사 / 카페·식당 / 쇼핑 / 여행·공항 / 병원·긴급 / 비즈니스 / 스몰톡 / 웃긴 드립 / 설렘 멘트 / 다정·화해
+   · 언어별 튜터 전환 칩: 🇺🇸 에밀리·샘 / 🇨🇳 린·하오 / 🇯🇵 유키·렌 / 🇪🇸 루시아 / 🇻🇳 린 / 🇹🇭 나 / 🇫🇷 카미유 / 🇩🇪 막스 / 🇮🇩 디나 / 🇵🇹 소피아
+   · 언어별 앞 3개 무료 체험, 나머지는 Pro
+   · 듣기 = MalPopTTS 브리지 (Android: 네이티브 TTS · 웹: speechSynthesis) · 0.75x 느리게 듣기 토글
+   · 따라 말하기 = SpeechRecognition(웹 미리보기) — 미지원 기기에서는 🔊 듣기로 안내
+   · v1.1: 카드 30장씩 '더 보기' 분할 렌더, ☆ 저장(찜) 버튼, 가짜 무음 대기 제거
+   · v1.2: 신규 4개 언어(es·vi·th·fr) 100문장씩 · phonetic_ko(쉬운 한글 발음) 카드 표시 · 7개 언어 가로 스크롤 탭
+   · v1.2.1: es·vi·th·fr 설렘 멘트 10 → 100개(+90, 합계 3,760문장) · 💘 세계 작업·플러팅 멘트 합본 탭
+     (EN 100 · ZH 100 · JA 100 · ES 100 · VI 100 · TH 100 · FR 100 = 700개) · 홈 💘 카드 → 설렘 멘트 필터로 바로 열기
+   · v1.4: de·id·pt 추가 → 10개 언어 4,330문장 · 💘 플러팅 1,000개 (10개 언어 × 100)
+   ═════════════════════════════════════════════════════════════ */
+'use strict';
+
+/* 상황(필터 칩) 정의 — UI 칩 순서 = 데이터 그룹 순서 */
+const PACK_SITUATIONS = [
+  { name: '일상·인사', emoji: '👋', cls: 'm1' },
+  { name: '인사', emoji: '👋', cls: 'm1' },
+  { name: '카페·식당', emoji: '☕', cls: 'm2' },
+  { name: '카페', emoji: '☕', cls: 'm2' },
+  { name: '음식', emoji: '🍜', cls: 'm3' },
+  { name: '쇼핑', emoji: '🛍️', cls: 'm3' },
+  { name: '길 찾기', emoji: '🧭', cls: 'm1' },
+  { name: '여행·공항', emoji: '✈️', cls: 'm4' },
+  { name: '여행', emoji: '✈️', cls: 'm2' },
+  { name: '감정 표현', emoji: '💬', cls: 'm3' },
+  { name: '병원·긴급', emoji: '🏥', cls: 'm1' },
+  { name: '비즈니스', emoji: '💼', cls: 'm2' },
+  { name: '스몰톡', emoji: '💬', cls: 'm3' },
+  { name: '웃긴 드립', emoji: '😆', cls: 'm4' },
+  { name: '설렘 멘트', emoji: '💗', cls: 'm1' },
+  { name: '고백·사과', emoji: '🤗', cls: 'm1' },
+  { name: '긴급 상황', emoji: '🚨', cls: 'm2' },
+  { name: '다정·화해', emoji: '🤗', cls: 'm2' }
+];
+const SITUATION_EMOJI = {};
+const SITUATION_CLASS = {};
+PACK_SITUATIONS.forEach(s => { SITUATION_EMOJI[s.name] = s.emoji; SITUATION_CLASS[s.name] = s.cls; });
+
+/* data-{en,zh,ja,es,vi,th,fr,de,id,pt}.js 에서 조립 (영어 → 중국어 → 일본어 → 스페인어 → 베트남어 → 태국어 → 프랑스어 → 독일어 → 인도네시아어 → 포르투갈어) */
+const SMALLTALK_IDS = ['en', 'zh', 'ja', 'es', 'vi', 'th', 'fr', 'de', 'id', 'pt'];
+const SMALLTALK = SMALLTALK_IDS
+  .map(k => (window.MALPOP_DATA || {})[k])
+  .filter(Boolean);
+
+/* 💘 세계 작업·플러팅 멘트 — 10개 언어의 '설렘 멘트'만 모은 합본 (10개 언어 × 100 = 1,000)
+   각 줄은 원래 언어의 line 복사본 + srcId(언어 id) / srcIdx(원래 언어 안 인덱스)를 가진다. */
+const FLIRT_TAG = '설렘 멘트';
+const PACK_LANG_BY_ID = {};
+SMALLTALK.forEach(c => { PACK_LANG_BY_ID[c.id] = c; });
+const FLIRT_PACK = (function () {
+  const lines = [];
+  const per = {};
+  SMALLTALK.forEach((c) => {
+    let n = 0;
+    c.lines.forEach((line, i) => {
+      if (line.tag !== FLIRT_TAG) return;
+      lines.push(Object.assign({}, line, { srcId: c.id, srcIdx: i }));
+      n++;
+    });
+    per[c.id] = n;
+  });
+  const breakdown = SMALLTALK.map(c => c.id.toUpperCase() + ' ' + per[c.id]).join(' · ');
+  return {
+    id: 'flirt', flag: '💘', name: '세계 작업·플러팅 멘트', tts: 'en-US',
+    intro: '10개 언어 설렘·칭찬·DM 한마디 ' + lines.length.toLocaleString('ko-KR') + '개 — ' + breakdown,
+    tutors: [{ id: 'malpop', name: '말팝', img: 'assets/malpop-mascot.webp', tag: '10개 언어 설렘·플러팅', greet: '세계 어디서나 통하는 설렘 한마디 — 10개 언어 1,000개예요. 언어를 골라 들어보세요!' }],
+    lines: lines,
+    per: per
+  };
+})();
+const FLIRT_TOTAL = FLIRT_PACK.lines.length;
+
+const PACK_PAGE = 30;
+let packIdx = 0;
+let packSituation = '전체';
+let packFlirt = false;
+let packSlow = false;
+let packRec = null, packBtn = null, packRecGuard = null;
+let packListenSeq = 0, packActiveBtn = null;
+let packFiltered = [];
+let packRendered = 0;
+let packCur = null;
+const packTutorIdx = { en: 0, zh: 0, ja: 0, es: 0, vi: 0, th: 0, fr: 0, de: 0, id: 0, pt: 0 };
+const packView = document.getElementById('viewPack');
+
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* 듣기 — MalPopTTS 브리지(tts.js). 엔진이 없으면 즉시 안내하고 onDone 호출(가짜 대기 없음) */
+function speakPack(text, lang, onDone, rate) {
+  const r = (typeof rate === 'number' && rate > 0) ? rate : 1.0;
+  if (!window.MalPopTTS) {
+    const res = { ok: false, interrupted: false, reason: 'no-engine', engine: 'none' };
+    toast('이 기기에서는 소리를 재생할 수 없어요. 문장을 직접 소리 내어 읽어보세요');
+    if (onDone) onDone(res);
+    return;
+  }
+  window.MalPopTTS.speak({ text: text, lang: lang, rate: r, pitch: 1.03 }).then((res) => {
+    const r2 = res || { ok: false };
+    if (!r2.ok && !r2.interrupted) window.MalPopTTS.notifyFailure(r2);
+    if (onDone) onDone(r2);
+  });
+}
+
+function stopPackRec() {
+  clearTimeout(packRecGuard); packRecGuard = null;
+  if (packRec) { try { packRec.abort(); } catch (e) {} packRec = null; }
+  if (packBtn) { packBtn.classList.remove('on'); packBtn.textContent = '🎤 따라 말하기'; packBtn = null; }
+}
+
+function similarity(a, b) {
+  const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  const A = norm(a), B = norm(b);
+  if (!A || !B) return 0;
+  if (/[\u4e00-\u9fff]/.test(B)) {
+    const chars = [...B.replace(/\s/g, '')];
+    const setA = new Set([...A.replace(/\s/g, '')]);
+    return Math.round(100 * chars.filter(ch => setA.has(ch)).length / Math.max(1, chars.length));
+  }
+  const bw = B.split(' ').filter(Boolean), aw = new Set(A.split(' '));
+  return Math.round(100 * bw.filter(w => aw.has(w)).length / Math.max(1, bw.length));
+}
+
+function scrollBottomPack() {
+  const sc = document.getElementById('packScroll');
+  if (sc) requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; });
+}
+
+function startPackRepeat(c, line, btn, card) {
+  if (!SR) { toast('이 기기에서는 음성 인식을 쓸 수 없어요. 🔊 듣기로 따라 말해보세요!'); return; }
+  stopPackRec();
+  if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
+  packRec = new SR();
+  packRec.lang = c.tts; packRec.interimResults = false; packRec.maxAlternatives = 1;
+  packBtn = btn; btn.classList.add('on'); btn.textContent = '● 듣는 중…';
+  toast('이제 따라 말해보세요!');
+  clearTimeout(packRecGuard);
+  packRecGuard = setTimeout(() => {
+    if (packRec) { stopPackRec(); toast('잘 안 들렸어요. 다시 말하거나 🔊 듣기로 따라 해보세요.'); }
+  }, 9000);
+  packRec.onresult = (ev) => {
+    const said = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+    stopPackRec();
+    if (!said) return;
+    const score = similarity(said, line.text);
+    let res = card.querySelector('.lc-result');
+    if (!res) { res = document.createElement('div'); res.className = 'lc-result'; card.appendChild(res); }
+    res.classList.toggle('bad', score < 55);
+    const q = ' · “' + escHtml(said) + '”';
+    if (score >= 80) res.innerHTML = '🎉 <b>' + score + '% 일치!</b> 원어민처럼 자연스러워요' + q;
+    else if (score >= 55) res.innerHTML = '👍 <b>' + score + '% 일치</b> — 거의 다 왔어요! 다시 듣고 한 번 더' + q;
+    else res.innerHTML = '🔁 <b>' + score + '% 일치</b> — 🔊 듣기를 다시 듣고 천천히 따라 해봐요' + q;
+    scrollBottomPack();
+  };
+  packRec.onerror = (ev) => {
+    stopPackRec();
+    if (ev && ev.error === 'not-allowed') toast('마이크 권한이 필요해요. 🔊 듣기로도 충분히 연습돼요.');
+    else if (ev && ev.error !== 'aborted') toast('잘 안 들렸어요. 다시 한 번 말해봐요!');
+  };
+  packRec.onend = () => { if (packRec) stopPackRec(); };
+  try { packRec.start(); } catch (e) { stopPackRec(); }
+}
+
+function packTotals() {
+  const situations = {};
+  let lines = 0, free = 0;
+  SMALLTALK.forEach(c => c.lines.forEach(l => {
+    lines++;
+    if (l.free) free++;
+    situations[l.tag] = (situations[l.tag] || 0) + 1;
+  }));
+  return { langs: SMALLTALK.length, lines, free, situations };
+}
+
+function fmtCount(n) { return Number(n).toLocaleString('ko-KR'); }
+
+function refreshPackLabels() {
+  const t = packTotals();
+  const set = (id, text) => { const n = document.getElementById(id); if (n) n.textContent = text; };
+  set('smalltalkCount', fmtCount(t.lines) + '개 멘트');
+  set('flirtCount', fmtCount(FLIRT_TOTAL) + '개 멘트');
+  set('packSubtitle', 'MalPop · ' + t.langs + '개 언어 센스 한마디 ' + fmtCount(t.lines) + '개');
+  set('packFreeChip', '무료 ' + t.free + '개');
+  set('packFeatTitle', t.langs + '개 언어 ' + fmtCount(t.lines) + '문장 전체');
+  set('packFeatSub', '영·중·일 3,000 + 스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 1,330문장(설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기');
+}
+
+/* opts: { flirt: true } → 💘 10개 언어 설렘 멘트 합본(1,000) · { situation: '설렘 멘트' } → 상황 필터 지정 */
+function openPack(opts) {
+  stopTimer(); stopSpeech(); stopListening(); stopPackRec();
+  if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
+  el.viewHome.hidden = true; el.viewChat.hidden = true;
+  if (typeof hidePatterns === 'function') hidePatterns();
+  const vs = document.getElementById('viewSaved'); if (vs) vs.hidden = true;
+  packView.hidden = false;
+  packIdx = 0;
+  packFlirt = !!(opts && opts.flirt);
+  packSituation = (opts && opts.situation) || (packFlirt ? FLIRT_TAG : '전체');
+  renderPack();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+/* 홈 💘 세계 작업·플러팅 멘트 카드 → 설렘 멘트 필터 + 10개 언어 합본으로 바로 열기 */
+function openFlirtPack() {
+  openPack({ flirt: true, situation: FLIRT_TAG });
+}
+
+function currentTutor(c) {
+  const list = (c.tutors && c.tutors.length) ? c.tutors : [{ id: 't', name: c.name, img: '', tag: '', greet: '' }];
+  const i = Math.max(0, Math.min(list.length - 1, packTutorIdx[c.id] || 0));
+  return list[i];
+}
+
+function resetListenBtn(btn) {
+  if (!btn) return;
+  btn.classList.remove('playing');
+  btn.textContent = '🔊 듣기';
+}
+
+function buildPackCard(c, line, i, num) {
+  /* 합본(FLIRT_PACK)이면 줄마다 원래 언어(srcId)를 써서 칩·국기·TTS 언어를 정한다 */
+  const L = (line && line.srcId && PACK_LANG_BY_ID[line.srcId]) || c;
+  const srcIdx = (line && typeof line.srcIdx === 'number') ? line.srcIdx : i;
+  const showNum = (typeof num === 'number') ? num : i;
+  const locked = !line.free;
+  const card = document.createElement('article');
+  card.className = 'line-card' + (locked ? ' locked' : '');
+  card.dataset.i = String(srcIdx);
+  card.dataset.mood = line.tag;
+
+  const head = document.createElement('div');
+  head.className = 'lc-top';
+  head.innerHTML = '<span class="lc-num">' + String(showNum + 1).padStart(2, '0') + '</span>' +
+    '<span class="lc-tag">' + L.flag + ' ' + escHtml(L.name) + '</span>' +
+    '<span class="lc-mood ' + (SITUATION_CLASS[line.tag] || 'm1') + '">' + (SITUATION_EMOJI[line.tag] || '') + ' ' + escHtml(line.tag) + '</span>' +
+    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>');
+  if (!locked && typeof makeSaveButton === 'function') {
+    head.appendChild(makeSaveButton({
+      key: 'line:' + L.id + ':' + srcIdx,
+      type: 'line', lang: L.id, flag: L.flag, langName: L.name, i: srcIdx,
+      text: line.text, sub: line.pinyin || line.reading || (line.phonetic_ko ? '🔊 ' + line.phonetic_ko : ''), ko: line.ko, tag: line.tag, tts: L.tts
+    }));
+  }
+  card.appendChild(head);
+
+  if (line.pinyin) {
+    const zh = document.createElement('p'); zh.className = 'lc-zh'; zh.lang = 'zh-CN'; zh.textContent = line.text; card.appendChild(zh);
+    const pin = document.createElement('p'); pin.className = 'lc-pin'; pin.textContent = line.pinyin; card.appendChild(pin);
+  } else if (line.reading) {
+    const jp = document.createElement('p'); jp.className = 'lc-jp'; jp.lang = 'ja-JP'; jp.textContent = line.text; card.appendChild(jp);
+    const rd = document.createElement('p'); rd.className = 'lc-reading'; rd.textContent = line.reading; card.appendChild(rd);
+    const rm = document.createElement('p'); rm.className = 'lc-romaji'; rm.textContent = line.romaji || ''; card.appendChild(rm);
+  } else if (line.phonetic_ko) {
+    /* 확장 7개 언어(es·vi·th·fr·de·id·pt) — 원어 + 쉬운 한글 발음 */
+    const tx = document.createElement('p'); tx.className = 'lc-en'; tx.lang = L.tts; tx.textContent = line.text; card.appendChild(tx);
+    const ph = document.createElement('p'); ph.className = 'lc-pin lc-phon'; ph.textContent = '🔊 ' + line.phonetic_ko; card.appendChild(ph);
+  } else {
+    const en = document.createElement('p'); en.className = 'lc-en'; en.lang = L.tts || 'en'; en.textContent = line.text; card.appendChild(en);
+  }
+  const ko = document.createElement('p'); ko.className = 'lc-ko'; ko.textContent = '“' + line.ko + '”'; card.appendChild(ko);
+  const tip = document.createElement('p'); tip.className = 'lc-tip';
+  tip.innerHTML = '<b>💡 센스 팁</b> · ' + escHtml(line.tip);
+  card.appendChild(tip);
+
+  if (locked) {
+    const veil = document.createElement('div');
+    veil.className = 'lock-veil';
+    veil.innerHTML = '<p>🔒 이 멘트는 Pro에서 열려요</p><button type="button" class="unlock-btn">Pro 보기</button>';
+    card.appendChild(veil);
+    card.addEventListener('click', () => openPaywall('pack'));
+  } else {
+    const acts = document.createElement('div');
+    acts.className = 'lc-actions';
+    const bListen = document.createElement('button');
+    bListen.type = 'button'; bListen.className = 'act listen'; bListen.textContent = '🔊 듣기';
+    bListen.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const my = ++packListenSeq;
+      packActiveBtn = bListen;
+      bListen.classList.add('playing'); bListen.textContent = '🔊 재생 중…';
+      speakPack(line.text, L.tts, () => {
+        if (my !== packListenSeq) {
+          // 그사이 다른 재생이 시작됨 — 같은 버튼이면 새 재생 표시를 유지하고, 다른 버튼이면 정리
+          if (packActiveBtn !== bListen) resetListenBtn(bListen);
+          return;
+        }
+        resetListenBtn(bListen);
+      }, packSlow ? 0.75 : 1.0);
+    });
+    const bSlow = document.createElement('button');
+    bSlow.type = 'button'; bSlow.className = 'act slow' + (packSlow ? ' on' : '');
+    bSlow.setAttribute('aria-pressed', packSlow ? 'true' : 'false');
+    bSlow.setAttribute('aria-label', '0.75배속 느리게 듣기');
+    bSlow.textContent = '🐢 0.75x';
+    bSlow.addEventListener('click', (e) => {
+      e.stopPropagation();
+      packSlow = !packSlow;
+      document.querySelectorAll('#packScroll .act.slow').forEach((btn) => {
+        btn.classList.toggle('on', packSlow);
+        btn.setAttribute('aria-pressed', packSlow ? 'true' : 'false');
+      });
+      toast(packSlow ? '🐢 느리게 듣기 0.75x 켜짐' : '🔊 보통 속도로 듣기');
+    });
+    const bRep = document.createElement('button');
+    bRep.type = 'button'; bRep.className = 'act repeat'; bRep.textContent = '🎤 따라 말하기';
+    bRep.addEventListener('click', (e) => { e.stopPropagation(); startPackRepeat(L, line, bRep, card); });
+    acts.appendChild(bListen); acts.appendChild(bSlow); acts.appendChild(bRep);
+    card.appendChild(acts);
+  }
+  return card;
+}
+
+/* 다음 30장을 붙이고, 남았으면 '더 보기' 버튼을 유지한다 (CTA 앞에) */
+function appendPackCards() {
+  const sc = document.getElementById('packScroll');
+  const c = packCur;
+  if (!sc || !c) return;
+  const cta = sc.querySelector('.pack-cta');
+  const oldMore = sc.querySelector('.more-btn');
+  if (oldMore) oldMore.remove();
+  const end = Math.min(packFiltered.length, packRendered + PACK_PAGE);
+  const frag = document.createDocumentFragment();
+  for (let k = packRendered; k < end; k++) {
+    const idx = packFiltered[k];
+    frag.appendChild(buildPackCard(c, c.lines[idx], idx, k));
+  }
+  sc.insertBefore(frag, cta);
+  packRendered = end;
+  if (packRendered < packFiltered.length) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more-btn';
+    more.textContent = '더 보기 · ' + fmtCount(packFiltered.length - packRendered) + '개 남음';
+    more.addEventListener('click', appendPackCards);
+    sc.insertBefore(more, cta);
+  }
+}
+
+function renderPack() {
+  const tabs = document.getElementById('ctabs');
+  tabs.innerHTML = '';
+  const addLangTab = (key, flag, name, n, on, onClick) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ctab' + (on ? ' on' : '');
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.dataset.lang = key;
+    b.innerHTML = escHtml(flag + ' ' + name) + '<span class="ctab-n">' + fmtCount(n) + '</span>';
+    b.addEventListener('click', onClick);
+    tabs.appendChild(b);
+  };
+  /* 💘 10개 언어 설렘 멘트 합본 탭 (v1.4) */
+  addLangTab('flirt', '💘', '플러팅', FLIRT_TOTAL, packFlirt, () => {
+    stopPackRec(); packFlirt = true; packSituation = FLIRT_TAG; renderPack();
+  });
+  SMALLTALK.forEach((lg, i) => {
+    addLangTab(lg.id, lg.flag, lg.name, lg.lines.length, !packFlirt && i === packIdx, () => {
+      stopPackRec();
+      const wasFlirt = packFlirt;
+      packFlirt = false; packIdx = i;
+      packSituation = wasFlirt ? FLIRT_TAG : '전체';
+      renderPack();
+    });
+  });
+  const onTab = tabs.querySelector('.on');
+  if (onTab && onTab.scrollIntoView) { try { onTab.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+
+  const c = packFlirt ? FLIRT_PACK : SMALLTALK[packIdx];
+  const tutor = currentTutor(c);
+
+  /* ── 튜터 전환 칩 (언어별 2명: 🇺🇸 에밀리/샘 · 🇨🇳 린/하오 · 🇯🇵 유키/렌) ── */
+  const tutorTabs = document.getElementById('tutorTabs');
+  if (tutorTabs) {
+    tutorTabs.innerHTML = '';
+    (c.tutors || []).forEach((t, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ttab' + ((packTutorIdx[c.id] || 0) === i ? ' on' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', (packTutorIdx[c.id] || 0) === i ? 'true' : 'false');
+      b.dataset.tutor = t.id;
+      b.innerHTML = '<img class="ttab-img" src="' + escHtml(t.img) + '" alt="" width="28" height="28"><span class="ttab-txt"><b>' + escHtml(t.name) + '</b><small>' + escHtml(t.tag || '') + '</small></span>';
+      b.addEventListener('click', () => {
+        stopPackRec();
+        packTutorIdx[c.id] = i;
+        renderPack();
+      });
+      tutorTabs.appendChild(b);
+    });
+  }
+
+  /* ── 상황 필터 칩 (전체 + 10개 상황) ── */
+  const counts = {};
+  c.lines.forEach(l => { counts[l.tag] = (counts[l.tag] || 0) + 1; });
+  const moodTabs = document.getElementById('moodTabs');
+  if (moodTabs) {
+    moodTabs.innerHTML = '';
+    const entries = [['전체', c.lines.length]].concat(PACK_SITUATIONS.filter(s => counts[s.name]).map(s => [s.name, counts[s.name]]));
+    entries.forEach(([m, n]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mtab' + (packSituation === m ? ' on' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', packSituation === m ? 'true' : 'false');
+      b.dataset.mood = m;
+      b.innerHTML = (m === '전체' ? '전체' : SITUATION_EMOJI[m] + ' ' + escHtml(m)) + ' <span class="mt-n">' + fmtCount(n) + '</span>';
+      b.addEventListener('click', () => { stopPackRec(); packSituation = m; renderPack(); });
+      moodTabs.appendChild(b);
+    });
+    const onMood = moodTabs.querySelector('.on');
+    if (onMood && onMood.scrollIntoView) { try { onMood.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+  }
+
+  const sc = document.getElementById('packScroll');
+  sc.innerHTML = '';
+  sc.scrollTop = 0;
+
+  packCur = c;
+  packFiltered = [];
+  c.lines.forEach((line, i) => { if (packSituation === '전체' || line.tag === packSituation) packFiltered.push(i); });
+  packRendered = 0;
+
+  const freeCount = c.lines.filter(l => l.free).length;
+  const intro = document.createElement('div');
+  intro.className = 'pack-intro';
+  intro.innerHTML =
+    '<div class="pack-intro-top">' +
+      '<img class="tutor-face" src="' + escHtml(tutor.img) + '" alt="' + escHtml(tutor.name) + ' 튜터" width="48" height="48">' +
+      '<div class="pack-intro-txt">' +
+        '<b>' + escHtml(tutor.name) + ' · ' + c.flag + ' ' + escHtml(c.name) + '</b>' +
+        '<span class="tutor-tag">' + escHtml(tutor.tag || '') + '</span>' +
+        '<p class="tutor-greet" lang="' + c.tts + '">' + escHtml(tutor.greet || '') + '</p>' +
+      '</div>' +
+      '<span class="pack-intro-cnt">' + (packSituation === '전체'
+        ? fmtCount(c.lines.length) + '개 중 ' + freeCount + '개 무료'
+        : SITUATION_EMOJI[packSituation] + ' ' + escHtml(packSituation) + ' ' + fmtCount(packFiltered.length) + '개') + '</span>' +
+    '</div>' +
+    '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(c.intro) + '</p>';
+  sc.appendChild(intro);
+
+  const t = packTotals();
+  const cta = document.createElement('div');
+  cta.className = 'pack-cta';
+  cta.innerHTML =
+    '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
+    '<h3>' + t.langs + '개 언어 ' + fmtCount(t.lines) + '개 멘트, 전부 열어볼까요?</h3>' +
+    '<p>10가지 상황 × ' + t.langs + '개 언어 · 무료 체험은 언어별 3개씩 ' + t.free + '개<br>Pro는 스몰톡 ' + fmtCount(t.lines) + '문장과 핵심 패턴 510개, 광고 제거까지</p>' +
+    '<button type="button" id="packCtaBtn">Pro 월 ₩9,900으로 열기</button>';
+  sc.appendChild(cta);
+  cta.querySelector('#packCtaBtn').addEventListener('click', () => openPaywall('pack'));
+
+  appendPackCards();
+}
+
+document.getElementById('packBackBtn').addEventListener('click', () => {
+  stopPackRec();
+  showHome();
+});
+
+refreshPackLabels();
+window.__malpop = Object.assign({}, window.__malpop || {}, {
+  state, SMALLTALK, FLIRT_PACK, FLIRT_TOTAL, FLIRT_TAG, PACK_SITUATIONS, packTutorIdx, openPack, openFlirtPack, renderPack,
+  openPaywall, closePaywall, showHome, speakPack, similarity, packTotals, refreshPackLabels, appendPackCards
+});

@@ -1,0 +1,20 @@
+{
+  "name": "말팝 — 하루 1분 10개 언어",
+  "short_name": "말팝",
+  "description": "1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종 + 10개 언어 스몰톡·상황멘트 4,330개(플러팅 1,000개 포함) + 핵심 패턴 510개.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ko",
+  "dir": "ltr",
+  "background_color": "#FBF5EA",
+  "theme_color": "#FF6B57",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
