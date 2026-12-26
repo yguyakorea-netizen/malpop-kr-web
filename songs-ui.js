@@ -1,5 +1,5 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 🎵 리듬 학습곡 10곡 플레이어 드로어 (v2.0 · 2026-12-27)
+   말팝 MalPop — 🎵 리듬 학습곡 30곡 플레이어 드로어 (v3.0 · 2026-12-27)
    · songs-data.js (window.MALPOP_SONGS) → 홈 #songsMount 자리에 접이식 드로어로 렌더
    · 접기/펼치기 · 언어 필터 · 재생/일시정지 · 진행바 탐색 · 가사(원문+해석) · 문장별 TTS · 자동 다음 곡
    · 홈 화면을 벗어나면 자동 일시정지 (vocab-ui.js · assets/vocab-illus/ 는 건드리지 않음)
@@ -96,18 +96,18 @@
   /* ── DOM 구성 ── */
   mount.innerHTML = ''
     + '<div class="songs-drawer" id="songsDrawer">'
-    + '  <button class="quiz-banner songs-banner" id="songsToggle" type="button" aria-expanded="false" aria-controls="songsPanel" aria-label="리듬 학습곡 10곡 플레이어 열기">'
+    + '  <button class="quiz-banner songs-banner" id="songsToggle" type="button" aria-expanded="false" aria-controls="songsPanel" aria-label="리듬 학습곡 30곡 플레이어 열기">'
     + '    <span class="qb-ico" aria-hidden="true">🎵</span>'
     + '    <span class="qb-txt">'
-    + '      <b>리듬 학습곡 10곡 <span class="qb-badge songs-badge">영·일·중</span></b>'
-    + '      <small id="songsToggleSub">25~30초 노래로 귀에 붙이는 회화 10곡</small>'
+    + '      <b>리듬 학습곡 30곡 <span class="qb-badge songs-badge">10개국</span></b>'
+    + '      <small id="songsToggleSub">25~30초 노래로 귀에 붙이는 회화 30곡 · 10개국</small>'
     + '    </span>'
     + '    <span class="qb-go songs-chev" aria-hidden="true">›</span>'
     + '  </button>'
     + '  <div class="songs-panel" id="songsPanel" hidden>'
     + '    <div class="songs-tabs" id="songsLangTabs" role="tablist" aria-label="리듬 학습곡 언어 선택"></div>'
     + '    <div class="songs-list" id="songsList"></div>'
-    + '    <p class="songs-foot">25~30초 학습곡 10곡 · 영어 4 · 일본어 3 · 중국어 3 · MP3 128kbps</p>'
+    + '    <p class="songs-foot">25~30초 학습곡 30곡 · 10개국 (영어 4 · 일본어 3 · 중국어 3 · 스페인어 3 · 프랑스어 3 · 독일어 3 · 베트남어 3 · 태국어 3 · 인도네시아어 3 · 포르투갈어 2) · MP3 128kbps</p>'
     + '  </div>'
     + '</div>';
 
@@ -117,7 +117,7 @@
   var panel = document.getElementById('songsPanel');
   var tabsEl = document.getElementById('songsLangTabs');
   var listEl = document.getElementById('songsList');
-  var SUB_DEFAULT = '25~30초 노래로 귀에 붙이는 회화 10곡';
+  var SUB_DEFAULT = '25~30초 노래로 귀에 붙이는 회화 30곡 · 10개국';
 
   var audio = new Audio();
   audio.preload = 'none';
@@ -357,7 +357,7 @@
     isOpen = !!open;
     panel.hidden = !isOpen;
     banner.setAttribute('aria-expanded', String(isOpen));
-    banner.setAttribute('aria-label', isOpen ? '리듬 학습곡 10곡 플레이어 접기' : '리듬 학습곡 10곡 플레이어 열기');
+    banner.setAttribute('aria-label', isOpen ? '리듬 학습곡 30곡 플레이어 접기' : '리듬 학습곡 30곡 플레이어 열기');
     try { localStorage.setItem(LS_OPEN, isOpen ? '1' : '0'); } catch (e) {}
     if (isOpen) syncUI();
   }
