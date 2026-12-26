@@ -1,11 +1,14 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 📚 10개 언어 필수 단어장 1,000개 · v1.7
+   말팝 MalPop — 📚 10개 언어 필수 단어장 2,000개 · v2.0
    · 데이터: vocab-data.js (window.MALPOP_VOCAB) — 첫 단어장 열기 때 지연 로드
-   · 10개 언어(en·zh·ja·es·vi·th·fr·de·id·pt) × 100개(10주제 × 10) = 1,000개 · 0 중복
-   · 무료 규칙: 언어별 앞 5개 = 50개 무료 / 나머지 950개 Pro 잠금 → 탭하면 기존 페이월(openPaywall('vocab'))
+   · 10개 언어(en·zh·ja·es·vi·th·fr·de·id·pt) × 200개(10주제 × 20) = 2,000개 · 0 중복
+   · 무료 규칙: 언어별 앞 5개(인사·기본) + 주제마다 첫 단어 1개 = 언어별 14개(총 140개) 무료
+     / 나머지 1,860개 Pro 잠금 → 탭하면 기존 페이월(openPaywall('vocab'))
+   · 🎨 대표 일러스트 50장: 주제별 상위 5단어 × 10주제 → assets/vocab-illus/voc-<주제>-0<1~5>.webp
+     (모든 언어가 같은 주제·같은 순서라 10개 언어에 그대로 재사용 · 지연 로딩)
    · 두 가지 모드:
        ① 📇 단어 카드 — 20장씩 '더 보기' · 🔊 듣기(단어 → 예문) · ☆ 저장(찜)
-       ② 🃏 플래시카드 — 1탭 뒤집기 (앞: 원문 + 🔊 듣기 / 뒤: 한글 발음 · 뜻 · 예문)
+       ② 🃏 플래시카드 — 1탭 뒤집기 (앞: 일러스트 + 원문 + 🔊 듣기 / 뒤: 한글 발음 · 뜻 · 예문)
    · TTS = window.MalPopTTS.speak({ text, lang, rate, pitch }) (Android 네이티브 / 웹 speechSynthesis)
    · 로드 순서: index.html(인라인) → tts.js → data-*.js → patterns-*.js → saved.js → smalltalk.js → patterns-ui.js → 이 파일
    ═════════════════════════════════════════════════════════════ */
@@ -37,7 +40,14 @@ const VOCAB_CATS = [
 ];
 const VOCAB_CAT_EMOJI = {};
 VOCAB_CATS.forEach(c => { VOCAB_CAT_EMOJI[c.name] = c.emoji; });
-const VOCAB_FREE_N = 5;
+const VOCAB_FREE_N = 5;          // 언어별 앞 5개(인사·기본)는 무료
+const VOCAB_FREE_FIRST_OF_CAT = true; // + 주제(카테고리)마다 첫 단어 1개도 무료 맛보기
+const VOCAB_ILLUS_N = 5;         // 주제별 상위 5단어에 대표 일러스트(10주제 × 5 = 50장)
+const VOCAB_CAT_SLUG = {
+  '인사·기본': 'greet', '숫자·시간': 'numbers', '카페·음식': 'food', '쇼핑·돈': 'shop',
+  '여행·교통': 'travel', '일상 동사': 'verbs', '형용사': 'adjs', '감정·성격': 'feelings',
+  '몸·날씨': 'body', '직장·생활': 'klife'
+};
 const VOCAB_PAGE = 20;
 const VOCAB_DATA_URL = 'vocab-data.js';
 
@@ -60,7 +70,57 @@ function vocList(langId) {
   return ((window.MALPOP_VOCAB || {})[langId]) || [];
 }
 function vocLang() { return VOCAB_LANGS[vocLangIdx]; }
-function vocIsFree(i) { return i < VOCAB_FREE_N; }
+/* 주제 안에서 몇 번째 단어인지 (1부터) — 목록 순서만 본다 */
+function vocCatPos(items, i) {
+  const it = items[i];
+  if (!it) return 0;
+  let p = 1;
+  for (let k = i - 1; k >= 0; k--) if (items[k].cat === it.cat) p++;
+  return p;
+}
+/* 무료 규칙: 언어별 앞 5개(인사·기본) + 주제마다 첫 단어 1개 */
+function vocIsFreeItem(items, i) {
+  if (i < VOCAB_FREE_N) return true;
+  return VOCAB_FREE_FIRST_OF_CAT && vocCatPos(items, i) === 1;
+}
+function vocIsFree(i, items) { return vocIsFreeItem(items || vocList(vocLang().id), i); }
+/* 🎨 대표 일러스트: 주제별 1~5번째 단어 → assets/vocab-illus/voc-<slug>-0<pos>.webp (없으면 '') */
+function vocIllusFor(items, i) {
+  const it = items[i];
+  if (!it) return '';
+  const slug = VOCAB_CAT_SLUG[it.cat];
+  const pos = vocCatPos(items, i);
+  if (!slug || pos < 1 || pos > VOCAB_ILLUS_N) return '';
+  return 'assets/vocab-illus/voc-' + slug + '-0' + pos + '.webp';
+}
+/* 목록에 보여 줄 순서: '전체'는 주제 순(인사·기본 20 → 숫자·시간 20 → …), 주제 필터는 원래 순서 그대로 */
+function vocVisibleIndices(items) {
+  const idx = [];
+  items.forEach((it, i) => { if (vocCat === '전체' || it.cat === vocCat) idx.push(i); });
+  if (vocCat === '전체') {
+    const order = {};
+    VOCAB_CATS.forEach((c, k) => { order[c.name] = k; });
+    idx.sort((a, b) => ((order[items[a].cat] || 0) - (order[items[b].cat] || 0)) || (a - b));
+  }
+  return idx;
+}
+/* 🎨 카드·플래시카드 일러스트 CSS — 이 파일만으로 동작(다른 파일 수정 없이 주입) */
+(function injectVocIllusCss() {
+  if (typeof document === 'undefined' || document.getElementById('vocIllusCss')) return;
+  const st = document.createElement('style');
+  st.id = 'vocIllusCss';
+  st.textContent = [
+    '.voc-main.has-illus{display:flex;align-items:center;gap:12px}',
+    '.voc-main-txt{flex:1;min-width:0}',
+    '.voc-illus{flex:none;width:78px;height:78px;border-radius:18px;object-fit:cover;background:#FFF8EE;border:1.5px solid #F3E2CC;box-shadow:0 2px 6px rgba(150,110,70,.08)}',
+    '.voc-main.has-illus .voc-word{font-size:22px}',
+    '.voc-flash-illus{width:124px;height:124px;border-radius:24px;object-fit:cover;background:#FFF8EE;border:1.5px solid #F3E2CC;box-shadow:0 3px 10px rgba(150,110,70,.10);margin:2px 0 2px}',
+    '.voc-flash-illus-locked{opacity:.9}',
+    '@media (min-width:900px){.voc-illus{width:96px;height:96px;border-radius:20px}.voc-main.has-illus .voc-word{font-size:24px}.voc-flash-illus{width:148px;height:148px}}',
+    '@media (max-width:359px){.voc-illus{width:64px;height:64px;border-radius:14px}.voc-main.has-illus .voc-word{font-size:19px}.voc-flash-illus{width:108px;height:108px;border-radius:20px}}'
+  ].join('\n');
+  document.head.appendChild(st);
+})();
 function vocEsc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -70,22 +130,34 @@ function vocCount(n) {
   return Number(n || 0).toLocaleString('ko-KR');
 }
 
+function vocFreeCount(arr) {
+  let n = 0;
+  for (let i = 0; i < arr.length; i++) if (vocIsFreeItem(arr, i)) n++;
+  return n;
+}
 function vocTotals() {
   let items = 0, free = 0;
   VOCAB_LANGS.forEach(L => {
     const arr = vocList(L.id);
     items += arr.length;
-    free += Math.min(VOCAB_FREE_N, arr.length);
+    free += vocFreeCount(arr);
   });
-  return { langs: VOCAB_LANGS.length, items: items || 1000, free: free || 50 };
+  return { langs: VOCAB_LANGS.length, items: items || 2000, free: free || 140 };
 }
 
 function refreshVocabLabels() {
   const t = vocTotals();
+  const perLang = t.langs ? Math.round(t.items / t.langs) : 200;
   const set = (id, text) => { const n = document.getElementById(id); if (n) n.textContent = text; };
-  set('vocabSubtitle', 'MalPop · ' + t.langs + '개 언어 × 100개 필수 단어 ' + vocCount(t.items) + '개');
+  set('vocabSubtitle', 'MalPop · ' + t.langs + '개 언어 × ' + perLang + '개 필수 단어 ' + vocCount(t.items) + '개');
   set('vocabFreeChip', '무료 ' + t.free + '개');
-  set('vocabBannerSub', t.free + '개 무료 · ' + (t.items - t.free) + '개 Pro · 1탭 플래시카드');
+  set('vocabBannerSub', t.free + '개 무료 · ' + vocCount(t.items - t.free) + '개 Pro · 1탭 플래시카드');
+  const h = document.querySelector('#viewVocab .chat-title b');
+  if (h) h.textContent = '📚 필수 단어장 ' + vocCount(t.items) + '개';
+  const bn = document.querySelector('#vocabBanner .qb-txt b');
+  if (bn) bn.innerHTML = '필수 단어장 ' + vocCount(t.items) + '개 <span class="qb-badge">10개 언어</span>';
+  if (document.getElementById('vocabBanner')) document.getElementById('vocabBanner').setAttribute('aria-label', '10개 언어 필수 단어장 ' + vocCount(t.items) + '개 열기');
+  if (vocView) vocView.setAttribute('aria-label', '10개 언어 필수 단어장 ' + vocCount(t.items) + '개');
 }
 
 /* ── 지연 로드: 첫 단어장 열기 때 vocab-data.js 를 한 번만 불러온다 ── */
@@ -115,7 +187,7 @@ function showVocabLoading() {
   const sc = document.getElementById('vocabScroll');
   if (!sc) return;
   sc.innerHTML = '<div class="voc-state-card"><span class="voc-state-ico">📚</span>' +
-    '<b>단어장 불러오는 중…</b><p>10개 언어 × 100개 = 1,000개 필수 단어를 준비하고 있어요</p></div>';
+    '<b>단어장 불러오는 중…</b><p>10개 언어 × 200개 = 2,000개 필수 단어를 준비하고 있어요</p></div>';
 }
 function showVocabError() {
   const sc = document.getElementById('vocabScroll');
@@ -199,17 +271,21 @@ function vocSpeakOne(text, L, btn, idle) {
 }
 
 /* ── 📇 단어 카드 1장 ── */
-function buildVocabCard(L, it, i) {
-  const locked = !vocIsFree(i);
+function buildVocabCard(L, it, i, num) {
+  const items = vocList(L.id);
+  const locked = !vocIsFree(i, items);
+  const illus = vocIllusFor(items, i);
+  const dispNo = num || vocCatPos(items, i) || (i + 1);
   const card = document.createElement('article');
-  card.className = 'line-card voc-card' + (locked ? ' locked' : '');
+  card.className = 'line-card voc-card' + (locked ? ' locked' : '') + (illus ? ' has-illus' : '');
   card.dataset.i = String(i);
   card.dataset.cat = it.cat;
+  if (illus) card.dataset.illus = illus;
 
   const head = document.createElement('div');
   head.className = 'lc-top';
   head.innerHTML =
-    '<span class="lc-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+    '<span class="lc-num">' + String(dispNo).padStart(2, '0') + '</span>' +
     '<span class="lc-tag">' + L.flag + ' ' + vocEsc(L.name) + '</span>' +
     '<span class="lc-mood m1">' + (VOCAB_CAT_EMOJI[it.cat] || '📚') + ' ' + vocEsc(it.cat) + '</span>' +
     (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>');
@@ -222,38 +298,58 @@ function buildVocabCard(L, it, i) {
   }
   card.appendChild(head);
 
+  /* 🎨 대표 일러스트가 있는 단어(주제별 1~5번째)는 왼쪽 썸네일 + 오른쪽 글자 */
+  const main = document.createElement('div');
+  main.className = 'voc-main' + (illus ? ' has-illus' : '');
+  if (illus) {
+    const im = document.createElement('img');
+    im.className = 'voc-illus';
+    im.src = illus;
+    im.alt = '';
+    im.width = 320;
+    im.height = 320;
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    main.appendChild(im);
+  }
+  const txt = document.createElement('div');
+  txt.className = 'voc-main-txt';
+
   const word = document.createElement('p');
   word.className = 'voc-word';
   word.setAttribute('lang', L.tts);
   word.setAttribute('translate', 'no');
   word.textContent = it.text;
-  card.appendChild(word);
+  txt.appendChild(word);
 
   if (it.pinyin) {
     const py = document.createElement('p');
     py.className = 'lc-pin voc-pinyin';
     py.setAttribute('translate', 'no');
     py.textContent = it.pinyin;
-    card.appendChild(py);
+    txt.appendChild(py);
   }
   if (it.reading) {
     const rd = document.createElement('p');
     rd.className = 'lc-reading voc-reading';
     rd.setAttribute('translate', 'no');
     rd.textContent = it.reading;
-    card.appendChild(rd);
+    txt.appendChild(rd);
   }
 
   const phon = document.createElement('p');
   phon.className = 'voc-phon';
   phon.setAttribute('translate', 'no');
   phon.textContent = '🔊 ' + it.phonetic_ko;
-  card.appendChild(phon);
+  txt.appendChild(phon);
 
   const ko = document.createElement('p');
   ko.className = 'lc-ko voc-ko';
   ko.textContent = '“' + it.ko + '”';
-  card.appendChild(ko);
+  txt.appendChild(ko);
+
+  main.appendChild(txt);
+  card.appendChild(main);
 
   const ex = document.createElement('div');
   ex.className = 'voc-ex';
@@ -300,7 +396,7 @@ function appendVocabCards() {
   const frag = document.createDocumentFragment();
   for (let k = vocRendered; k < end; k++) {
     const i = vocFiltered[k];
-    frag.appendChild(buildVocabCard(L, items[i], i));
+    frag.appendChild(buildVocabCard(L, items[i], i, k + 1));
   }
   sc.insertBefore(frag, cta);
   vocRendered = end;
@@ -323,11 +419,11 @@ function renderVocabCards() {
   sc.scrollTop = 0;
 
   vocCurLang = L;
-  vocFiltered = [];
-  items.forEach((it, i) => { if (vocCat === '전체' || it.cat === vocCat) vocFiltered.push(i); });
+  vocFiltered = vocVisibleIndices(items);
   vocRendered = 0;
 
-  const freeCount = items.filter((_, i) => vocIsFree(i)).length;
+  const freeCount = vocFreeCount(items);
+  const t = vocTotals();
   const intro = document.createElement('div');
   intro.className = 'pack-intro voc-intro';
   intro.innerHTML =
@@ -335,23 +431,22 @@ function renderVocabCards() {
       '<span class="pat-intro-ico voc-intro-ico">📚</span>' +
       '<div class="pack-intro-txt">' +
         '<b>필수 단어 ' + items.length + '개 · ' + L.flag + ' ' + vocEsc(L.name) + '</b>' +
-        '<span class="tutor-tag">10개 주제 × 10개 · 10개 언어 각 100개 = 총 1,000개</span>' +
+        '<span class="tutor-tag">10개 주제 × ' + (items.length / 10) + '개 · 10개 언어 각 ' + items.length + '개 = 총 ' + vocCount(t.items) + '개</span>' +
       '</div>' +
       '<span class="pack-intro-cnt">' + (vocCat === '전체'
         ? items.length + '개 중 ' + freeCount + '개 무료'
         : (VOCAB_CAT_EMOJI[vocCat] || '') + ' ' + vocEsc(vocCat) + ' ' + vocFiltered.length + '개') + '</span>' +
     '</div>' +
-    '<p class="pack-intro-desc">🔊 듣기(단어 → 예문) · 한글 발음 · 뜻 · 예문 · ☆ 저장. 언어별 앞 ' + VOCAB_FREE_N + '개는 무료로 열려요!</p>';
+    '<p class="pack-intro-desc">🔊 듣기(단어 → 예문) · 한글 발음 · 뜻 · 예문 · ☆ 저장. 언어별 앞 ' + VOCAB_FREE_N + '개 + 주제마다 첫 단어 1개는 무료로 열려요!</p>';
   sc.appendChild(intro);
 
-  const t = vocTotals();
   const cta = document.createElement('div');
   cta.className = 'pack-cta';
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
     '<h3>필수 단어 ' + vocCount(t.items) + '개, 전부 열어볼까요?</h3>' +
-    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 ' + VOCAB_FREE_N + '개씩 무료 체험 ' + t.free + '개<br>' +
-    'Pro는 나머지 ' + (t.items - t.free) + '개 단어 전체 + 1탭 플래시카드</p>' +
+    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 14개(앞 ' + VOCAB_FREE_N + '개 + 주제별 첫 단어) 무료 체험 ' + t.free + '개<br>' +
+    'Pro는 나머지 ' + vocCount(t.items - t.free) + '개 단어 전체 + 1탭 플래시카드</p>' +
     '<button type="button" id="vocCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
   cta.querySelector('#vocCtaBtn').addEventListener('click', () => openPaywall('vocab'));
@@ -374,8 +469,7 @@ function renderVocabFlash() {
   sc.scrollTop = 0;
 
   vocCurLang = L;
-  vocFiltered = [];
-  items.forEach((it, i) => { if (vocCat === '전체' || it.cat === vocCat) vocFiltered.push(i); });
+  vocFiltered = vocVisibleIndices(items);
   if (!vocFiltered.length) vocFiltered = items.map((_, i) => i);
   if (vocFlashPos >= vocFiltered.length) vocFlashPos = 0;
   if (vocFlashPos < 0) vocFlashPos = 0;
@@ -383,7 +477,9 @@ function renderVocabFlash() {
 
   const i = vocFiltered[vocFlashPos];
   const it = items[i];
-  const locked = !vocIsFree(i);
+  const locked = !vocIsFree(i, items);
+  const illus = vocIllusFor(items, i);
+  const freeN = vocFreeCount(items);
 
   const meta = document.createElement('div');
   meta.className = 'voc-flash-meta';
@@ -399,12 +495,14 @@ function renderVocabFlash() {
     lock.className = 'voc-flash voc-flash-locked';
     lock.id = 'vocFlashCard';
     lock.dataset.i = String(i);
+    if (illus) lock.dataset.illus = illus;
     lock.setAttribute('role', 'button');
     lock.tabIndex = 0;
     lock.innerHTML =
+      (illus ? '<img class="voc-flash-illus voc-flash-illus-locked" src="' + vocEsc(illus) + '" alt="" width="320" height="320" loading="lazy" decoding="async">' : '') +
       '<span class="voc-state-ico">🔒</span>' +
       '<b>이 단어는 Pro에서 열려요</b>' +
-      '<p>' + L.flag + ' ' + vocEsc(L.name) + ' 앞 ' + VOCAB_FREE_N + '개는 무료<br>나머지 ' + (items.length - VOCAB_FREE_N) + '개는 Pro에서 전부 열려요</p>' +
+      '<p>' + L.flag + ' ' + vocEsc(L.name) + ' 무료 ' + freeN + '개(앞 ' + VOCAB_FREE_N + '개 + 주제별 첫 단어)<br>나머지 ' + (items.length - freeN) + '개는 Pro에서 전부 열려요</p>' +
       '<span class="voc-flash-pro-btn">Pro 보기</span>';
     lock.addEventListener('click', () => openPaywall('vocab'));
     lock.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPaywall('vocab'); } });
@@ -414,6 +512,7 @@ function renderVocabFlash() {
     card.className = 'voc-flash';
     card.id = 'vocFlashCard';
     card.dataset.i = String(i);
+    if (illus) card.dataset.illus = illus;
     card.setAttribute('role', 'button');
     card.tabIndex = 0;
     card.setAttribute('aria-pressed', 'false');
@@ -422,6 +521,7 @@ function renderVocabFlash() {
       '<span class="voc-flash-hint" aria-hidden="true">👆 카드를 누르면 뒤집혀요</span>' +
       '<div class="voc-flash-face voc-flash-front">' +
         '<span class="voc-flash-side">앞면 · 원문</span>' +
+        (illus ? '<img class="voc-flash-illus" src="' + vocEsc(illus) + '" alt="" width="320" height="320" loading="lazy" decoding="async">' : '') +
         '<p class="voc-word voc-flash-word" lang="' + L.tts + '" translate="no">' + vocEsc(it.text) + '</p>' +
         flashWordSub(it) +
         '<button type="button" class="voc-flash-listen" id="vocFlashListen" aria-label="' + vocEsc(it.text) + ' 듣기">🔊 듣기</button>' +
@@ -614,10 +714,13 @@ document.addEventListener('keydown', (e) => {
 refreshVocabLabels();
 
 window.__malpopVocab = {
-  VOCAB_LANGS, VOCAB_CATS, VOCAB_FREE_N, VOCAB_PAGE,
+  VOCAB_LANGS, VOCAB_CATS, VOCAB_FREE_N, VOCAB_FREE_FIRST_OF_CAT, VOCAB_ILLUS_N, VOCAB_PAGE, VOCAB_CAT_SLUG,
   vocList, vocTotals, refreshVocabLabels, loadVocabData,
   openVocab, hideVocab, renderVocab, renderVocabBody, setVocabMode,
   appendVocabCards, buildVocabCard,
-  isFree: (i) => vocIsFree(i),
+  vocCatPos, vocIllusFor, vocVisibleIndices, vocFreeCount,
+  isFree: (i, langId) => vocIsFree(i, langId ? vocList(langId) : null),
+  illusFor: (i, langId) => vocIllusFor(vocList(langId || vocLang().id), i),
+  catPos: (i, langId) => vocCatPos(vocList(langId || vocLang().id), i),
   getState: () => ({ vocLangIdx, vocCat, vocMode, vocFlashPos, vocFlashFlipped, filtered: vocFiltered.slice(), rendered: vocRendered })
 };

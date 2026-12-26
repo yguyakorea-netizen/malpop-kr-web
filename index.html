@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 10,000개(10개 언어 각 1,000 · 설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 3,000개 + 📚 필수 단어장 1,000개(10개 언어 · 한글 발음·뜻·예문·1탭 플래시카드) + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
+<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 10,000개(10개 언어 각 1,000 · 설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 3,000개 + 📚 필수 단어장 2,000개(10개 언어 × 200 · 대표 일러스트 50장 · 한글 발음·뜻·예문·1탭 플래시카드) + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
 <title>말팝 — 하루 1분, 10개 언어 회화</title>
 <link rel="canonical" href="https://kr.malpop.com/">
 <link rel="manifest" href="manifest.json">
@@ -404,7 +404,7 @@ body.phon-off .pat-phon{display:none !important}
 .quiz-view .mpq-brand-sub{flex:none}
 .quiz-view .mpq-pro-pill{margin-left:auto}
 
-/* ───────── 📚 10개 언어 필수 단어장 1,000개 (v1.7) ───────── */
+/* ───────── 📚 10개 언어 필수 단어장 2,000개 (v2.2 · 일러스트 50장) ───────── */
 .quiz-banner.vocab-banner{background:linear-gradient(120deg,#EAF6EF 0%,#FFFFFF 62%);border-color:#BFE3D2;margin-top:8px}
 .quiz-banner.vocab-banner .qb-ico{background:var(--mint);color:var(--mint-ink)}
 .quiz-banner.vocab-banner .qb-badge{background:var(--green)}
@@ -568,7 +568,7 @@ body.phon-off .pat-phon{display:none !important}
   .quiz-view .mpq-toast{bottom:28px}
 }
 
-/* ───────── PC 와이드 — 📚 v1.7 필수 단어장 화면 정렬 (≥900px) ───────── */
+/* ───────── PC 와이드 — 📚 v2.2 필수 단어장 화면 정렬 (≥900px) ───────── */
 @media (min-width:900px){
   #vocabScroll>.voc-state-card{grid-column:1 / -1}
   #vocabScroll>.voc-flash-meta,#vocabScroll>.voc-flash,#vocabScroll>.voc-flash-nav,#vocabScroll>.voc-flash-tip{grid-column:1 / -1;justify-self:center;width:100%;max-width:620px}
@@ -634,11 +634,11 @@ body.phon-off .pat-phon{display:none !important}
       <span class="qb-go" aria-hidden="true">›</span>
     </button>
 
-    <button class="quiz-banner vocab-banner" id="vocabBanner" type="button" aria-label="10개 언어 필수 단어장 1,000개 열기">
+    <button class="quiz-banner vocab-banner" id="vocabBanner" type="button" aria-label="10개 언어 필수 단어장 2,000개 열기">
       <span class="qb-ico" aria-hidden="true">📚</span>
       <span class="qb-txt">
-        <b>필수 단어장 1,000개 <span class="qb-badge">10개 언어</span></b>
-        <small id="vocabBannerSub">50개 무료 · 950개 Pro · 1탭 플래시카드</small>
+        <b>필수 단어장 2,000개 <span class="qb-badge">10개 언어</span></b>
+        <small id="vocabBannerSub">140개 무료 · 1,860개 Pro · 1탭 플래시카드</small>
       </span>
       <span class="qb-go" aria-hidden="true">›</span>
     </button>
@@ -822,12 +822,12 @@ body.phon-off .pat-phon{display:none !important}
     <div class="pack-scroll" id="patScroll"></div>
   </section>
 
-  <!-- ════════ 📚 10개 언어 필수 단어장 1,000개 (v1.7) ════════ -->
-  <section id="viewVocab" class="pack vocab-view" hidden aria-label="10개 언어 필수 단어장 1,000개">
+  <!-- ════════ 📚 10개 언어 필수 단어장 2,000개 (v2.2 · 일러스트 50장) ════════ -->
+  <section id="viewVocab" class="pack vocab-view" hidden aria-label="10개 언어 필수 단어장 2,000개">
     <header class="pack-top">
       <button class="icon-btn" id="vocabBackBtn" aria-label="뒤로">←</button>
-      <div class="chat-title"><b>📚 필수 단어장 1,000개</b><span id="vocabSubtitle">MalPop · 10개 언어 × 100개 필수 단어 1,000개</span></div>
-      <span class="free-chip" id="vocabFreeChip">무료 50개</span>
+      <div class="chat-title"><b>📚 필수 단어장 2,000개</b><span id="vocabSubtitle">MalPop · 10개 언어 × 200개 필수 단어 2,000개</span></div>
+      <span class="free-chip" id="vocabFreeChip">무료 140개</span>
     </header>
     <div class="modetabs" id="vocabModeTabs" role="tablist" aria-label="학습 모드">
       <button type="button" class="mode-tab on" data-vmode="card" role="tab" aria-selected="true">📇 단어 카드</button>
@@ -959,12 +959,12 @@ body.phon-off .pat-phon{display:none !important}
       </div>
       <span class="pro-tag">★ MALPOP PRO</span>
       <h2 id="pwTitle">오늘 1분이, 매일의 회화 습관이 돼요</h2>
-      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 10,000문장 · 핵심 패턴 3,000개 · 필수 단어 1,000개 · 오늘의 1분 퀴즈 · 광고 제거</p>
+      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 10,000문장 · 핵심 패턴 3,000개 · 필수 단어 2,000개 · 오늘의 1분 퀴즈 · 광고 제거</p>
       <ul class="feat">
         <li><span class="ck">✓</span><span>무제한 대화<small>하루 3회 제한 없이, 10가지 상황을 하고 싶을 때마다</small></span></li>
         <li><span class="ck">🔥</span><span><span id="packFeatTitle">10개 언어 10,000문장 전체</span><small id="packFeatSub">10개 언어 × 1,000문장 = 10,000문장(10가지 상황 × 100, 설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기</small></span></li>
         <li><span class="ck">🎯</span><span>핵심 패턴 3,000개 전체<small>10개 언어 각 300개씩 · 총 3,000개 핵심 패턴 전부 열람</small></span></li>
-        <li><span class="ck">📚</span><span>필수 단어장 1,000개 전체<small>10개 언어 × 100개 필수 단어 · 한글 발음·뜻·예문 · 1탭 플래시카드</small></span></li>
+        <li><span class="ck">📚</span><span>필수 단어장 2,000개 전체<small>10개 언어 × 200개 필수 단어 · 대표 일러스트 50장 · 한글 발음·뜻·예문 · 1탭 플래시카드</small></span></li>
         <li><span class="ck">🎮</span><span>오늘의 1분 퀴즈 다시 도전<small>Pro는 오늘 문제를 뺀 새 5문제로 한 번 더 · 데일리 5문제는 무료</small></span></li>
         <li><span class="ck">🔁</span><span>3회 반복 학습 무제한<small>1.0x → 0.75x → 따라 말하기, 모든 패턴에서</small></span></li>
         <li><span class="ck">✓</span><span>광고 제거<small>배너 광고 없이 1분에 집중해요</small></span></li>
@@ -1822,12 +1822,12 @@ function openPaywall(reason) {
     sub.textContent = '오늘 문제를 뺀 새 5문제로 다시 도전 + 10개 언어 10,000문장 · 핵심 패턴 3,000개 전체 + 광고 제거';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   } else if (pwReason === 'vocab') {
-    $('#pwTitle').textContent = '필수 단어 1,000개, 전부 열어볼까요?';
-    sub.textContent = '10개 언어 × 100개 필수 단어 · 한글 발음·뜻·예문 · 1탭 플래시카드 — 50개 무료, 950개 Pro';
+    $('#pwTitle').textContent = '필수 단어 2,000개, 전부 열어볼까요?';
+    sub.textContent = '10개 언어 × 200개 필수 단어 · 대표 일러스트 50장 · 한글 발음·뜻·예문 · 1탭 플래시카드 — 140개 무료, 1,860개 Pro';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
-    sub.textContent = '무제한 대화 · 10개 언어 10,000문장 · 핵심 패턴 3,000개 · 필수 단어 1,000개 · 오늘의 1분 퀴즈 · 광고 제거';
+    sub.textContent = '무제한 대화 · 10개 언어 10,000문장 · 핵심 패턴 3,000개 · 필수 단어 2,000개 · 오늘의 1분 퀴즈 · 광고 제거';
     $('#pwCta').textContent = '7일 무료로 시작하기';
   }
   updatePwFine();
