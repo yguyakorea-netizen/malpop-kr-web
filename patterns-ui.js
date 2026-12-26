@@ -294,7 +294,7 @@ function renderPatterns() {
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
     '<h3>핵심 패턴 ' + fmtCount(t.items) + '개, 전부 열어볼까요?</h3>' +
-    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 3개씩 무료 체험 ' + t.free + '개<br>Pro는 핵심 패턴 ' + fmtCount(t.items) + '개와 3회 반복 학습 무제한, 스몰톡 ' + (stTotal ? fmtCount(stTotal) + '문장' : '4,330문장') + '까지</p>' +
+    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 3개씩 무료 체험 ' + t.free + '개<br>Pro는 핵심 패턴 ' + fmtCount(t.items) + '개와 3회 반복 학습 무제한, 스몰톡 ' + (stTotal ? fmtCount(stTotal) + '문장' : '10,000문장') + '까지</p>' +
     '<button type="button" id="patCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
   cta.querySelector('#patCtaBtn').addEventListener('click', () => openPaywall('pattern'));
