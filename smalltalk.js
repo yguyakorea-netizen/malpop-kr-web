@@ -1,6 +1,6 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 🔥 해외 스몰톡·상황멘트 팩 (10,000개) · v1.9
-   10개 언어 × 10개 상황 = 10,000문장 (10개 언어 각 1,000 = 10상황 × 100 · 설렘 멘트 100 포함)
+   말팝 MalPop — 🔥 해외 스몰톡·상황멘트 팩 (13,000개) · v2.3
+   10개 언어 × 13개 상황 = 13,000문장 (10개 언어 각 1,300 = 13상황 × 100 · 설렘 멘트 100 포함)
    · 데이터: data-{en,zh,ja,es,vi,th,fr,de,id,pt}.js (window.MALPOP_DATA) — 이 파일보다 먼저 로드
    · 확장 7개 언어(es·vi·th·fr·de·id·pt)는 상황: 인사 / 카페 / 음식 / 쇼핑 / 길 찾기 / 여행 / 감정 표현 / 설렘 멘트(100) / 고백·사과 / 긴급 상황
    · 기존 3개 언어(en·zh·ja)는 그대로: 일상·인사 / 카페·식당 / 쇼핑 / 여행·공항 / 병원·긴급 / 비즈니스 / 스몰톡 / 웃긴 드립 / 설렘 멘트 / 다정·화해
@@ -14,6 +14,7 @@
      (EN 100 · ZH 100 · JA 100 · ES 100 · VI 100 · TH 100 · FR 100 = 700개) · 홈 💘 카드 → 설렘 멘트 필터로 바로 열기
    · v1.4: de·id·pt 추가 → 10개 언어 4,330문장 · 💘 플러팅 1,000개 (10개 언어 × 100)
    · v1.9: 확장 7개 언어(es·vi·th·fr·de·id·pt) 190 → 1,000문장 → 10개 언어 각 1,000 = 10,000문장 · 💘 플러팅 1,000개 그대로
+   · v2.3(2026-12-27): 숙박 · 전화 · 관광·촬영 3개 단독 상황 추가 (+300/언어) → 10개 언어 각 1,300 = 13,000문장
    ═════════════════════════════════════════════════════════════ */
 'use strict';
 
@@ -28,6 +29,9 @@ const PACK_SITUATIONS = [
   { name: '길 찾기', emoji: '🧭', cls: 'm1' },
   { name: '여행·공항', emoji: '✈️', cls: 'm4' },
   { name: '여행', emoji: '✈️', cls: 'm2' },
+  { name: '숙박', emoji: '🏨', cls: 'm2' },
+  { name: '전화', emoji: '📱', cls: 'm3' },
+  { name: '관광·촬영', emoji: '📸', cls: 'm4' },
   { name: '감정 표현', emoji: '💬', cls: 'm3' },
   { name: '병원·긴급', emoji: '🏥', cls: 'm1' },
   { name: '비즈니스', emoji: '💼', cls: 'm2' },
@@ -189,7 +193,7 @@ function refreshPackLabels() {
   set('packSubtitle', 'MalPop · ' + t.langs + '개 언어 센스 한마디 ' + fmtCount(t.lines) + '개');
   set('packFreeChip', '무료 ' + t.free + '개');
   set('packFeatTitle', t.langs + '개 언어 ' + fmtCount(t.lines) + '문장 전체');
-  set('packFeatSub', '10개 언어 × 1,000문장 = 10,000문장(10가지 상황 × 100, 설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기');
+  set('packFeatSub', '10개 언어 × 1,300문장 = 13,000문장(13가지 상황 × 100, 설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기');
 }
 
 /* opts: { flirt: true } → 💘 10개 언어 설렘 멘트 합본(1,000) · { situation: '설렘 멘트' } → 상황 필터 지정 */
@@ -395,7 +399,7 @@ function renderPack() {
     });
   }
 
-  /* ── 상황 필터 칩 (전체 + 10개 상황) ── */
+  /* ── 상황 필터 칩 (전체 + 13개 상황) ── */
   const counts = {};
   c.lines.forEach(l => { counts[l.tag] = (counts[l.tag] || 0) + 1; });
   const moodTabs = document.getElementById('moodTabs');
@@ -450,7 +454,7 @@ function renderPack() {
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
     '<h3>' + t.langs + '개 언어 ' + fmtCount(t.lines) + '개 멘트, 전부 열어볼까요?</h3>' +
-    '<p>10가지 상황 × ' + t.langs + '개 언어 · 무료 체험은 언어별 3개씩 ' + t.free + '개<br>Pro는 스몰톡 ' + fmtCount(t.lines) + '문장과 핵심 패턴 ' + fmtCount(typeof patTotals === 'function' ? patTotals().items : 3000) + '개, 광고 제거까지</p>' +
+    '<p>13가지 상황 × ' + t.langs + '개 언어 · 무료 체험은 언어별 3개씩 ' + t.free + '개<br>Pro는 스몰톡 ' + fmtCount(t.lines) + '문장과 핵심 패턴 ' + fmtCount(typeof patTotals === 'function' ? patTotals().items : 3000) + '개, 광고 제거까지</p>' +
     '<button type="button" id="packCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
   cta.querySelector('#packCtaBtn').addEventListener('click', () => openPaywall('pack'));
