@@ -942,6 +942,9 @@ body.phon-off .pat-phon{display:none !important}
       <div class="mpq-toast" id="mpqToast" role="status" aria-live="polite"></div>
     </div>
   </section>
+
+  <!-- ════════ 😂 나라별 유머·속뜻 100 (마운트: culture-humor-ui.js 가 #viewHumor 를 그린다) ════════ -->
+  <div id="cultureHumorMount"></div>
 </div>
 
 <!-- ════════ PAYWALL ════════ -->
@@ -1445,7 +1448,7 @@ function toast(msg) {
 function hideAllViews() {
   el.viewChat.hidden = true;
   el.viewHome.hidden = true;
-  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz'].forEach((id) => {
+  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor'].forEach((id) => {
     const n = document.getElementById(id); if (n) n.hidden = true;
   });
 }
@@ -1889,7 +1892,7 @@ function wireBackButton() {
       if (rep && !rep.hidden && window.__malpopPatterns) { window.__malpopPatterns.closeRepeat(); return; }
       if (!el.paywall.hidden) { closePaywall(); return; }
       if (!el.viewChat.hidden) { state.endedShown = false; showHome(); return; }
-      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz'];
+      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz', 'viewHumor'];
       for (let i = 0; i < ids.length; i++) {
         const n = document.getElementById(ids[i]);
         if (n && !n.hidden) { showHome(); return; }
@@ -1973,6 +1976,8 @@ wireBackButton();
 <script src="smalltalk.js"></script>
 <script src="patterns-ui.js"></script>
 <script src="vocab-ui.js"></script>
+<script src="culture-humor-data.js?v=1.0"></script>
+<script src="culture-humor-ui.js?v=1.0"></script>
 <script src="songs-data.js?v=2.0.1"></script>
 <script src="songs-ui.js?v=2.0.1"></script>
 <script>

@@ -1,0 +1,1193 @@
+/* ═════════════════════════════════════════════════════════════
+   말팝 MalPop — 😂 나라별 유머·속뜻·문화 100팩 데이터 (v1.0 · 2026-12-27)
+   · 10개국 × 10개 = 정확히 100개 (en·ja·zh·es·fr·de·vi·th·id·pt)
+   · 각 항목: id / lang / type(유머·드립|속뜻·완곡|말장난|문화 반전) /
+     phrase(원어) / pron(한글 발음) / literal(겉뜻) / real(속뜻·반전) / tip(꿀팁) / example(원어민 대화 1줄)
+   · window.MALPOP_CULTURE_HUMOR — culture-humor-ui.js 가 읽어서 😂 나라별 유머·속뜻 100 화면을 그린다
+   · 원본: tmp/culture_humor_build.py → 이 파일 생성 (직접 편집보다 원본 수정 후 재빌드)
+   ═════════════════════════════════════════════════════════════ */
+window.MALPOP_CULTURE_HUMOR = {
+ "version": "1.0",
+ "updated": "2026-12-27",
+ "title": "😂 나라별 유머·속뜻 100",
+ "langs": [
+  {
+   "id": "en",
+   "flag": "🇺🇸",
+   "name": "영어",
+   "region": "미국·영어",
+   "tts": "en-US"
+  },
+  {
+   "id": "ja",
+   "flag": "🇯🇵",
+   "name": "일본어",
+   "region": "일본",
+   "tts": "ja-JP"
+  },
+  {
+   "id": "zh",
+   "flag": "🇨🇳",
+   "name": "중국어",
+   "region": "중국",
+   "tts": "zh-CN"
+  },
+  {
+   "id": "es",
+   "flag": "🇪🇸",
+   "name": "스페인어",
+   "region": "스페인어권",
+   "tts": "es-ES"
+  },
+  {
+   "id": "fr",
+   "flag": "🇫🇷",
+   "name": "프랑스어",
+   "region": "프랑스",
+   "tts": "fr-FR"
+  },
+  {
+   "id": "de",
+   "flag": "🇩🇪",
+   "name": "독일어",
+   "region": "독일",
+   "tts": "de-DE"
+  },
+  {
+   "id": "vi",
+   "flag": "🇻🇳",
+   "name": "베트남어",
+   "region": "베트남",
+   "tts": "vi-VN"
+  },
+  {
+   "id": "th",
+   "flag": "🇹🇭",
+   "name": "태국어",
+   "region": "태국",
+   "tts": "th-TH"
+  },
+  {
+   "id": "id",
+   "flag": "🇮🇩",
+   "name": "인도네시아어",
+   "region": "인도네시아",
+   "tts": "id-ID"
+  },
+  {
+   "id": "pt",
+   "flag": "🇵🇹",
+   "name": "포르투갈어",
+   "region": "브라질·포르투갈",
+   "tts": "pt-BR"
+  }
+ ],
+ "types": [
+  "유머·드립",
+  "속뜻·완곡",
+  "말장난",
+  "문화 반전"
+ ],
+ "items": [
+  {
+   "id": "ch-en-01",
+   "lang": "en",
+   "type": "문화 반전",
+   "phrase": "Break a leg!",
+   "pron": "브레이크 어 레그",
+   "literal": "다리를 부러뜨려라!",
+   "real": "공연·오디션·시험을 앞둔 사람에게 '잘해! 행운을 빌어!' — 무대에서는 Good luck이 불운을 부른다고 여겨 일부러 반대로 말한다.",
+   "tip": "시험·면접에도 쓰지만 공연·오디션·경기 전에 쓰면 원어민 감탄이 터진다. 다리를 걱정해 줄 필요는 없다.",
+   "example": "A: Break a leg tonight! — B: Thanks, I'm so nervous. (A: 오늘 밤 무대 잘해! — B: 고마워, 너무 떨려.)"
+  },
+  {
+   "id": "ch-en-02",
+   "lang": "en",
+   "type": "유머·드립",
+   "phrase": "Spill the tea",
+   "pron": "스필 더 티",
+   "literal": "차를 쏟아라",
+   "real": "썰 좀 풀어 봐! / 재밌는 소식 다 말해 봐 — 'tea'가 '가십·썰'이라는 뜻의 슬랭.",
+   "tip": "친한 친구끼리만. 윗사람에게 쓰면 '남 얘기나 하자'처럼 들려 무례할 수 있다.",
+   "example": "A: So spill the tea — what happened? — B: You won't believe it. (A: 썰 좀 풀어 봐, 무슨 일이 있었어? — B: 믿기 힘들 거야.)"
+  },
+  {
+   "id": "ch-en-03",
+   "lang": "en",
+   "type": "속뜻·완곡",
+   "phrase": "It's not my cup of tea.",
+   "pron": "잇츠 낫 마이 컵 어브 티",
+   "literal": "그것은 내 차 한 잔이 아니다",
+   "real": "내 취향이 아니에요 — '싫다'고 직접 말하지 않고 부드럽게 비선호·거절을 표현한다.",
+   "tip": "음식·취향·작품 등에 두루 쓴다. 사람을 평가할 때는 거의 쓰지 않는다.",
+   "example": "A: Wanna try some durian? — B: It's not really my cup of tea. (A: 두리안 좀 먹어 볼래? — B: 저는 별로 취향이 아니에요.)"
+  },
+  {
+   "id": "ch-en-04",
+   "lang": "en",
+   "type": "말장난",
+   "phrase": "When pigs fly",
+   "pron": "웬 피그즈 플라이",
+   "literal": "돼지가 하늘을 날 때",
+   "real": "절대 안 일어난다 / 그런 날은 오지 않아 — 돼지가 날 일이 없다는 뜻의 단호한 부정.",
+   "tip": "상대의 말이 '절대 안 된다'고 돌려 말할 때. 'Never'보다 훨씬 유머러스하다.",
+   "example": "A: Will he ever apologize? — B: When pigs fly! (A: 걔가 사과할까? — B: 절대 안 하지!)"
+  },
+  {
+   "id": "ch-en-05",
+   "lang": "en",
+   "type": "말장난",
+   "phrase": "A piece of cake",
+   "pron": "어 피스 어브 케이크",
+   "literal": "케이크 한 조각",
+   "real": "식은 죽 먹기 / 누워서 떡 먹기 — 아주 쉬운 일.",
+   "tip": "시험·운전·요리 뭐든 '엄청 쉬워'를 이 한마디로 끝낸다.",
+   "example": "A: Was the test hard? — B: No, it was a piece of cake. (A: 시험 어려웠어? — B: 아니, 식은 죽 먹기였어.)"
+  },
+  {
+   "id": "ch-en-06",
+   "lang": "en",
+   "type": "문화 반전",
+   "phrase": "Bless your heart",
+   "pron": "블레스 유어 하트",
+   "literal": "당신의 마음을 축복합니다",
+   "real": "미국 남부의 이중인격 인사 — 진심 어린 '아이고 안됐어'일 수도, '허… 저건 좀…' 하는 은근한 비꼬움일 수도 있다.",
+   "tip": "남부 사람이 슬쩍 웃으며 쓰면 칭찬이 아니라 놀림일 수 있다. 표정과 눈치를 같이 보라.",
+   "example": "A: I put the milk in the cupboard again… — B: Bless your heart. (A: 내가 또 우유를 찬장에 넣었네… — B: 아이고, 참….)"
+  },
+  {
+   "id": "ch-en-07",
+   "lang": "en",
+   "type": "속뜻·완곡",
+   "phrase": "I'm feeling under the weather.",
+   "pron": "아임 필링 언더 더 웨더",
+   "literal": "나는 날씨 아래에 있는 기분이다",
+   "real": "몸이 좀 안 좋아요 — '아프다'를 부드럽게 돌린 표현(가벼운 감기·컨디션 난조).",
+   "tip": "회사·약속을 미룰 때 가장 무난한 표현. 중병일 땐 'sick'을 쓴다.",
+   "example": "A: You look tired. — B: Yeah, I'm a bit under the weather. (A: 피곤해 보여. — B: 응, 좀 몸이 안 좋아.)"
+  },
+  {
+   "id": "ch-en-08",
+   "lang": "en",
+   "type": "유머·드립",
+   "phrase": "Bob's your uncle!",
+   "pron": "밥즈 유어 엉클",
+   "literal": "밥이 네 삼촌이다!",
+   "real": "(영국) 이렇게만 하면 끝! / 뚝딱 완성! — 일이 쉽게 끝났을 때 쓰는 만능 마무리말.",
+   "tip": "영국·호주에서 자주 쓴다. 설명 끝에 붙이면 유쾌한 여운이 남는다.",
+   "example": "A: Add sugar, stir, and Bob's your uncle! — B: That easy? (A: 설탕 넣고 젓기만 하면 끝! — B: 그렇게 쉬워?)"
+  },
+  {
+   "id": "ch-en-09",
+   "lang": "en",
+   "type": "속뜻·완곡",
+   "phrase": "With all due respect…",
+   "pron": "위드 올 듀 리스펙트",
+   "literal": "마땅히 드릴 존경심을 다해…",
+   "real": "실례지만 반대합니다 — 뒤에 오는 말은 거의 100% 반대·비판. '존경합니다만'이라며 디스를 시작하는 화법.",
+   "tip": "뒤에 'but'이 생략돼 있어 더 위험하다. 상사의 말을 정중히 반박할 때만 쓰는 격식체.",
+   "example": "A: With all due respect, that plan won't work. — B: Go on. (A: 실례지만, 그 계획은 안 될 것 같습니다. — B: 계속 말해 보세요.)"
+  },
+  {
+   "id": "ch-en-10",
+   "lang": "en",
+   "type": "유머·드립",
+   "phrase": "I'm dead 💀",
+   "pron": "아임 데드",
+   "literal": "나는 죽었다",
+   "real": "완전 웃겨서 죽겠다 — 문자·SNS에서 'ㅋㅋㅋ 미침'보다 센 리액션. 실제로 아픈 게 아니다.",
+   "tip": "친구·SNS에서만. 직장 메일에는 금지. '💀'를 붙이면 더 생생하다.",
+   "example": "A: Look at this meme… — B: I'm dead 💀 (A: 이 짤 좀 봐… — B: ㅋㅋㅋ 웃겨 죽겠어)"
+  },
+  {
+   "id": "ch-ja-01",
+   "lang": "ja",
+   "type": "문화 반전",
+   "phrase": "やばい",
+   "pron": "야바이",
+   "literal": "위험하다 / 큰일이다",
+   "real": "지금은 '대박이다·완전 최고'라는 뜻으로도 훨씬 자주 쓴다 — 상황에 따라 최악도 최고도 되는 만능 감탄사.",
+   "tip": "뜻은 억양과 표정이 정한다. 젊은 층이 음식을 먹고 'やばい!' 하면 칭찬이다.",
+   "example": "A: このケーキ、やばい！ — B: でしょ？ (A: 이 케이크, 대박! — B: 그렇지?)"
+  },
+  {
+   "id": "ch-ja-02",
+   "lang": "ja",
+   "type": "속뜻·완곡",
+   "phrase": "大丈夫です",
+   "pron": "다이조오부데스",
+   "literal": "괜찮습니다",
+   "real": "문맥 따라 '괜찮아요'이자 '필요 없어요·사양합니다' — 가게에서 大丈夫です는 정중한 거절.",
+   "tip": "권유를 정중히 거절할 때 이 한마디면 된다. 要りません보다 부드럽다.",
+   "example": "A: 袋、いりますか？ — B: 大丈夫です。 (A: 봉투 필요하세요? — B: 괜찮아요.)"
+  },
+  {
+   "id": "ch-ja-03",
+   "lang": "ja",
+   "type": "속뜻·완곡",
+   "phrase": "検討します",
+   "pron": "켄토오 시마스",
+   "literal": "검토하겠습니다",
+   "real": "비즈니스에서 사실상 '거절' — '전향적으로 검토하겠습니다'도 거의 NO. 기다려도 답이 잘 안 온다.",
+   "tip": "이 말 뒤에 답을 기다리지 말고 다른 안을 준비하라. 승낙으로 믿으면 안 된다.",
+   "example": "A: ご検討いただけますか？ — B: 社内で検討します。 (A: 검토해 주실 수 있나요? — B: 사내에서 검토하겠습니다.)"
+  },
+  {
+   "id": "ch-ja-04",
+   "lang": "ja",
+   "type": "유머·드립",
+   "phrase": "草",
+   "pron": "쿠사",
+   "literal": "풀",
+   "real": "ㅋㅋㅋㅋ — 笑う(warau)의 '笑'가 'わら'로 읽혀 '풀이 자란다'에서 온 인터넷 웃음 기호.",
+   "tip": "SNS·라인에서만. 윗사람에게 보내면 'ㅋ'만큼 실례가 될 수 있다.",
+   "example": "A: 昨日また財布忘れた… — B: 草 (A: 어제 또 지갑 잃어버렸어… — B: ㅋㅋㅋ)"
+  },
+  {
+   "id": "ch-ja-05",
+   "lang": "ja",
+   "type": "유머·드립",
+   "phrase": "それな",
+   "pron": "소레나",
+   "literal": "그것이네",
+   "real": "그거야! / 완전 공감 — 젊은 층의 최강 맞장구. 'そうだよね'를 초압축한 말.",
+   "tip": "상대 말에 공감할 때 사실상 뭐든 통한다. 웃으며 동조할 때만.",
+   "example": "A: 明日、月曜日か… — B: それな。 (A: 내일 월요일이네… — B: 그러니까.)"
+  },
+  {
+   "id": "ch-ja-06",
+   "lang": "ja",
+   "type": "말장난",
+   "phrase": "猫の手も借りたい",
+   "pron": "네코노 테모 카리타이",
+   "literal": "고양이 손이라도 빌리고 싶다",
+   "real": "너무 바빠서 아무라도 도와줬으면 하는 상태 — 고양이 손이라도 빌릴 만큼 정신없다.",
+   "tip": "일이 폭주할 때 자조 섞어 쓰는 관용구. 진짜로 고양이를 찾지는 않는다.",
+   "example": "A: 忙しそうだね。 — B: 猫の手も借りたいよ。 (A: 바빠 보인다. — B: 고양이 손이라도 빌리고 싶을 정도야.)"
+  },
+  {
+   "id": "ch-ja-07",
+   "lang": "ja",
+   "type": "말장난",
+   "phrase": "猿も木から落ちる",
+   "pron": "사루모 키카라 오치루",
+   "literal": "원숭이도 나무에서 떨어진다",
+   "real": "나무 타기의 달인인 원숭이도 떨어지듯 전문가도 실수한다 — 한국 속담 '원숭이도 나무에서 떨어진다'와 같은 말.",
+   "tip": "실수한 선배·고수를 다독일 때. 윗사람에게는 실례가 될 수 있어 동료끼리.",
+   "example": "A: ベテランの彼がミスを… — B: 猿も木から落ちるからね。 (A: 베테랑인 그가 실수를… — B: 원숭이도 나무에서 떨어지지.)"
+  },
+  {
+   "id": "ch-ja-08",
+   "lang": "ja",
+   "type": "문화 반전",
+   "phrase": "空気を読む",
+   "pron": "쿠우키오 요무",
+   "literal": "공기를 읽다",
+   "real": "분위기·눈치를 파악하다 — 일본 사회에서 말보다 중요한 기술. 반대말 '空気が読めない(KY)'는 최강의 욕.",
+   "tip": "회의·술자리에서 '지금 이 말 해도 되나'를 아는 게 바로 이것. 못하면 KY 소리를 듣는다.",
+   "example": "A: ちょっと空気を読んでよ。 — B: ごめん… (A: 좀 눈치를 보라니까. — B: 미안….)"
+  },
+  {
+   "id": "ch-ja-09",
+   "lang": "ja",
+   "type": "유머·드립",
+   "phrase": "ワンチャン",
+   "pron": "완찬",
+   "literal": "원 챈스 (one chance)",
+   "real": "혹시 한 번 가능할지도? / 반짝 기회 — one chance를 줄인 일본식 말로 '가능성 조금'이라는 뜻.",
+   "tip": "연애·복권·회식 참석 등 가벼운 기대를 담아. 확정은 아니다.",
+   "example": "A: 今夜、行く？ — B: ワンチャン行けるかも。 (A: 오늘 밤 갈 거야? — B: 어쩌면 갈 수 있을지도.)"
+  },
+  {
+   "id": "ch-ja-10",
+   "lang": "ja",
+   "type": "속뜻·완곡",
+   "phrase": "微妙",
+   "pron": "비묘오",
+   "literal": "미묘하다",
+   "real": "별로다 / 그저 그렇다 / 글쎄 — '안 좋다'를 직접 말하지 않고 돌리는 일본식 완곡 거절.",
+   "tip": "'맛있어?'에 微妙라고 답하면 '그저 그렇다, 내 입맛엔 별로'라는 뜻.",
+   "example": "A: この店、どう？ — B: うーん、微妙。 (A: 이 가게 어때? — B: 음… 글쎄 별로.)"
+  },
+  {
+   "id": "ch-zh-01",
+   "lang": "zh",
+   "type": "문화 반전",
+   "phrase": "加油！",
+   "pron": "자여우!",
+   "literal": "기름을 더해라!",
+   "real": "힘내! / 화이팅! — 경기·시험·일을 앞둔 사람을 응원하는 중국 최고의 만능 격려.",
+   "tip": "어떤 상황의 응원에도 통한다. '기름 넣기'에서 경기 응원으로 굳은 말.",
+   "example": "A: 明天考试，好紧张。 — B: 加油！ (A: 내일 시험, 너무 떨려. — B: 힘내!)"
+  },
+  {
+   "id": "ch-zh-02",
+   "lang": "zh",
+   "type": "말장난",
+   "phrase": "吃醋",
+   "pron": "츠어추",
+   "literal": "식초를 먹다",
+   "real": "질투하다 / 샘내다 — 특히 연인이 다른 이성에게 신경 쓸 때 '식초를 마신다'고 표현한다.",
+   "tip": "연인·친구 사이 가벼운 질투에. 직장 경쟁 질투에는 嫉妒를 쓴다.",
+   "example": "A: 你怎么一直看她的照片？ — B: 吃醋了？ (A: 왜 자꾸 그녀 사진을 봐? — B: 질투 나?)"
+  },
+  {
+   "id": "ch-zh-03",
+   "lang": "zh",
+   "type": "말장난",
+   "phrase": "拍马屁",
+   "pron": "파이 마 피",
+   "literal": "말 엉덩이를 치다",
+   "real": "아첨하다 / 아부하다 — 말을 탈 때 엉덩이를 두드려 기분을 맞춰 주던 데서 온 말.",
+   "tip": "동료가 윗사람에게 아첨할 때 수근대는 말. 당사자에게는 쓰지 말 것.",
+   "example": "A: 他又在夸老板了。 — B: 净会拍马屁。 (A: 걔가 또 사장님 칭찬하네. — B: 아부만 잘해.)"
+  },
+  {
+   "id": "ch-zh-04",
+   "lang": "zh",
+   "type": "속뜻·완곡",
+   "phrase": "马马虎虎",
+   "pron": "마마 후후",
+   "literal": "말 말 호랑이 호랑이",
+   "real": "그저 그래요 / 쏘쏘 — 안부에 답할 때 '그럭저럭 괜찮다'는 뜻. 말·호랑이와는 상관없다.",
+   "tip": "최고보다 겸손하게. '대충대충'이란 뜻도 있어 일을 마마후후하게 하면 혼난다.",
+   "example": "A: 最近怎么样？ — B: 马马虎虎吧。 (A: 요즘 어때? — B: 그저 그래.)"
+  },
+  {
+   "id": "ch-zh-05",
+   "lang": "zh",
+   "type": "속뜻·완곡",
+   "phrase": "随便",
+   "pron": "쒜이 삐엔",
+   "literal": "마음대로",
+   "real": "아무거나 괜찮아 — 하지만 메뉴를 고를 때 随便라고만 하면 뭘 원하는지 영영 안 알려 준다.",
+   "tip": "상대가 '뭐 먹을래?'라고 물을 때 随便는 '아무거나'가 아니라 '알아서 골라 줘'에 가깝다.",
+   "example": "A: 吃什么？ — B: 随便。 (A: 뭐 먹을까? — B: 아무거나.)"
+  },
+  {
+   "id": "ch-zh-06",
+   "lang": "zh",
+   "type": "유머·드립",
+   "phrase": "内卷",
+   "pron": "네이 쥐엔",
+   "literal": "안으로 말다",
+   "real": "과잉 경쟁 — 남보다 더 하려고 서로 치고 올라가 다 같이 지치는 상황. 신조어.",
+   "tip": "학교·직장·입시의 쓸데없는 경쟁을 비꼴 때. 卷 한 글자로도 쓴다.",
+   "example": "A: 大家都在加班，谁敢走？ — B: 太卷了！ (A: 다들 야근하는데 누가 나가겠어? — B: 너무 과잉 경쟁이야!)"
+  },
+  {
+   "id": "ch-zh-07",
+   "lang": "zh",
+   "type": "유머·드립",
+   "phrase": "躺平",
+   "pron": "탕 핑",
+   "literal": "평평하게 눕다",
+   "real": "누워 버리기 — 경쟁을 포기하고 편하게 사는 삶의 태도. 内卷의 반대말.",
+   "tip": "일·경쟁이 부담스러울 때 자조로. 윗사람이 躺平을 비판하면 '열심히 안 한다'는 뜻.",
+   "example": "A: 不想努力了。 — B: 那就躺平吧。 (A: 더 이상 노력하기 싫어. — B: 그럼 그냥 눕자.)"
+  },
+  {
+   "id": "ch-zh-08",
+   "lang": "zh",
+   "type": "유머·드립",
+   "phrase": "吃瓜",
+   "pron": "츠 꽈",
+   "literal": "수박을 먹다",
+   "real": "남의 일·연예 가십을 구경하며 수다 떨다 — '팝콘 들고 구경하기'.",
+   "tip": "댓글의 吃瓜群众은 '구경하는 대중'. 남의 사생활엔 조심해서.",
+   "example": "A: 又出大瓜了！ — B: 快说，我吃瓜。 (A: 또 대박 가십 떴어! — B: 얼른 말해, 구경할게.)"
+  },
+  {
+   "id": "ch-zh-09",
+   "lang": "zh",
+   "type": "속뜻·완곡",
+   "phrase": "哪里哪里",
+   "pron": "나리 나리",
+   "literal": "어디 어디",
+   "real": "별말씀을요 / 과찬이세요 — 칭찬을 겸손하게 받아치는 정석 답.",
+   "tip": "칭찬받았을 때 이 한마디면 겸손·예의 완성.",
+   "example": "A: 你中文说得真好！ — B: 哪里哪里。 (A: 중국어 정말 잘하시네요! — B: 별말씀을요.)"
+  },
+  {
+   "id": "ch-zh-10",
+   "lang": "zh",
+   "type": "문화 반전",
+   "phrase": "辛苦了",
+   "pron": "신쿠 러",
+   "literal": "수고했다",
+   "real": "직장·일을 마친 동료에게 건네는 '수고하셨어요' — 윗사람이 아랫사람에게도, 아랫사람이 윗사람에게도 OK.",
+   "tip": "한국처럼 윗사람만이 아니라 서로에게 쓴다. 스쳐 지나는 동료에게도.",
+   "example": "A: 今天的活儿干完了。 — B: 辛苦了！ (A: 오늘 일 다 끝났어요. — B: 수고하셨어요!)"
+  },
+  {
+   "id": "ch-es-01",
+   "lang": "es",
+   "type": "유머·드립",
+   "phrase": "¡Qué onda!",
+   "pron": "께 온다!",
+   "literal": "무슨 파동이야!",
+   "real": "(멕시코) 어때? / 무슨 일이야? — 가벼운 인사이자 감탄. '와우'처럼도 쓴다.",
+   "tip": "멕시코·중미 젊은 층의 인사. 스페인에서 쓰면 멕시코 말투로 들린다.",
+   "example": "A: ¡Qué onda! — B: Todo bien. (A: 어, 잘 지내? — B: 다 좋아.)"
+  },
+  {
+   "id": "ch-es-02",
+   "lang": "es",
+   "type": "유머·드립",
+   "phrase": "Me importa un pimiento",
+   "pron": "메 임포르타 운 피미엔토",
+   "literal": "나는 피망 한 개만큼 중요하다",
+   "real": "전혀 관심 없어 / 알 바 아니야 — '피망만큼도 신경 안 쓴다'는 표현.",
+   "tip": "친구끼리만. 공식 자리에서는 'No es relevante'처럼 정중하게.",
+   "example": "A: ¿Te molesta si fumo? — B: Me importa un pimiento. (A: 담배 피워도 돼? — B: 난 전혀 상관없어.)"
+  },
+  {
+   "id": "ch-es-03",
+   "lang": "es",
+   "type": "말장난",
+   "phrase": "Es pan comido",
+   "pron": "에스 판 꼬미도",
+   "literal": "먹은 빵이다",
+   "real": "식은 죽 먹기 / 아주 쉬운 일 — 빵을 먹듯 쉽다.",
+   "tip": "시험·요리·숙제 뭐든 쉬운 일에. 스페인·중남미 모두 통한다.",
+   "example": "A: ¿Y el examen? — B: Pan comido. (A: 시험은? — B: 식은 죽 먹기였어.)"
+  },
+  {
+   "id": "ch-es-04",
+   "lang": "es",
+   "type": "말장난",
+   "phrase": "Tomar el pelo",
+   "pron": "또마르 엘 펠로",
+   "literal": "털을 잡다",
+   "real": "놀리다 / 장난으로 속이다 — '¿Me estás tomando el pelo?'는 '나 놀리는 거야?'.",
+   "tip": "가벼운 장난에. 진짜 화났을 때 쓰면 싸움도 난다.",
+   "example": "A: ¿Me estás tomando el pelo? — B: ¡Solo un poco! (A: 나 놀리는 거야? — B: 조금만이야!)"
+  },
+  {
+   "id": "ch-es-05",
+   "lang": "es",
+   "type": "문화 반전",
+   "phrase": "Ahorita",
+   "pron": "아오리따",
+   "literal": "지금 조금 (ahora + -ita)",
+   "real": "멕시코·중남미의 마법의 단어 — '곧', '이따가', '지금', 심하면 '절대(안)'까지 문맥 따라 다르다.",
+   "tip": "약속 시간으로 들었다면 기대하지 말 것. 정확한 시각을 원하면 '¿A qué hora exactamente?'.",
+   "example": "A: ¿Ahorita vienes? — B: Sí, ahorita… (A: 지금 와? — B: 응, 이따…(아마도))"
+  },
+  {
+   "id": "ch-es-06",
+   "lang": "es",
+   "type": "속뜻·완곡",
+   "phrase": "No pasa nada",
+   "pron": "노 빠사 나다",
+   "literal": "아무 일도 일어나지 않는다",
+   "real": "괜찮아요 / 별거 아니에요 — 사과에 대한 스페인식 쿨한 대답.",
+   "tip": "사과받을 때. 큰 문제여도 일단 이렇게 말하며 분위기를 풀어 준다.",
+   "example": "A: Perdón por llegar tarde. — B: No pasa nada. (A: 늦어서 미안해. — B: 괜찮아.)"
+  },
+  {
+   "id": "ch-es-07",
+   "lang": "es",
+   "type": "속뜻·완곡",
+   "phrase": "Lo pensaré",
+   "pron": "로 펜사레",
+   "literal": "그것을 생각해 볼게",
+   "real": "생각해 볼게(= 거절) — 스페인어권에서 이 말이 나오면 '안 한다'고 봐야 한다.",
+   "tip": "청혼·제안·영업에 대한 부드러운 거절. 답을 재촉하지 말 것.",
+   "example": "A: ¿Te vienes a la fiesta? — B: Lo pensaré. (A: 파티 올래? — B: 생각해 볼게.)"
+  },
+  {
+   "id": "ch-es-08",
+   "lang": "es",
+   "type": "유머·드립",
+   "phrase": "Meter la pata",
+   "pron": "메떼르 라 빠따",
+   "literal": "발을 집어넣다",
+   "real": "실수하다 / 실언하다 — 말실수·큰 실수를 '발을 박았다'고 표현한다.",
+   "tip": "자기 실수를 가볍게 자조할 때. 상대의 실수에 쓰면 약간 찌르는 느낌.",
+   "example": "A: Dije su nombre equivocado… — B: ¡Metiste la pata! (A: 걔 이름을 잘못 불렀어… — B: 큰 실수 했네!)"
+  },
+  {
+   "id": "ch-es-09",
+   "lang": "es",
+   "type": "문화 반전",
+   "phrase": "La sobremesa",
+   "pron": "라 소브레메사",
+   "literal": "식탁 위 (sobre la mesa)",
+   "real": "식사 후 자리를 뜨지 않고 커피·수다로 1~2시간 보내는 시간 — 스페인·중남미의 핵심 문화.",
+   "tip": "식당에서 계산 후에도 바로 나가지 않아도 된다. 그게 예의다.",
+   "example": "A: ¿Otro café? — B: Claro, la sobremesa es sagrada. (A: 커피 한잔 더? — B: 그럼, 소브레메사는 신성하지.)"
+  },
+  {
+   "id": "ch-es-10",
+   "lang": "es",
+   "type": "말장난",
+   "phrase": "Ser un pez gordo",
+   "pron": "세르 운 뻬스 고르도",
+   "literal": "뚱뚱한 물고기다",
+   "real": "거물이다 / 큰 인물 — 뚱뚱한 물고기가 곧 큰 사람.",
+   "tip": "비즈니스·정치 뉴스에서. 남 흉을 볼 땐 '그 사람이 거물이야' 정도로.",
+   "example": "A: ¿Quién es ese? — B: Un pez gordo de la empresa. (A: 저 사람 누구야? — B: 회사의 큰 인물이야.)"
+  },
+  {
+   "id": "ch-fr-01",
+   "lang": "fr",
+   "type": "말장난",
+   "phrase": "C'est du gâteau",
+   "pron": "세 뒤 가또",
+   "literal": "그것은 케이크다",
+   "real": "식은 죽 먹기 / 꿀 먹기 — 케이크처럼 쉬운 일.",
+   "tip": "시험·업무 뭐든. 'C'est pas du gâteau'라고 하면 '쉽지 않다'.",
+   "example": "A: Et le permis de conduire ? — B: C'est du gâteau ! (A: 운전면허는? — B: 식은 죽 먹기야!)"
+  },
+  {
+   "id": "ch-fr-02",
+   "lang": "fr",
+   "type": "말장난",
+   "phrase": "Poser un lapin",
+   "pron": "포제 앵 라팽",
+   "literal": "토끼를 놓다",
+   "real": "약속에 바람맞히다 — 연인·친구가 약속 장소에 나타나지 않는 것.",
+   "tip": "'Il m'a posé un lapin'은 '걔가 나를 바람맞혔어'. 가볍게는 친구 약속에도.",
+   "example": "A: Il est où ? — B: Il m'a posé un lapin ! (A: 걔 어디 있어? — B: 나를 바람맞혔어!)"
+  },
+  {
+   "id": "ch-fr-03",
+   "lang": "fr",
+   "type": "문화 반전",
+   "phrase": "Avoir le coup de foudre",
+   "pron": "아부아르 르 쿠 드 푸드르",
+   "literal": "벼락을 맞다",
+   "real": "첫눈에 반하다 — 번개처럼 단번에 사랑에 빠지는 것.",
+   "tip": "연애에서만 쓴다. 우정에는 거의 쓰지 않는다.",
+   "example": "A: Vous vous êtes connus comment ? — B: On a eu un coup de foudre. (A: 어떻게 만났어요? — B: 첫눈에 반했어요.)"
+  },
+  {
+   "id": "ch-fr-04",
+   "lang": "fr",
+   "type": "속뜻·완곡",
+   "phrase": "Bof",
+   "pron": "보프",
+   "literal": "(감탄사) 흥…",
+   "real": "별로 / 그저 그래 / 글쎄 — 입맛·평가가 시큰둥하다는 프랑스식 한 글자 반응.",
+   "tip": "친구끼리. 윗사람에게는 'Intéressant…'처럼 돌려 말하라.",
+   "example": "A: Tu aimes ce film ? — B: Bof… (A: 이 영화 좋아해? — B: 글쎄… 별로.)"
+  },
+  {
+   "id": "ch-fr-05",
+   "lang": "fr",
+   "type": "속뜻·완곡",
+   "phrase": "C'est pas mal",
+   "pron": "세 파 말",
+   "literal": "나쁘지 않다",
+   "real": "꽤 괜찮다 — 프랑스어의 대표적 절제 칭찬. '나쁘지 않다'고 하면 실제로는 꽤 좋다는 뜻.",
+   "tip": "프랑스인이 Pas mal이라고 하면 칭찬으로 받아들여라. 최고 칭찬은 'Excellent'.",
+   "example": "A: Ton plat est comment ? — B: Pas mal du tout ! (A: 네 요리 어때? — B: 꽤 괜찮은데!)"
+  },
+  {
+   "id": "ch-fr-06",
+   "lang": "fr",
+   "type": "유머·드립",
+   "phrase": "C'est pas faux",
+   "pron": "세 파 포",
+   "literal": "거짓은 아니다",
+   "real": "맞는 말인데? / 일리 있다 — 유명 시트콤 Kaamelott에서 퍼진 한 줄 동의.",
+   "tip": "상대 말이 맞는데 억울하게 정확할 때. 살짝 놀리듯.",
+   "example": "A: Tu es en retard… — B: C'est pas faux. (A: 너 늦었어… — B: 그르네, 틀린 말은 아니지.)"
+  },
+  {
+   "id": "ch-fr-07",
+   "lang": "fr",
+   "type": "유머·드립",
+   "phrase": "Je suis crevé",
+   "pron": "주 쉬 크레베",
+   "literal": "나는 터졌다",
+   "real": "완전 지쳤어 / 녹초가 됐어 — crevé(터지다·죽다)에서 '매우 피곤하다'.",
+   "tip": "편한 사이에서만. 격식으로는 'Je suis épuisé(e)'.",
+   "example": "A: Ça va ? — B: Je suis crevé, j'ai trop bossé. (A: 괜찮아? — B: 완전 녹초야, 너무 일했어.)"
+  },
+  {
+   "id": "ch-fr-08",
+   "lang": "fr",
+   "type": "문화 반전",
+   "phrase": "Ça marche",
+   "pron": "사 마르슈",
+   "literal": "그것은 걷는다",
+   "real": "좋아요 / 알았어요 / 됐어요 — 프랑스 구어의 만능 '오케이'.",
+   "tip": "동료·친구끼리는 이 말 하나면 동의·승낙 끝. 격식은 'Entendu'.",
+   "example": "A: On se voit à 18h ? — B: Ça marche ! (A: 6시에 만날까? — B: 좋아!)"
+  },
+  {
+   "id": "ch-fr-09",
+   "lang": "fr",
+   "type": "유머·드립",
+   "phrase": "Tu m'étonnes",
+   "pron": "튀 메똥",
+   "literal": "너는 나를 놀라게 한다",
+   "real": "그러니까! / 당연하지 — 놀랐다는 말처럼 들리지만 실제로는 강한 동감.",
+   "tip": "상대가 뻔한 말을 했을 때 '당연하지'로. 억양에 힘을 주면 더 생생.",
+   "example": "A: Il fait froid aujourd'hui… — B: Tu m'étonnes ! (A: 오늘 춥네… — B: 그러니까!)"
+  },
+  {
+   "id": "ch-fr-10",
+   "lang": "fr",
+   "type": "속뜻·완곡",
+   "phrase": "Je t'aime bien",
+   "pron": "주 뗌 비엥",
+   "literal": "너를 좋아한다 (bien = 꽤)",
+   "real": "좋아해(호감·우정) — 이 말은 고백이 아니다. 'Je t'aime'가 '사랑해'로 진짜 고백.",
+   "tip": "'Je t'aime'를 섣불리 말하면 고백이 된다. 가볍게 호감을 표시할 땐 'Je t'aime bien'.",
+   "example": "A: Tu m'aimes ? — B: Je t'aime bien… (A: 나 사랑해? — B: 좋아해…(아직 그 단계는 아니야))"
+  },
+  {
+   "id": "ch-de-01",
+   "lang": "de",
+   "type": "유머·드립",
+   "phrase": "Da steppt der Bär!",
+   "pron": "다 슈테프트 데어 베어!",
+   "literal": "거기서 곰이 스텝을 밟는다!",
+   "real": "거기 완전 신난다 / 파티 분위기 대박 — 곰도 춤출 만큼 분위기가 뜨겁다는 말.",
+   "tip": "파티·축제·모임을 기대하며. 격식 자리에서는 'Es wird sehr lustig'.",
+   "example": "A: Kommst du heute Abend? — B: Na klar, da steppt der Bär! (A: 오늘 밤 올래? — B: 당연하지, 거기 완전 신나!)"
+  },
+  {
+   "id": "ch-de-02",
+   "lang": "de",
+   "type": "유머·드립",
+   "phrase": "Ich verstehe nur Bahnhof",
+   "pron": "이히 페어슈테헤 누어 반호프",
+   "literal": "나는 기차역만 이해한다",
+   "real": "하나도 못 알아듣겠다 — '기차역'만 들린다는 뜻.",
+   "tip": "상대 말이 어려워 이해 못 했을 때. 'Kein Wort verstanden'보다 웃긴 표현.",
+   "example": "A: Alles klar? — B: Ich verstehe nur Bahnhof. (A: 다 알았어? — B: 하나도 못 알아듣겠는데?)"
+  },
+  {
+   "id": "ch-de-03",
+   "lang": "de",
+   "type": "말장난",
+   "phrase": "Schwein haben",
+   "pron": "슈바인 하벤",
+   "literal": "돼지를 가지다",
+   "real": "운이 좋다 — 돼지가 행운의 상징이던 데서 온 관용구.",
+   "tip": "시험·복권·위기 모면 등 운 좋을 때. 'Glück haben'의 구어 버전.",
+   "example": "A: Du hast gewonnen? — B: Ja, Schwein gehabt! (A: 네가 이겼어? — B: 응, 운이 좋았지!)"
+  },
+  {
+   "id": "ch-de-04",
+   "lang": "de",
+   "type": "말장난",
+   "phrase": "Da liegt der Hund begraben",
+   "pron": "다 리크트 데어 훈트 베그라벤",
+   "literal": "거기에 개가 묻혀 있다",
+   "real": "바로 거기에 문제의 핵심이 있다 — '개가 묻힌 곳'이 곧 진짜 원인.",
+   "tip": "문제점을 짚을 때. 'Das ist der Punkt'보다 훨씬 독일식.",
+   "example": "A: Warum klappt es nicht? — B: Da liegt der Hund begraben! (A: 왜 안 되는 거야? — B: 바로 거기에 문제가 있지!)"
+  },
+  {
+   "id": "ch-de-05",
+   "lang": "de",
+   "type": "유머·드립",
+   "phrase": "Es ist mir Wurst",
+   "pron": "에스 이스트 미어 부어스트",
+   "literal": "그것은 나에게 소시지다",
+   "real": "나에게는 상관없어 / 아무래도 좋아 — Wurst가 '어찌 되든 상관없다'는 뜻.",
+   "tip": "친구끼리 가볍게. 'Egal'보다 더 구어적이고 유머러스.",
+   "example": "A: Pizza oder Pasta? — B: Mir Wurst! (A: 피자 아니면 파스타? — B: 아무거나 상관없어!)"
+  },
+  {
+   "id": "ch-de-06",
+   "lang": "de",
+   "type": "문화 반전",
+   "phrase": "Ich drücke dir die Daumen",
+   "pron": "이히 드뤼케 디어 디 다우멘",
+   "literal": "너의 엄지손가락을 누를게",
+   "real": "행운을 빌어! — 엄지손가락을 누르는 동작이 행운 기원의 부적.",
+   "tip": "시험·면접·경기 전에. 'Viel Glück'보다 마음이 담긴 표현.",
+   "example": "A: Ich habe morgen ein Vorstellungsgespräch. — B: Ich drücke dir die Daumen! (A: 내일 면접이야. — B: 행운을 빌어!)"
+  },
+  {
+   "id": "ch-de-07",
+   "lang": "de",
+   "type": "문화 반전",
+   "phrase": "Feierabend!",
+   "pron": "파이어아벤트!",
+   "literal": "축하의 저녁",
+   "real": "퇴근! / 오늘 일 끝! — 퇴근 시간이 되면 이 한마디로 다들 작별 인사.",
+   "tip": "회사에서 퇴근할 때 Feierabend!라고 하면 자연스럽다. Tschüss보다 정감.",
+   "example": "A: Ich mach Schluss für heute. — B: Feierabend! (A: 오늘은 이만 끝낼게. — B: 수고! 퇴근!)"
+  },
+  {
+   "id": "ch-de-08",
+   "lang": "de",
+   "type": "속뜻·완곡",
+   "phrase": "Jein",
+   "pron": "자인",
+   "literal": "Ja(예) + Nein(아니오) 합친 말",
+   "real": "그렇기도 하고 아니기도 해요 — 애매하게 답을 피할 때 쓰는 한 단어.",
+   "tip": "명확히 대답하기 곤란할 때. '네'도 '아니오'도 아님을 한 방에 표현.",
+   "example": "A: Gefällt dir das? — B: Jein… (A: 마음에 들어? — B: 글쎄, 반반…)"
+  },
+  {
+   "id": "ch-de-09",
+   "lang": "de",
+   "type": "속뜻·완곡",
+   "phrase": "Tja…",
+   "pron": "챠…",
+   "literal": "(감탄사) 음…",
+   "real": "글쎄 / 어쩔 수 없지 / 안타깝네 — 대답 대신 쓸 수 있는 만능 한숨.",
+   "tip": "상대 불운에 Tja라고만 하면 쿨하게 들린다. 위로는 'Das tut mir leid'.",
+   "example": "A: Ich habe den Bus verpasst. — B: Tja… (A: 버스 놓쳤어. — B: 어쩔 수 없지…)"
+  },
+  {
+   "id": "ch-de-10",
+   "lang": "de",
+   "type": "유머·드립",
+   "phrase": "Läuft bei dir!",
+   "pron": "로이프트 바이 디어!",
+   "literal": "너에게서 (잘) 돌아간다!",
+   "real": "너 완전 잘 풀린다 / 쩐다! — 청소년 슬랭에서 퍼진 '대단하다·멋지다' 감탄.",
+   "tip": "친한 동료·친구에게 가볍게. 격식 자리에서는 'Sehr gut gemacht'.",
+   "example": "A: Ich habe den Job bekommen! — B: Läuft bei dir! (A: 그 일자리 붙었어! — B: 완전 잘 풀리네!)"
+  },
+  {
+   "id": "ch-vi-01",
+   "lang": "vi",
+   "type": "유머·드립",
+   "phrase": "Chém gió",
+   "pron": "쩸 저",
+   "literal": "바람을 베다",
+   "real": "허풍 떨다 / 수다 떨다 — 바람을 베듯 말로 허공을 가르는 허세·수다.",
+   "tip": "친구끼리 웃으며. 남이 허풍 떨 때 'Chém gió kinh!'은 '허풍 대단한데!'.",
+   "example": "A: Anh chém gió kinh quá! — B: Thật mà! (A: 너 허풍 장난 아니네! — B: 진짜라니까!)"
+  },
+  {
+   "id": "ch-vi-02",
+   "lang": "vi",
+   "type": "유머·드립",
+   "phrase": "Cà khịa",
+   "pron": "까 키어",
+   "literal": "서로 찌르기",
+   "real": "은근히 놀리다 / 약 올리다 — 친구끼리 장난스럽게 찌르는 말.",
+   "tip": "친한 사이에 유머로. 상대가 예민하면 'trêu'가 더 안전하다.",
+   "example": "A: Hôm nay xinh thế! — B: Đừng cà khịa! (A: 오늘 예쁘네! — B: 놀리지 마!)"
+  },
+  {
+   "id": "ch-vi-03",
+   "lang": "vi",
+   "type": "유머·드립",
+   "phrase": "Trà xanh",
+   "pron": "짜 싸인",
+   "literal": "녹차",
+   "real": "겉은 순수한 척하지만 속을 썩이는 교활한 사람(주로 여자) — '녹차 같은'이라는 뜻의 신조어.",
+   "tip": "강한 비하어. 이 말을 들으면 정말 모욕으로 받는다.",
+   "example": "A: Cô ấy hiền lắm mà… — B: Trà xanh đấy! (A: 그녀는 순해 보이는데… — B: 녹차 같은 거야!)"
+  },
+  {
+   "id": "ch-vi-04",
+   "lang": "vi",
+   "type": "말장난",
+   "phrase": "Gà",
+   "pron": "가",
+   "literal": "닭",
+   "real": "초보 / 잘 못하는 사람 — 닭처럼 겁 많고 서툴다는 뜻. 'gà mờ'는 '완전 초보'.",
+   "tip": "게임·운전·업무 초보를 놀릴 때. 진지하게 쓰면 기분 상한다.",
+   "example": "A: Tôi mới chơi lần đầu. — B: Gà thế! (A: 처음 해 봐요. — B: 완전 초보네!)"
+  },
+  {
+   "id": "ch-vi-05",
+   "lang": "vi",
+   "type": "말장난",
+   "phrase": "Của rẻ là của ôi",
+   "pron": "꾸어 레 라 꾸어 오이",
+   "literal": "싼 물건은 시든(상한) 물건",
+   "real": "싼 게 비지떡 — 값싼 물건엔 이유가 있다.",
+   "tip": "쇼핑·중고 거래에서 자주. 싸다는 말에 혹할 때 스스로에게.",
+   "example": "A: Cái này chỉ 10 nghìn thôi! — B: Của rẻ là của ôi mà. (A: 이거 1만 동이래! — B: 싼 게 비지떡이라니까.)"
+  },
+  {
+   "id": "ch-vi-06",
+   "lang": "vi",
+   "type": "문화 반전",
+   "phrase": "Ăn cơm chưa?",
+   "pron": "안 껌 쯔어?",
+   "literal": "밥 먹었어?",
+   "real": "밥 먹었어? — 베트남식 '안녕!' 안부 인사. '예/아니오' 어느 쪽으로 답해도 OK.",
+   "tip": "길에서 만난 사람에게도 자연스럽게. 대답은 'Rồi'(먹었어요), 'Chưa'(아직이요).",
+   "example": "A: Ăn cơm chưa? — B: Rồi, cảm ơn anh. (A: 밥 먹었어요? — B: 네, 먹었어요. 감사합니다.)"
+  },
+  {
+   "id": "ch-vi-07",
+   "lang": "vi",
+   "type": "문화 반전",
+   "phrase": "Cố lên!",
+   "pron": "꼬 렌!",
+   "literal": "노력해서 올라가라!",
+   "real": "힘내! / 화이팅! — 베트남에서 가장 흔한 응원의 한마디.",
+   "tip": "시험·운동·힘든 일 앞둔 친구에게. 'cố gắng'보다 구어적.",
+   "example": "A: Mai tôi thi rồi. — B: Cố lên nhé! (A: 내일 시험이야. — B: 힘내!)"
+  },
+  {
+   "id": "ch-vi-08",
+   "lang": "vi",
+   "type": "유머·드립",
+   "phrase": "Bó tay",
+   "pron": "보 따이",
+   "literal": "손을 묶다",
+   "real": "손 쓸 수 없다 / 나도 모르겠다 / 어이없다 — 두 손 들었다는 뜻.",
+   "tip": "상대의 엉뚱한 행동에 'Bó tay luôn!'은 '나도 손 들었어!(어이없다)'.",
+   "example": "A: Tôi lại quên chìa khóa rồi… — B: Bó tay! (A: 또 열쇠 두고 왔어… — B: 손 쓸 수 없네!)"
+  },
+  {
+   "id": "ch-vi-09",
+   "lang": "vi",
+   "type": "속뜻·완곡",
+   "phrase": "Không sao đâu",
+   "pron": "콩 사오 더우",
+   "literal": "아무것도 아니다",
+   "real": "괜찮아요 / 별거 아니에요 — 사과·걱정에 대한 부드러운 안심.",
+   "tip": "사과받을 때. 더 짧게 'Không sao!'만 써도 된다.",
+   "example": "A: Xin lỗi nhé! — B: Không sao đâu. (A: 미안해! — B: 괜찮아요.)"
+  },
+  {
+   "id": "ch-vi-10",
+   "lang": "vi",
+   "type": "속뜻·완곡",
+   "phrase": "Để mai tính",
+   "pron": "더 마이 띤",
+   "literal": "내일 계산하자",
+   "real": "나중에 생각하자 / 미루자 — 오늘은 여기까지, 내일 다시 보자.",
+   "tip": "베트남식 여유 표현. 약속 잡을 때 이 말이면 기대하지 말 것.",
+   "example": "A: Làm bây giờ đi. — B: Thôi, để mai tính. (A: 지금 하자. — B: 됐어, 내일 생각하자.)"
+  },
+  {
+   "id": "ch-th-01",
+   "lang": "th",
+   "type": "문화 반전",
+   "phrase": "สู้ๆ นะ",
+   "pron": "수 수 나",
+   "literal": "싸워라, 싸워라",
+   "real": "힘내! / 화이팅! — 싸우라는 말이 아니라 응원의 만능 표현.",
+   "tip": "시험·운동·힘든 일에. 친구뿐 아니라 윗사람에게도 OK.",
+   "example": "A: พรุ่งนี้สอบแล้ว — B: สู้ๆ นะ! (A: 내일 시험이야 — B: 힘내!)"
+  },
+  {
+   "id": "ch-th-02",
+   "lang": "th",
+   "type": "속뜻·완곡",
+   "phrase": "ไม่เป็นไร",
+   "pron": "마이 펜 라이",
+   "literal": "아무것도 아니다",
+   "real": "괜찮아요 / 별거 아니에요 — 태국의 대표 '쿨한' 완곡 표현.",
+   "tip": "사과받을 때 이 말이면 분위기 끝. 억양을 부드럽게.",
+   "example": "A: ขอโทษนะ — B: ไม่เป็นไร (A: 미안해요 — B: 괜찮아요)"
+  },
+  {
+   "id": "ch-th-03",
+   "lang": "th",
+   "type": "속뜻·완곡",
+   "phrase": "ใจเย็นๆ",
+   "pron": "짜이 엔 엔",
+   "literal": "마음을 차갑게",
+   "real": "진정해 / 천천히 해 — 마음을 '차분하게 식히라'는 뜻.",
+   "tip": "흥분한 상대를 달랠 때. 윗사람에게 쓰면 약간 훈계조이니 주의.",
+   "example": "A: เขาไม่ตอบข้อความเลย! — B: ใจเย็นๆ (A: 걔가 문자를 안 봐! — B: 진정해, 천천히.)"
+  },
+  {
+   "id": "ch-th-04",
+   "lang": "th",
+   "type": "유머·드립",
+   "phrase": "แซ่บ",
+   "pron": "쎕",
+   "literal": "(이산 방언) 맵다",
+   "real": "맛있다 / 대박이다 / 섹시하다까지 — 이산(Esan) 방언에서 전국으로 퍼진 '최고다' 감탄.",
+   "tip": "음식·사람·상황 등 뭐든 '최고야'. 웃으며 크게 'แซ่บ!'.",
+   "example": "A: ลองลาบนี้สิ — B: แซ่บมาก! (A: 이 라플 좀 먹어 봐 — B: 완전 맛있어!)"
+  },
+  {
+   "id": "ch-th-05",
+   "lang": "th",
+   "type": "말장난",
+   "phrase": "หนีเสือปะจระเข้",
+   "pron": "니 쓰어 빠 쩌라케",
+   "literal": "호랑이를 피해 악어를 만난다",
+   "real": "호랑이를 피해 악어를 만나다 — 이 난리를 피했더니 더 큰 난리.",
+   "tip": "탈출구를 찾다가 더 큰 문제로 들어갈 때. '전전긍긍'과 비슷.",
+   "example": "A: ย้ายงานก็เจอเจ้านายแย่กว่าเดิม — B: หนีเสือปะจระเข้แล้ว! (A: 이직했더니 전 상사보다 더 별로야 — B: 호랑이 피해 악어 만났네!)"
+  },
+  {
+   "id": "ch-th-06",
+   "lang": "th",
+   "type": "말장난",
+   "phrase": "น้ำขึ้นให้รีบตัก",
+   "pron": "남 큰 하이 립 딱",
+   "literal": "물이 오르면 어서 퍼라",
+   "real": "물이 오를 때 어서 퍼 담아라 — 기회가 왔을 때 잡아라.",
+   "tip": "사업·투자·기회 얘기에서. 기회는 지나가면 다시 안 온다는 뜻.",
+   "example": "A: ควรซื้อตอนนี้ไหม? — B: น้ำขึ้นให้รีบตัก (A: 지금 사야 해? — B: 물 오를 때 퍼 담는 거야.)"
+  },
+  {
+   "id": "ch-th-07",
+   "lang": "th",
+   "type": "문화 반전",
+   "phrase": "กินข้าวหรือยัง",
+   "pron": "낀 카오 르 양",
+   "literal": "밥 먹었는가?",
+   "real": "밥 먹었어? — 태국식 안부 인사. '안녕'처럼 아무 때나.",
+   "tip": "대답은 'กินแล้ว'(먹었어요), 'ยังเลย'(아직이요). 거절의 뜻은 아니다.",
+   "example": "A: กินข้าวหรือยัง? — B: ยังเลยครับ (A: 밥 먹었어요? — B: 아직이요.)"
+  },
+  {
+   "id": "ch-th-08",
+   "lang": "th",
+   "type": "유머·드립",
+   "phrase": "งง",
+   "pron": "응응 (ngong)",
+   "literal": "(소리) 응—응",
+   "real": "어리둥절 / 뭐가 뭔지 모르겠다 — 인터넷·문자 단골 슬랭. 'งงมาก'는 '완전 혼란'.",
+   "tip": "문자·SNS에서. 읽는 소리는 '응응'에 가깝다.",
+   "example": "A: อธิบายอีกครั้งได้ไหม — B: งงมาก! (A: 다시 설명해 줄래? — B: 완전 헷갈려!)"
+  },
+  {
+   "id": "ch-th-09",
+   "lang": "th",
+   "type": "유머·드립",
+   "phrase": "อ้าว!",
+   "pron": "아오!",
+   "literal": "(감탄사) 어?",
+   "real": "어? / 어라? / 헉! — 예상 밖의 일에 터지는 태국식 만능 감탄사.",
+   "tip": "상대가 엉뚱한 말을 하거나 상황이 틀어졌을 때 짧게.",
+   "example": "A: ลืมกระเป๋าไว้ที่บ้าน… — B: อ้าว! (A: 가방 집에 두고 왔어… — B: 어라!)"
+  },
+  {
+   "id": "ch-th-10",
+   "lang": "th",
+   "type": "속뜻·완곡",
+   "phrase": "ตามใจ",
+   "pron": "땀 짜이",
+   "literal": "마음에 따라",
+   "real": "네 마음대로 해 / 알아서 해 — 좋게는 '편하게 해', 삐진 말투면 '그럼 맘대로 해'.",
+   "tip": "억양이 중요. 'ตามใจเลย'라고 길게 하면 '그럼 맘대로 해'라는 비꼼이 된다.",
+   "example": "A: จะกินอะไรดี? — B: ตามใจเลย (A: 뭐 먹을까? — B: 맘대로 해.)"
+  },
+  {
+   "id": "ch-id-01",
+   "lang": "id",
+   "type": "유머·드립",
+   "phrase": "Halu",
+   "pron": "할루",
+   "literal": "halusinasi(환각)를 줄인 말",
+   "real": "헛상상 / 망상 — 현실에 없는 걸 상상하며 좋은 꿈을 꾸는 사람을 놀릴 때.",
+   "tip": "친구가 헛소리·망상할 때 'Halu banget!'은 '완전 망상이야!'.",
+   "example": "A: Dia pasti jatuh cinta sama aku! — B: Halu banget! (A: 걔가 분명 나를 좋아해! — B: 완전 망상이야!)"
+  },
+  {
+   "id": "ch-id-02",
+   "lang": "id",
+   "type": "유머·드립",
+   "phrase": "Mager",
+   "pron": "마게르",
+   "literal": "malas gerak(움직이기 귀찮음)",
+   "real": "몸을 움직이기 싫다 / 집순이 기질 — 주말에 누워만 있고 싶은 상태.",
+   "tip": "주말·휴일 계획을 물을 때 'Mager nih'는 '나 오늘 집에 있을래'.",
+   "example": "A: Jalan yuk! — B: Mager, nanti aja. (A: 놀러 가자! — B: 귀찮아, 나중에.)"
+  },
+  {
+   "id": "ch-id-03",
+   "lang": "id",
+   "type": "유머·드립",
+   "phrase": "Baper",
+   "pron": "바퍼",
+   "literal": "bawa perasaan(감정을 챙김) 줄임",
+   "real": "과민반응 / 감정적으로 받아들이다 — 농담도 진지하게 받아 상처받는 사람.",
+   "tip": "친구가 장난을 너무 진지하게 받을 때 'Jangan baper!'는 '예민하게 받지 마!'.",
+   "example": "A: Dia bilang aku pelit… — B: Jangan baper, itu cuma bercanda. (A: 걔가 나보고 짠돌이라 했어… — B: 예민하게 받지 마, 그냥 농담이야.)"
+  },
+  {
+   "id": "ch-id-04",
+   "lang": "id",
+   "type": "말장난",
+   "phrase": "Kambing hitam",
+   "pron": "깜빙 히땀",
+   "literal": "검은 염소",
+   "real": "희생양 / 남의 죄를 뒤집어쓰는 사람.",
+   "tip": "억울하게 누명 쓰거나 책임 전가당할 때 'Aku dijadikan kambing hitam'.",
+   "example": "A: Kenapa aku yang disalahkan? — B: Kamu jadi kambing hitam. (A: 왜 나만 혼나? — B: 너가 희생양이 됐어.)"
+  },
+  {
+   "id": "ch-id-05",
+   "lang": "id",
+   "type": "말장난",
+   "phrase": "Buaya darat",
+   "pron": "부아야 다랏",
+   "literal": "육지 악어",
+   "real": "바람둥이 — 물에 있어야 할 악어가 땅에 있다는 뜻으로, 여자를 밝히는 남자.",
+   "tip": "웃으며 놀릴 때. 진지하게 쓰면 욕이다.",
+   "example": "A: Dia punya banyak pacar? — B: Dasar buaya darat! (A: 걔 애인이 여럿이야? — B: 이 바람둥이 같으니!)"
+  },
+  {
+   "id": "ch-id-06",
+   "lang": "id",
+   "type": "속뜻·완곡",
+   "phrase": "Santai aja",
+   "pron": "산따이 아자",
+   "literal": "그냥 편하게",
+   "real": "천천히 해 / 괜찮아 / 걱정 마 — 인도네시아식 여유의 한마디.",
+   "tip": "상대가 조급해할 때. 'Santai dulu'는 '잠깐 쉬어'.",
+   "example": "A: Deadline-nya besok! — B: Santai aja, bisa kok. (A: 마감이 내일이야! — B: 천천히 해, 할 수 있어.)"
+  },
+  {
+   "id": "ch-id-07",
+   "lang": "id",
+   "type": "속뜻·완곡",
+   "phrase": "Terserah",
+   "pron": "떠르사라",
+   "literal": "맡긴다",
+   "real": "네 맘대로 해 / 알 바 아니야 — 좋게는 '아무거나', 삐진 톤이면 '마음대로 해'.",
+   "tip": "메뉴 고를 때 Terserah만 반복하면 사실상 '알아서 해'라는 뜻이니 주의.",
+   "example": "A: Mau makan apa? — B: Terserah. (A: 뭐 먹을래? — B: 맘대로 해.)"
+  },
+  {
+   "id": "ch-id-08",
+   "lang": "id",
+   "type": "속뜻·완곡",
+   "phrase": "Lumayan",
+   "pron": "루마얀",
+   "literal": "충분히",
+   "real": "꽤 괜찮아 / 그럭저럭 — 겸손하게 '쏘쏘'라고 답할 때.",
+   "tip": "맛·월급·성적을 묻는 질문에 Lumayan이면 '나쁘지 않아'.",
+   "example": "A: Enak nggak? — B: Lumayan. (A: 맛있어? — B: 그럭저럭 괜찮아.)"
+  },
+  {
+   "id": "ch-id-09",
+   "lang": "id",
+   "type": "문화 반전",
+   "phrase": "Bapak / Ibu",
+   "pron": "바팍 / 이부",
+   "literal": "아버지 / 어머니",
+   "real": "연장자·상사·낯선 어른을 부르는 정중한 호칭 — '선생님·사장님' 자리에 그대로 쓴다.",
+   "tip": "이름을 몰라도 Bapak·Ibu만 붙이면 정중. 길 묻기·가게에서도 통한다.",
+   "example": "A: Selamat pagi, Bapak. — B: Pagi, silakan duduk. (A: 안녕하세요, 선생님. — B: 좋은 아침이에요, 앉으세요.)"
+  },
+  {
+   "id": "ch-id-10",
+   "lang": "id",
+   "type": "문화 반전",
+   "phrase": "Jam karet",
+   "pron": "잠 까렛",
+   "literal": "고무 시계",
+   "real": "시간이 고무줄처럼 늘어나는 인도네시아식 유연한 시간 약속 — '곧'이 30분~1시간이 되기도.",
+   "tip": "약속 시간이 늦어도 화내지 말 것. 중요할 땐 정확한 시각을 강조.",
+   "example": "A: Jam berapa datang? — B: Jam 7, jam karet lah. (A: 몇 시에 와? — B: 7시, 고무줄 시간이야 뭐.)"
+  },
+  {
+   "id": "ch-pt-01",
+   "lang": "pt",
+   "type": "문화 반전",
+   "phrase": "Tudo bem?",
+   "pron": "뚜두 벵?",
+   "literal": "모든 것이 좋아?",
+   "real": "잘 지내? — 브라질의 인사. 대답은 'Tudo bem!'으로 되받아 주는 게 자연스럽다.",
+   "tip": "대답이 뭐든 'Tudo bem'이면 웃으며 OK. 'Tudo bom?'도 같은 말.",
+   "example": "A: E aí, tudo bem? — B: Tudo bem! E você? (A: 어때, 잘 지내? — B: 잘 지내! 너는?)"
+  },
+  {
+   "id": "ch-pt-02",
+   "lang": "pt",
+   "type": "속뜻·완곡",
+   "phrase": "Beleza",
+   "pron": "베레자",
+   "literal": "아름다움",
+   "real": "좋아 / 오케이 / 괜찮아 — 브라질 구어의 만능 동의어.",
+   "tip": "친구끼리 'Beleza!'는 '오케이!'. 격식은 'Está bem'.",
+   "example": "A: Te espero às 8? — B: Beleza! (A: 8시에 기다릴게? — B: 좋아!)"
+  },
+  {
+   "id": "ch-pt-03",
+   "lang": "pt",
+   "type": "유머·드립",
+   "phrase": "Valeu",
+   "pron": "발레우",
+   "literal": "가치가 있었다 (valer 과거형)",
+   "real": "고마워! / 수고했어! — 캐주얼한 감사·칭찬.",
+   "tip": "친구·동료 사이. 격식으로는 'Obrigado(a)'.",
+   "example": "A: Peguei seu café. — B: Valeu! (A: 커피 가져다줬어. — B: 고마워!)"
+  },
+  {
+   "id": "ch-pt-04",
+   "lang": "pt",
+   "type": "유머·드립",
+   "phrase": "Cair a ficha",
+   "pron": "까이르 아 피샤",
+   "literal": "동전(칩)이 떨어지다",
+   "real": "아! 이제 알겠다 / 깨달았다 — 자판기에 동전이 떨어져야 작동하듯 이해가 됐다는 말.",
+   "tip": "설명을 듣다가 '아!' 하고 이해했을 때 'Agora caiu a ficha!'.",
+   "example": "A: Entendeu agora? — B: Caiu a ficha! (A: 이제 알겠어? — B: 아, 이제 이해 돼!)"
+  },
+  {
+   "id": "ch-pt-05",
+   "lang": "pt",
+   "type": "말장난",
+   "phrase": "Quebrar um galho",
+   "pron": "께브라르 움 갈류",
+   "literal": "나뭇가지를 꺾다",
+   "real": "임시로 급한 불을 꺼 주다 / 임시방편 — 급할 때 어떻게든 해결해 주는 것.",
+   "tip": "작은 부탁에 'Você pode quebrar um galho?'는 '좀 도와줄 수 있어?'.",
+   "example": "A: Preciso de ajuda com o trabalho. — B: Posso quebrar um galho. (A: 일 좀 도와줘야 해. — B: 내가 좀 해결해 줄 수 있어.)"
+  },
+  {
+   "id": "ch-pt-06",
+   "lang": "pt",
+   "type": "말장난",
+   "phrase": "Pagar o pato",
+   "pron": "빠가르 우 빠뚜",
+   "literal": "오리에게 값을 치르다",
+   "real": "억울하게 뒤집어쓰다 / 봉변을 당하다 — 남의 죄를 대신 뒤집어쓰는 것.",
+   "tip": "누명·손해를 뒤집어쓸 때 'Eu paguei o pato'.",
+   "example": "A: Quem pagou o prejuízo? — B: Eu paguei o pato. (A: 손해는 누가 냈어? — B: 나만 뒤집어썼지.)"
+  },
+  {
+   "id": "ch-pt-07",
+   "lang": "pt",
+   "type": "말장난",
+   "phrase": "Não é minha praia",
+   "pron": "나웅 에 미냐 쁘라이아",
+   "literal": "내 해변이 아니다",
+   "real": "내 분야가 아니다 / 내 취향이 아니다.",
+   "tip": "관심 없는 주제를 정중히 거절할 때. 'Não é meu forte'도 같은 뜻.",
+   "example": "A: Você entende de futebol? — B: Não é minha praia. (A: 축구 알아? — B: 내 분야가 아니야.)"
+  },
+  {
+   "id": "ch-pt-08",
+   "lang": "pt",
+   "type": "유머·드립",
+   "phrase": "Nossa!",
+   "pron": "노싸!",
+   "literal": "(Nossa Senhora) '우리 성모님!'의 줄임",
+   "real": "세상에! / 어머! / 대박! — 브라질의 가장 흔한 놀람 감탄사.",
+   "tip": "어디서나. 'Nossa, que lindo!'는 '세상에, 예쁘다!', 'Nossa, sério?'는 '진짜야?'.",
+   "example": "A: Ganhei na loteria! — B: Nossa! (A: 복권에 당첨됐어! — B: 세상에!)"
+  },
+  {
+   "id": "ch-pt-09",
+   "lang": "pt",
+   "type": "문화 반전",
+   "phrase": "Dar um jeito",
+   "pron": "다르 움 제이투",
+   "literal": "방법을 주다",
+   "real": "어떻게든 해내다 / 꼼수를 찾다 — 정해진 룰 밖에서도 결과를 만드는 브라질의 '제이투' 정신.",
+   "tip": "안 된다고 생각될 때 'A gente dá um jeito'는 '어떻게든 방법을 찾자'.",
+   "example": "A: E se não der tempo? — B: A gente dá um jeito. (A: 시간이 없으면? — B: 어떻게든 방법이 있어.)"
+  },
+  {
+   "id": "ch-pt-10",
+   "lang": "pt",
+   "type": "속뜻·완곡",
+   "phrase": "De boa",
+   "pron": "지 보아",
+   "literal": "좋은 상태에서",
+   "real": "편하게 / 괜찮아 / 별거 아니야 — 부담 없는 태도·상태.",
+   "tip": "사과·부탁 뒤에 'De boa'는 '괜찮아요'. 'Fica de boa'는 '진정해'.",
+   "example": "A: Desculpa, esqueci! — B: De boa. (A: 미안, 잊어버렸어! — B: 괜찮아.)"
+  }
+ ]
+};
