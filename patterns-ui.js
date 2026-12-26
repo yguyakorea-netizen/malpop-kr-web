@@ -1,7 +1,7 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 🎯 핵심 패턴 1,000개 · 🔁 3회 반복 학습 · 🔤 쉬운 한글 발음 토글 · v1.6
+   말팝 MalPop — 🎯 핵심 패턴 3,000개 · 🔁 3회 반복 학습 · 🔤 쉬운 한글 발음 토글 · v1.8
    · 데이터: patterns-{en,zh,ja,es,vi,th,fr,de,id,pt}.js (window.MALPOP_PATTERNS)
-   · 10개 언어 각 100개(10개 주제 × 10개) = 1,000개 · 예문 2,000개 · 0 중복
+   · 10개 언어 각 300개(10개 주제 × 30개) = 3,000개 · 예문 6,000개 · 0 중복
    · 언어별 앞 3개 무료 체험 / 나머지 Pro 잠금 → 탭하면 기존 페이월
    · 3회 반복: ① 1.0x 듣기 → ② 0.75x 느리게 → ③ 따라 말하기 (SpeechRecognition, 미지원·실패 시 “말했어요! 다음”)
    · 발음 표기 토글: phonetic_ko(쉬운 한글 발음)를 카드·모달에서 즉시 ON/OFF
@@ -10,6 +10,7 @@
    · v1.2: 신규 4개 언어(es·vi·th·fr) 패턴 30개씩 추가, 7개 언어 탭
    · v1.4: de(독일어)·id(인도네시아어)·pt(포르투갈어 PT-BR) 패턴 30개씩 추가 → 10개 언어 510개
    · v1.6: 확장 7개 언어(es·vi·th·fr·de·id·pt) 핵심 패턴 30 → 100개씩 확장 → 10개 언어 각 100개 = 1,000개 (예문 2,000개)
+   · v1.8: 10개 언어 각 100 → 300개 확장 → 총 3,000개(예문 6,000개) · 카드 20장씩 더 보기 · PC(≥900px) 칩 5×2 / 6+5 그리드
    · 로드 순서: data-*.js → patterns-*.js → saved.js → smalltalk.js → 이 파일
    ═════════════════════════════════════════════════════════════ */
 'use strict';
@@ -43,7 +44,7 @@ PATTERN_CATS.forEach(c => { PAT_CAT_EMOJI[c.name] = c.emoji; });
 const PAT_FREE_N = 3;
 const PAT_STEPS = ['1.0x 듣기', '0.75x 느리게', '따라 말하기!'];
 const PAT_PHON_KEY = 'malpop_phon_v1';
-const PAT_PAGE = 30;
+const PAT_PAGE = 20;
 
 let patLangIdx = 0;
 let patCat = '전체';
@@ -183,7 +184,7 @@ function buildPatternCard(L, it, i) {
   return card;
 }
 
-/* 다음 30장을 붙이고, 남았으면 '더 보기' 버튼을 유지한다 (CTA 앞에) */
+/* 다음 20장을 붙이고, 남았으면 '더 보기' 버튼을 유지한다 (CTA 앞에) */
 function appendPatCards() {
   const sc = document.getElementById('patScroll');
   const L = patCurLang;
@@ -210,12 +211,12 @@ function appendPatCards() {
   }
 }
 
-/* ── 패턴 1,000 뷰 렌더 ── */
+/* ── 패턴 3,000 뷰 렌더 ── */
 function renderPatterns() {
   const L = patLang();
   const items = patList(L.id);
 
-  /* 언어 탭: 🇺🇸 영어 100 / 🇨🇳 중국어 100 / 🇯🇵 일본어 100 */
+  /* 언어 탭: 🇺🇸 영어 300 / 🇨🇳 중국어 300 / 🇯🇵 일본어 300 … 10개 언어 */
   const langTabs = document.getElementById('patLangTabs');
   langTabs.innerHTML = '';
   PATTERN_LANGS.forEach((lg, i) => {
@@ -236,7 +237,7 @@ function renderPatterns() {
   const onLang = langTabs.querySelector('.on');
   if (onLang && onLang.scrollIntoView) { try { onLang.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
 
-  /* 카테고리 필터 칩: 전체 100 + 10개 카테고리 (각 10) */
+  /* 카테고리 필터 칩: 전체 300 + 10개 카테고리 (각 30) */
   const counts = {};
   items.forEach(it => { counts[it.category] = (counts[it.category] || 0) + 1; });
   const catTabs = document.getElementById('patCatTabs');
@@ -277,7 +278,7 @@ function renderPatterns() {
       '<span class="pat-intro-ico">🎯</span>' +
       '<div class="pack-intro-txt">' +
         '<b>핵심 말하기 패턴 ' + items.length + '개 · ' + L.flag + ' ' + escHtml(L.name) + '</b>' +
-        '<span class="tutor-tag">하나만 외우면 열 문장이 술술 — 10개 언어 각 100개씩 · 총 1,000개</span>' +
+        '<span class="tutor-tag">하나만 외우면 열 문장이 술술 — 10개 언어 각 300개씩 · 총 3,000개</span>' +
       '</div>' +
       '<span class="pack-intro-cnt">' + (patCat === '전체'
         ? items.length + '개 중 ' + freeCount + '개 무료'
