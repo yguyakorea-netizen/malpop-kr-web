@@ -25,6 +25,7 @@
   var UI = DATA.ui_ko || {};
   var OTHER_VIEWS = ['viewHome', 'viewChat', 'viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewBusinessPack', 'viewTone'];
 
+  var KLOOK_AFFILIATE_URL = 'https://saleinfo.co.kr/rO5HgH';   // Adpick Klook 수익링크 (제휴 고지 필수)
   var tkLang = ORDER[0] || COUNTRIES[0].id;   // 언어(국가) id
   var tkPlayingBtn = null;
   var tkSpeakSeq = 0;
@@ -122,6 +123,15 @@
       '.tk-listen.playing{background:var(--coral-soft);border-color:var(--coral-line)}',
       '.tk-listen:focus-visible{outline:2px solid var(--coral);outline-offset:2px}',
       '.tk-foot{font-size:11px;color:var(--ink-3);line-height:1.5;overflow-wrap:anywhere}',
+      '.tk-klook{margin-top:10px;padding:12px 13px;border-radius:18px;background:linear-gradient(150deg,#E8F7F0 0%,#FFFFFF 76%);border:1px solid #BFE3D2;display:flex;flex-direction:column;gap:8px;min-width:0}',
+      '.tk-klook-head{display:flex;align-items:center;gap:9px;min-width:0}',
+      '.tk-klook-ico{flex:none;width:36px;height:36px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:18px;line-height:1}',
+      '.tk-klook-txt{min-width:0;display:flex;flex-direction:column;gap:2px}',
+      '.tk-klook-txt b{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}',
+      '.tk-klook-txt small{font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.4;overflow-wrap:anywhere}',
+      '.tk-klook-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:9px 14px;border-radius:12px;background:var(--coral-cta);color:#fff;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}',
+      '.tk-klook-btn:active{transform:scale(.98)}',
+      '.tk-klook-note{font-size:10.5px;font-weight:600;color:var(--ink-3);line-height:1.45;overflow-wrap:anywhere}',
       '.quiz-banner.tk-banner{background:linear-gradient(120deg,#E8F2FD 0%,#FFFFFF 62%);border-color:#BFD7F5;margin-top:8px}',
       '.quiz-banner.tk-banner .qb-ico{background:var(--sky);color:var(--sky-ink)}',
       '.quiz-banner.tk-banner .qb-badge{background:#1F5FA8}',
@@ -336,6 +346,25 @@
     sc.appendChild(row);
   }
 
+  /* ── 🎟️ 클룩(Klook) 제휴 예약 카드 — 무료 미리보기·Pro 양쪽 모두 표시 (공식 앱 6개에는 포함하지 않음) ── */
+  function klookCard() {
+    var el = document.createElement('aside');
+    el.className = 'tk-klook';
+    el.id = 'tkKlookCard';
+    el.setAttribute('aria-label', UI.klookTitle || '클룩(Klook) 예약');
+    el.innerHTML =
+      '<div class="tk-klook-head">' +
+        '<span class="tk-klook-ico" aria-hidden="true">🎟️</span>' +
+        '<div class="tk-klook-txt">' +
+          '<b>' + esc(UI.klookTitle || '🎟️ 클룩(Klook)으로 투어·입장권·교통패스 예약') + '</b>' +
+          (UI.klookSub ? '<small>' + esc(UI.klookSub) + '</small>' : '') +
+        '</div>' +
+      '</div>' +
+      '<a class="tk-klook-btn" id="tkKlookLink" href="' + esc(KLOOK_AFFILIATE_URL) + '" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="klook">' + esc(UI.klookBtn || '클룩에서 예약하기') + ' <span aria-hidden="true">↗</span></a>' +
+      '<p class="tk-klook-note" id="tkKlookNote">' + esc(UI.klookNote || '일부 여행 링크(클룩 등)는 제휴 링크로, 예약 시 추가 비용 없이 소정의 수수료를 제공받을 수 있습니다.') + '</p>';
+    return el;
+  }
+
   /* ── 목록 렌더 ── */
   function renderTravelKit() {
     if (!view) return;
@@ -384,6 +413,9 @@
     }
     addOfficialRow(frag, c);
 
+    /* 2-b) 🎟️ 클룩(Klook) 제휴 예약 — 무료·Pro 모두 표시 + 제휴 고지 */
+    frag.appendChild(klookCard());
+
     /* 3) Pro 보너스 — 무료: 잠금 안내 / Pro: 앱·꿀팁·문장 */
     if (!pro) {
       var lock = document.createElement('div');
@@ -409,7 +441,7 @@
 
       var appsHead = document.createElement('h3');
       appsHead.className = 'tk-sec-title';
-      appsHead.innerHTML = esc(UI.sectionApps || '📱 필수 앱') + ' <small>' + c.apps.length + '개 · 공식 링크만 · 제휴 링크 없음</small>';
+      appsHead.innerHTML = esc(UI.sectionApps || '📱 필수 앱') + ' <small>' + c.apps.length + '개 · 공식 링크</small>';
       frag.appendChild(appsHead);
       for (var a = 0; a < c.apps.length; a++) frag.appendChild(appCard(c.apps[a]));
 
