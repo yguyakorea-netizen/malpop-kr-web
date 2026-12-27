@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 13,000개(10개 언어 각 1,300 · 13가지 상황 × 100 · 설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 3,000개 + 📚 필수 단어장 2,000개(10개 언어 × 200 · 대표 일러스트 50장 · 한글 발음·뜻·예문·1탭 플래시카드) + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
+<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 13,000개(10개 언어 각 1,300 · 13가지 상황 × 100 · 설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 3,000개 + 📚 필수 단어장 2,000개(10개 언어 × 200 · 대표 일러스트 50장 · 한글 발음·뜻·예문·1탭 플래시카드) + 😂 나라별 유머·속뜻 100 + ❌ 콩글리시·직역 교정 200쌍 + ✈️ 해외여행 생존 키트 10개국 + 💼 직장·비즈니스 팩 140 + 🎭 눈치·온도 3단계 슬라이더 100 + 🎵 리듬 학습곡 30곡 + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
 <title>말팝 — 하루 1분, 10개 언어 회화</title>
 <link rel="canonical" href="https://kr.malpop.com/">
 <link rel="manifest" href="manifest.json">
@@ -945,6 +945,18 @@ body.phon-off .pat-phon{display:none !important}
 
   <!-- ════════ 😂 나라별 유머·속뜻 100 (마운트: culture-humor-ui.js 가 #viewHumor 를 그린다) ════════ -->
   <div id="cultureHumorMount"></div>
+
+  <!-- ════════ ❌ 콩글리시·직역 교정 200쌍 (마운트: mistakes-ui.js 가 #viewMistakes 를 그린다) ════════ -->
+  <div id="mistakesMount"></div>
+
+  <!-- ════════ ✈️ 해외여행 생존 키트 10개국 (마운트: travel-kit-ui.js 가 #viewTravelKit 을 그린다) ════════ -->
+  <div id="travelKitMount"></div>
+
+  <!-- ════════ 💼 직장·비즈니스 팩 140 (마운트: business-pack-ui.js 가 #viewBusinessPack 을 그린다) ════════ -->
+  <div id="businessPackMount"></div>
+
+  <!-- ════════ 🎭 눈치·온도 3단계 슬라이더 100세트 (마운트: tone-slider-ui.js 가 #viewTone 을 그린다) ════════ -->
+  <div id="toneMount"></div>
 </div>
 
 <!-- ════════ PAYWALL ════════ -->
@@ -959,12 +971,16 @@ body.phon-off .pat-phon{display:none !important}
       </div>
       <span class="pro-tag">★ MALPOP PRO</span>
       <h2 id="pwTitle">오늘 1분이, 매일의 회화 습관이 돼요</h2>
-      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 13,000문장 · 핵심 패턴 3,000개 · 필수 단어 2,000개 · 오늘의 1분 퀴즈 · 광고 제거</p>
+      <p class="sub" id="pwSub">무제한 대화 · 10개 언어 13,000문장 · 핵심 패턴 3,000개 · 필수 단어 2,000개 · 유머·직역·여행·비즈니스·온도 팩 · 오늘의 1분 퀴즈 · 광고 제거</p>
       <ul class="feat">
         <li><span class="ck">✓</span><span>무제한 대화<small>하루 3회 제한 없이, 13가지 상황을 하고 싶을 때마다</small></span></li>
         <li><span class="ck">🔥</span><span><span id="packFeatTitle">10개 언어 13,000문장 전체</span><small id="packFeatSub">10개 언어 × 1,300문장 = 13,000문장(13가지 상황 × 100, 설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기</small></span></li>
         <li><span class="ck">🎯</span><span>핵심 패턴 3,000개 전체<small>10개 언어 각 300개씩 · 총 3,000개 핵심 패턴 전부 열람</small></span></li>
         <li><span class="ck">📚</span><span>필수 단어장 2,000개 전체<small>10개 언어 × 200개 필수 단어 · 대표 일러스트 50장 · 한글 발음·뜻·예문 · 1탭 플래시카드</small></span></li>
+        <li><span class="ck">❌</span><span>콩글리시·직역 교정 200쌍 전체<small>10개 언어 × 20쌍 · ❌ 내가 하던 말 → ✅ 원어민 표현 · 한글 발음·이유·꿀팁·🔊 듣기 (20쌍 무료 / 180쌍 Pro)</small></span></li>
+        <li><span class="ck">✈️</span><span>해외여행 생존 키트 10개국 (Pro 보너스)<small>공식 앱 60개 · 현지 꿀팁 40가지 · 도착 1초 생존 문장 30개 · 긴급번호는 무료</small></span></li>
+        <li><span class="ck">💼</span><span>직장·비즈니스 팩 140 전체<small>영어 30 · 일본어·중국어 각 20 · 7개 언어 각 10 — 이메일·화상회의·스몰토크·정중한 거절 (20개 무료 / 120개 Pro)</small></span></li>
+        <li><span class="ck">🎭</span><span>눈치·온도 3단계 슬라이더 100세트 전체<small>10개 언어 × 10세트 · 🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 + 👃 눈치 포인트·🔊 듣기 (20세트 무료 / 80세트 Pro)</small></span></li>
         <li><span class="ck">🎮</span><span>오늘의 1분 퀴즈 다시 도전<small>Pro는 오늘 문제를 뺀 새 5문제로 한 번 더 · 데일리 5문제는 무료</small></span></li>
         <li><span class="ck">🔁</span><span>3회 반복 학습 무제한<small>1.0x → 0.75x → 따라 말하기, 모든 패턴에서</small></span></li>
         <li><span class="ck">✓</span><span>광고 제거<small>배너 광고 없이 1분에 집중해요</small></span></li>
@@ -1448,7 +1464,7 @@ function toast(msg) {
 function hideAllViews() {
   el.viewChat.hidden = true;
   el.viewHome.hidden = true;
-  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor'].forEach((id) => {
+  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewTone'].forEach((id) => {
     const n = document.getElementById(id); if (n) n.hidden = true;
   });
 }
@@ -1825,6 +1841,22 @@ function openPaywall(reason) {
     $('#pwTitle').textContent = '필수 단어 2,000개, 전부 열어볼까요?';
     sub.textContent = '10개 언어 × 200개 필수 단어 · 대표 일러스트 50장 · 한글 발음·뜻·예문 · 1탭 플래시카드 — 140개 무료, 1,860개 Pro';
     $('#pwCta').textContent = '7일 무료로 시작하기';
+  } else if (pwReason === 'mistakes') {
+    $('#pwTitle').textContent = '콩글리시·직역 교정 200쌍, 전부 열어볼까요?';
+    sub.textContent = '10개 언어 × 20쌍 · 언어별 앞 2쌍(총 20쌍) 무료 체험 — 나머지 180쌍 Pro + 한글 발음·이유·꿀팁·🔊 듣기';
+    $('#pwCta').textContent = '7일 무료로 시작하기';
+  } else if (pwReason === 'travelkit') {
+    $('#pwTitle').textContent = '해외여행 생존 키트 10개국, Pro 보너스로 열어볼까요?';
+    sub.textContent = '10개국 공식 앱 60개 · 현지 꿀팁 40가지 · 도착 1초 생존 문장 30개 · 긴급번호(영사콜센터 0404 포함)는 무료';
+    $('#pwCta').textContent = '7일 무료로 시작하기';
+  } else if (pwReason === 'business') {
+    $('#pwTitle').textContent = '직장·비즈니스 팩 140, 전부 열어볼까요?';
+    sub.textContent = '영어 30 · 일본어·중국어 각 20 · 7개 언어 각 10 = 140개 (20개 무료 / 120개 Pro) · 이메일·화상회의·스몰토크·정중한 거절';
+    $('#pwCta').textContent = '7일 무료로 시작하기';
+  } else if (pwReason === 'tone') {
+    $('#pwTitle').textContent = '눈치·온도 3단계 슬라이더 100세트, 전부 열어볼까요?';
+    sub.textContent = '10개 언어 × 10세트 · 🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 슬라이더 · 언어별 첫 2세트(20세트) 무료 / 80세트 Pro';
+    $('#pwCta').textContent = '7일 무료로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
     sub.textContent = '무제한 대화 · 10개 언어 13,000문장 · 핵심 패턴 3,000개 · 필수 단어 2,000개 · 오늘의 1분 퀴즈 · 광고 제거';
@@ -1892,7 +1924,7 @@ function wireBackButton() {
       if (rep && !rep.hidden && window.__malpopPatterns) { window.__malpopPatterns.closeRepeat(); return; }
       if (!el.paywall.hidden) { closePaywall(); return; }
       if (!el.viewChat.hidden) { state.endedShown = false; showHome(); return; }
-      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz', 'viewHumor'];
+      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewTone'];
       for (let i = 0; i < ids.length; i++) {
         const n = document.getElementById(ids[i]);
         if (n && !n.hidden) { showHome(); return; }
@@ -1978,6 +2010,14 @@ wireBackButton();
 <script src="vocab-ui.js"></script>
 <script src="culture-humor-data.js?v=1.0"></script>
 <script src="culture-humor-ui.js?v=1.0"></script>
+<script src="mistakes-data.js?v=1.0.0"></script>
+<script src="mistakes-ui.js?v=1.0.0"></script>
+<script src="travel-kit-data.js?v=1.0.0"></script>
+<script src="travel-kit-ui.js?v=1.0.0"></script>
+<script src="business-pack-data.js?v=1.0.0"></script>
+<script src="business-pack-ui.js?v=1.0.0"></script>
+<script src="tone-slider-data.js?v=1.0.0"></script>
+<script src="tone-slider-ui.js?v=1.0.0"></script>
 <script src="songs-data.js?v=3.0.0"></script>
 <script src="songs-ui.js?v=3.0.0"></script>
 <script>
