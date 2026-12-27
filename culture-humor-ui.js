@@ -1,6 +1,6 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 😂 나라별 유머·속뜻 100 · culture-humor-ui.js (v1.0 · 2026-12-27)
-   · 데이터: culture-humor-data.js (window.MALPOP_CULTURE_HUMOR) — 10개국 × 10개 = 100개
+   말팝 MalPop — 😂 나라별 유머·속뜻 500 · culture-humor-ui.js (v2.0 · 2026-12-27)
+   · 데이터: culture-humor-data.js (window.MALPOP_CULTURE_HUMOR) — 10개국 × 50개 = 500개
    · 화면: index.html 의 #cultureHumorMount 안에 #viewHumor(드로어)를 그리고, 홈에 배너를 끼운다
    · 10개 언어 칩 + 유형 칩(전체 / 유머·드립 / 속뜻·완곡 / 말장난 / 문화 반전)
    · 카드 탭 → 속뜻·꿀팁·원어민 대화 열림 (다시 탭하면 접힘) · 🔊 원어 듣기(MalPopTTS)
@@ -113,11 +113,11 @@
       app.appendChild(host);
     }
     host.innerHTML =
-      '<section id="viewHumor" class="pack culture-view" hidden aria-label="나라별 유머·속뜻 100">' +
+      '<section id="viewHumor" class="pack culture-view" hidden aria-label="나라별 유머·속뜻 500">' +
         '<header class="pack-top">' +
           '<button type="button" class="icon-btn" id="humorBackBtn" aria-label="뒤로">←</button>' +
-          '<div class="chat-title"><b>😂 나라별 유머·속뜻 100</b><span id="humorSubtitle">10개국 × 10개 · 겉뜻과 진짜 속뜻</span></div>' +
-          '<span class="free-chip" id="humorChip">100개</span>' +
+          '<div class="chat-title"><b>😂 나라별 유머·속뜻 500</b><span id="humorSubtitle">10개국 × 50개 · 겉뜻과 진짜 속뜻</span></div>' +
+          '<span class="free-chip" id="humorChip">500개</span>' +
         '</header>' +
         '<div class="ctabs" id="humorLangTabs" role="tablist" aria-label="나라(언어) 필터"></div>' +
         '<div class="mtabs" id="humorTypeTabs" role="tablist" aria-label="유형 필터"></div>' +
@@ -135,12 +135,12 @@
     btn.type = 'button';
     btn.className = 'quiz-banner humor-banner';
     btn.id = 'humorBanner';
-    btn.setAttribute('aria-label', '나라별 유머·속뜻 100 열기');
+    btn.setAttribute('aria-label', '나라별 유머·속뜻 500 열기');
     btn.innerHTML =
       '<span class="qb-ico" aria-hidden="true">😂</span>' +
       '<span class="qb-txt">' +
-        '<b>나라별 유머·속뜻 100 <span class="qb-badge">10개국</span></b>' +
-        '<small>겉뜻과 진짜 속뜻이 다른 100마디 · 탭해서 열기</small>' +
+        '<b>나라별 유머·속뜻 500 <span class="qb-badge">10개국</span></b>' +
+        '<small>겉뜻과 진짜 속뜻이 다른 500마디 · 탭해서 열기</small>' +
       '</span>' +
       '<span class="qb-go" aria-hidden="true">›</span>';
     btn.addEventListener('click', openHumor);
@@ -313,8 +313,8 @@
       '<div class="pack-intro-top">' +
         '<span class="pack-intro-ico pat-intro-ico hm-intro-ico">😂</span>' +
         '<div class="pack-intro-txt">' +
-          '<b>겉뜻과 속뜻이 완전 다른 100마디</b>' +
-          '<span class="tutor-tag">🇺🇸🇯🇵🇨🇳🇪🇸🇫🇷🇩🇪🇻🇳🇹🇭🇮🇩🇵🇹 10개국 × 10개</span>' +
+          '<b>겉뜻과 속뜻이 완전 다른 500마디</b>' +
+          '<span class="tutor-tag">🇺🇸🇯🇵🇨🇳🇪🇸🇫🇷🇩🇪🇻🇳🇹🇭🇮🇩🇵🇹 10개국 × 50개</span>' +
         '</div>' +
         '<span class="pack-intro-cnt" id="humorCnt">' + count(list.length) + '개</span>' +
       '</div>' +
@@ -335,7 +335,7 @@
     try { sc.scrollTop = 0; } catch (e) {}
 
     var sub = $('humorSubtitle');
-    if (sub) sub.textContent = (hmLang === 'all' ? '10개국 × 10개' : (langById(hmLang).flag + ' ' + langById(hmLang).region)) + ' · ' + count(list.length) + '개 · 카드 탭 → 속뜻';
+    if (sub) sub.textContent = (hmLang === 'all' ? '10개국 × 50개' : (langById(hmLang).flag + ' ' + langById(hmLang).region)) + ' · ' + count(list.length) + '개 · 카드 탭 → 속뜻';
     var chip = $('humorChip');
     if (chip) chip.textContent = count(list.length) + '개';
   }
