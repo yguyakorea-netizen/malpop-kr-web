@@ -590,6 +590,68 @@ body.phon-off .pat-phon{display:none !important}
   #ctabs .ctab{justify-content:center;min-width:0;width:100%;overflow:hidden;font-size:12px;padding:8px 8px}
   #moodTabs .mtab{justify-content:center;min-width:0;width:100%;overflow:hidden;font-size:11px;padding:5px 8px}
 }
+
+/* ───────── 🔍 통합 단어 찾기 (Global Instant Search · v1.0 · 2026-12-28) ───────── */
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.gsearch-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 12px;border-radius:999px;background:var(--coral-soft);color:var(--coral-d);border:1.5px solid var(--coral-line);font-size:12.5px;font-weight:800;line-height:1;white-space:nowrap;transition:background .2s,transform .12s}
+.gsearch-btn:active{transform:scale(.96)}
+.gsearch-btn .gs-emoji{font-size:14px;line-height:1}
+.gsearch-icon-btn{width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--coral-soft);border:1.5px solid var(--coral-line);color:var(--coral-d);display:grid;place-items:center;font-size:17px;flex:none}
+.gsearch-icon-btn:active{transform:scale(.96)}
+.gs-sheet{display:flex;flex-direction:column;overflow:hidden}
+.gs-wrap{flex:none}
+.sheet .gs-title{font-size:19px;font-weight:800;letter-spacing:-.03em;margin:0;padding-right:44px;line-height:1.3}
+.gs-scope{display:block;margin-top:3px;padding-right:40px;font-size:11px;font-weight:600;color:var(--ink-3);line-height:1.45}
+.gs-field{display:flex;align-items:center;gap:8px;height:50px;margin-top:10px;padding:0 12px;background:var(--card);border:1.5px solid var(--coral-line);border-radius:16px;flex:none}
+.gs-field:focus-within{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,87,.15)}
+.gs-fico{font-size:15px;flex:none;line-height:1}
+.gs-input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:15px;font-weight:600;color:var(--ink);height:100%;padding:0;font-family:inherit}
+.gs-input:focus-visible{outline:none}
+.gs-input::placeholder{color:var(--ink-3);font-weight:500}
+.gs-input::-webkit-search-cancel-button{display:none}
+.gs-clear{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg-2);color:var(--ink-2);font-size:12px;display:grid;place-items:center}
+.gs-meta{min-height:16px;margin:6px 2px 4px;font-size:11.5px;font-weight:800;color:var(--ink-3);flex:none}
+.gs-results{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:60dvh;padding:0 2px 4px;flex:1 1 auto}
+.gs-group{margin-top:6px}
+.gs-ghead{display:flex;align-items:center;gap:6px;margin:0 2px 6px}
+.gs-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--coral-soft);color:var(--coral-d);line-height:1.1}
+.gs-gcount{font-size:11px;font-weight:800;color:var(--ink-3);background:var(--bg-2);padding:2px 7px;border-radius:999px}
+.gs-item{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 11px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-top:6px}
+.gs-idrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px}
+.gs-lang{font-size:10.5px;font-weight:800;color:var(--ink-2);background:var(--bg-2);padding:3px 8px;border-radius:999px;line-height:1.2;white-space:nowrap}
+.gs-tagchip{font-size:10.5px;font-weight:800;color:var(--sand-ink);background:var(--sand);padding:3px 8px;border-radius:999px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-ftext{font-size:16.5px;font-weight:800;line-height:1.3;color:var(--ink);word-break:normal;overflow-wrap:anywhere}
+.gs-pron{font-size:12.5px;font-weight:800;color:var(--coral-d);line-height:1.35;margin-top:1px;word-break:normal;overflow-wrap:anywhere}
+.gs-mean{margin-top:2px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.45}
+.gs-note{margin-top:2px;font-size:11.5px;font-weight:600;color:var(--ink-3);line-height:1.4;overflow-wrap:anywhere}
+.gs-acts{display:flex;gap:6px}
+.gs-act{flex:0 0 auto;min-width:44px;min-height:44px;border-radius:12px;background:var(--coral-soft);color:var(--coral-d);font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.gs-act.gs-slow{background:var(--bg-2)}
+.gs-go{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:12px;background:var(--ink);color:#FFF4E8;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+.gs-empty{padding:20px 8px;text-align:center;font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.55}
+.gs-more{margin:6px 4px 0;font-size:11.5px;font-weight:800;color:var(--ink-3);text-align:center}
+.gs-sugwrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:2px 4px 0}
+.gs-suglab{font-size:11px;font-weight:800;color:var(--ink-3);margin-right:2px}
+.gs-sug{min-height:40px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--coral-line);font-size:12.5px;font-weight:800;color:var(--coral-d)}
+.gs-privacy{margin-top:14px;text-align:center;font-size:11px;font-weight:600;color:var(--ink-3)}
+.quiz-view .mpq-top{height:auto;min-height:44px}
+@media (max-width:430px){
+  .top-actions{gap:6px}
+  .gsearch-btn{padding:0 10px;font-size:12px}
+  .pp-price,.pro-pill i{display:none}
+  .pro-pill{padding:0 11px;min-height:44px;justify-content:center}
+}
+@media (max-width:360px){
+  .brand .en{display:none}
+}
+@media (min-width:900px){
+  #gSearchModal{align-items:center}
+  .gs-sheet{max-width:760px;border-radius:28px;max-height:88dvh;padding:16px 24px 20px}
+  .gs-sheet .grab{display:none}
+  .gs-results{max-height:58dvh}
+  .gs-item{grid-template-columns:1fr auto;align-items:center}
+  .gs-go{flex:0 0 auto}
+}
 </style>
 <link rel="stylesheet" href="quiz.css">
 </head>
@@ -606,7 +668,10 @@ body.phon-off .pat-phon{display:none !important}
   <section id="viewHome" class="home" aria-label="홈">
     <header class="top">
       <div class="brand"><img class="logo-img" src="assets/malpop-logo-v2.webp" alt="말팝 로고" width="34" height="34">말팝<span class="en">MalPop</span></div>
-      <button class="pro-pill" id="homeProBtn">Pro <i>·</i> 월 9,900원</button>
+      <div class="top-actions">
+        <button class="gsearch-btn" id="gSearchBtn" type="button" aria-label="통합 단어 찾기 열기"><span class="gs-emoji" aria-hidden="true">🔍</span> <span>단어 찾기</span></button>
+        <button class="pro-pill" id="homeProBtn">Pro <i>·</i> <span class="pp-price">월 9,900원</span></button>
+      </div>
     </header>
 
     <div class="home-top">
@@ -1037,6 +1102,25 @@ body.phon-off .pat-phon{display:none !important}
       <button class="later rep-next-btn" id="repNextBtn">다음 단계 → 0.75x 느리게</button>
     </div>
     <div class="confetti" id="repConfetti" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- ════════ 🔍 통합 단어 찾기 (Global Instant Search) ════════ -->
+<div class="backdrop gs-backdrop" id="gSearchModal" hidden role="dialog" aria-modal="true" aria-labelledby="gsTitle">
+  <div class="sheet gs-sheet" role="document">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-wrap gs-wrap">
+      <button class="close" id="gSearchClose" type="button" aria-label="닫기">✕</button>
+      <h2 id="gsTitle" class="gs-title">🔍 단어 찾기</h2>
+      <span class="gs-scope">상황 13,000 · 패턴 3,000 · 단어장 2,000 · 유머 500 · 교정 200 · 비즈니스 140 · 온도 100 · 여행 키트 · 학습곡 30</span>
+      <div class="gs-field">
+        <span class="gs-fico" aria-hidden="true">🔍</span>
+        <input id="gSearchInput" class="gs-input" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="한국어 뜻·외국어·발음으로 검색" aria-label="전체 탭 단어 찾기">
+        <button class="gs-clear" id="gSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <p class="gs-meta" id="gSearchMeta" aria-live="polite"></p>
+    </div>
+    <div class="gs-results" id="gSearchResults"></div>
   </div>
 </div>
 
@@ -1921,6 +2005,7 @@ function wireBackButton() {
   if (!App || typeof App.addListener !== 'function') return;
   try {
     Promise.resolve(App.addListener('backButton', () => {
+      if (window.__malpopSearch && window.__malpopSearch.isOpen()) { window.__malpopSearch.close(); return; }
       const rep = document.getElementById('repeatModal');
       if (rep && !rep.hidden && window.__malpopPatterns) { window.__malpopPatterns.closeRepeat(); return; }
       if (!el.paywall.hidden) { closePaywall(); return; }
@@ -2033,5 +2118,6 @@ window.MALPOP_QUIZ_OPTIONS = {
 };
 </script>
 <script src="quiz-engine.js"></script>
+<script src="global-search.js?v=1.0.0"></script>
 </body>
 </html>
