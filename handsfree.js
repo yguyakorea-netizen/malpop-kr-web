@@ -6,10 +6,10 @@
    · 비Pro: 3문장 맛보기 재생 후 openPaywall('handsfree') 유도 / Pro: 무제한 연속 반복
    · 하단 미니 플로팅 플레이어 바(#hfBar, 오버플로 0):
        ◀ 이전 · ▶/⏸ 재생·일시정지 · 다음 ▶ · 속도(1.0x/0.8x) · 현재 문장 · ✕ 닫기 · ⚙ 목록(언어·탭 선택)
-   · 듣기 목록: 🔥 상황 13,000(10개 언어 × 1,300 + 💘 플러팅 1,000) · 🎯 핵심 패턴 3,000(예문 6,000)
+   · 듣기 목록: 🔥 상황 13,790(10개 언어 × 1,379 + 💘 플러팅 1,000) · 🎯 핵심 패턴 3,000(예문 6,000) · 📚 단어장 5,000(10개 언어 × 500 · 25주제, v1.1)
    · 유지비 0원 — Web Speech API / Capacitor 네이티브 TTS(MalPopTTS 브리지) 그대로 사용
    · 저장: localStorage.malpop_kr_handsfree_v1 {lang, mode, sit, cat, rate}
-   · 공개 API: window.__malpopHandsfree {open, close, toggle, pause, resume, next, prev, setRate, openSheet, closeSheet, refresh, getState}
+   · 공개 API: window.__malpopHandsfree {open, openVocab, close, toggle, pause, resume, next, prev, setRate, openSheet, closeSheet, refresh, getState}
    ═════════════════════════════════════════════════════════════ */
 'use strict';
 (function () {
@@ -41,6 +41,12 @@
     '의견·감정': '💬', '비즈니스': '💼', '스몰톡': '😄', '설렘': '💗', '사과·화해': '🤗'
   };
   var FLIRT_TAG = '설렘 멘트';
+  var VOC_EMOJI = {
+    '인사·기본': '👋', '숫자·시간': '🔢', '카페·음식': '☕', '쇼핑·돈': '🛍️', '여행·교통': '✈️', '일상 동사': '🏃',
+    '형용사': '✨', '감정·성격': '💛', '몸·날씨': '☀️', '직장·생활': '💼', '일상·회화': '💬', '비즈니스': '💼',
+    '여행·공항': '✈️', '호텔·숙박': '🏨', '맛집·요리': '🍳', '쇼핑·직구': '🛒', 'AI·IT': '🤖', 'SNS·트렌드': '📱',
+    '감정·심리': '💭', '병원·건강': '🏥', '법률·금융': '⚖️', '문화·엔터': '🎬', '학교·시험': '🎓', '연애·관계': '💕', '속담·관용': '📜'
+  };
 
   var pref = { lang: 'en', mode: 'situation', sit: '전체', cat: '전체', rate: 1.0 };
   var list = [];
@@ -91,13 +97,13 @@
       var raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       if (raw && typeof raw === 'object') {
         if (typeof raw.lang === 'string' && (raw.lang === 'flirt' || META[raw.lang])) pref.lang = raw.lang;
-        if (raw.mode === 'pattern' || raw.mode === 'situation') pref.mode = raw.mode;
+        if (raw.mode === 'pattern' || raw.mode === 'situation' || raw.mode === 'vocab') pref.mode = raw.mode;
         if (typeof raw.sit === 'string' && raw.sit) pref.sit = raw.sit;
         if (typeof raw.cat === 'string' && raw.cat) pref.cat = raw.cat;
         if (raw.rate === 0.8 || raw.rate === 1 || raw.rate === 1.0) pref.rate = raw.rate === 0.8 ? 0.8 : 1.0;
       }
     } catch (e) {}
-    if (pref.mode === 'pattern' && pref.lang === 'flirt') pref.lang = 'en';
+    if ((pref.mode === 'pattern' || pref.mode === 'vocab') && pref.lang === 'flirt') pref.lang = 'en';
   }
   function savePref() {
     try {
@@ -109,8 +115,22 @@
 
   /* ── 지금 보고 있는 화면(상황/패턴 탭)의 선택을 따라간다 ── */
   function syncFromView() {
-    var pv = $('viewPack'), ptv = $('viewPatterns');
+    var pv = $('viewPack'), ptv = $('viewPatterns'), vv = $('viewVocab');
     var changed = false;
+    if (vv && !vv.hidden) {
+      var lgv = document.querySelector('#vocabLangTabs .ctab.on');
+      var cgv = document.querySelector('#vocabCatTabs .mtab.on');
+      if (lgv && lgv.dataset.lang && META[lgv.dataset.lang]) {
+        var nLangV = lgv.dataset.lang, nCatV = (cgv && cgv.dataset.cat) ? cgv.dataset.cat : '전체';
+        if (pref.mode !== 'vocab' || pref.lang !== nLangV || pref.cat !== nCatV) changed = true;
+        pref.mode = 'vocab';
+        pref.lang = nLangV;
+        pref.cat = nCatV;
+        pref.sit = '전체';
+        savePref();
+      }
+      return changed;
+    }
     if (ptv && !ptv.hidden) {
       var lg = document.querySelector('#patLangTabs .ctab.on');
       var cg = document.querySelector('#patCatTabs .mtab.on');
@@ -141,6 +161,17 @@
   /* ── 듣기 목록 만들기 ── */
   function buildList() {
     var out = [];
+    if (pref.mode === 'vocab') {
+      var V = ((window.MALPOP_VOCAB || {})[pref.lang]) || [];
+      var vm = langMeta(pref.lang);
+      for (var vi = 0; vi < V.length; vi++) {
+        var v = V[vi];
+        if (!v || !v.text) continue;
+        if (pref.cat !== '전체' && v.cat !== pref.cat) continue;
+        out.push({ text: v.text, ko: v.ko || '', tts: vm.tts, tag: v.cat || '', sub: v.phonetic_ko || '', lang: pref.lang, kind: 'vocab' });
+      }
+      return out;
+    }
     if (pref.mode === 'pattern') {
       var arr = ((window.MALPOP_PATTERNS || {})[pref.lang]) || [];
       var meta = langMeta(pref.lang);
@@ -183,10 +214,10 @@
     return out;
   }
   function rebuild() {
-    if (pref.mode === 'pattern' && pref.lang === 'flirt') pref.lang = 'en';
+    if ((pref.mode === 'pattern' || pref.mode === 'vocab') && pref.lang === 'flirt') pref.lang = 'en';
     list = buildList();
     if (!list.length) {
-      if (pref.mode === 'pattern' && pref.cat !== '전체') pref.cat = '전체';
+      if ((pref.mode === 'pattern' || pref.mode === 'vocab') && pref.cat !== '전체') pref.cat = '전체';
       if (pref.mode === 'situation' && pref.sit !== '전체') pref.sit = pref.lang === 'flirt' ? FLIRT_TAG : '전체';
       list = buildList();
       savePref();
@@ -295,11 +326,20 @@
     renderBar();
     renderStep(null);
   }
+  function withVocabReady(fn) {
+    if (pref.mode !== 'vocab') { fn(); return; }
+    if (window.MALPOP_VOCAB && window.__MALPOP_VOCAB_EXT_MERGED) { fn(); return; }
+    if (window.__malpopVocab && typeof window.__malpopVocab.loadVocabData === 'function') {
+      window.__malpopVocab.loadVocabData().then(fn).catch(function () { fn(); });
+    } else { fn(); }
+  }
   function togglePlay() {
     if (running) { pause(); return; }
-    if (!list.length) rebuild();
-    if (!isPro() && sessionDone >= FREE_LIMIT) { openLimit(); return; }
-    start();
+    withVocabReady(function () {
+      if (!list.length) rebuild();
+      if (!isPro() && sessionDone >= FREE_LIMIT) { openLimit(); return; }
+      start();
+    });
   }
   function openLimit() {
     running = false; paused = true;
@@ -350,26 +390,28 @@
 
   function open() {
     syncFromView();
-    if (visible) stopForSourceChange();
-    rebuild();
-    if (!list.length) { toast('듣기 목록이 비어 있어요'); return; }
-    sessionDone = 0; idx = 0; step = 0;
-    failToastShown = false;
-    visible = true;
-    els.bar.hidden = false;
-    document.body.classList.add('hf-on');
-    refreshBadge();
-    renderBar(); renderNow(); renderStep(null);
-    start();
+    withVocabReady(function () {
+      if (visible) stopForSourceChange();
+      rebuild();
+      if (!list.length) { toast('듣기 목록이 비어 있어요'); return; }
+      sessionDone = 0; idx = 0; step = 0;
+      failToastShown = false;
+      visible = true;
+      els.bar.hidden = false;
+      document.body.classList.add('hf-on');
+      refreshBadge();
+      renderBar(); renderNow(); renderStep(null);
+      start();
+    });
   }
 
   /* ── 렌더 ── */
   function sourceLabel() {
     var L = langMeta(pref.lang);
-    var modeTxt = pref.mode === 'pattern' ? '🎯 핵심 패턴' : '🔥 상황';
-    var filter = pref.mode === 'pattern' ? pref.cat : (pref.lang === 'flirt' ? FLIRT_TAG : pref.sit);
+    var modeTxt = pref.mode === 'pattern' ? '🎯 핵심 패턴' : (pref.mode === 'vocab' ? '📚 단어장' : '🔥 상황');
+    var filter = pref.mode === 'pattern' ? pref.cat : (pref.mode === 'vocab' ? pref.cat : (pref.lang === 'flirt' ? FLIRT_TAG : pref.sit));
     if (filter && filter !== '전체') {
-      var em = pref.mode === 'pattern' ? (CAT_EMOJI[filter] || '') : (SIT_EMOJI[filter] || '');
+      var em = pref.mode === 'pattern' ? (CAT_EMOJI[filter] || '') : (pref.mode === 'vocab' ? (VOC_EMOJI[filter] || '') : (SIT_EMOJI[filter] || ''));
       modeTxt += ' · ' + (em ? em + ' ' : '') + filter;
     }
     return L.flag + ' ' + L.name + ' · ' + modeTxt;
@@ -417,13 +459,17 @@
     var D = (window.MALPOP_DATA || {})[lang];
     return (D && D.lines) ? D.lines.length : 0;
   }
+  function countVocabFor(lang) {
+    return (((window.MALPOP_VOCAB || {})[lang]) || []).length;
+  }
   function renderSheet() {
     if (!els.langChips) return;
     var html = '';
     for (var i = 0; i < ORDER.length; i++) {
       var id = ORDER[i], m = langMeta(id);
+      var cnt = pref.mode === 'vocab' ? countVocabFor(id) : countLinesFor(id);
       html += '<button type="button" class="hf-chip' + (pref.lang === id ? ' on' : '') + '" data-hf-lang="' + id + '" aria-pressed="' + (pref.lang === id ? 'true' : 'false') + '">' +
-        m.flag + ' ' + esc(m.name) + ' <small>' + fmt(countLinesFor(id)) + '</small></button>';
+        m.flag + ' ' + esc(m.name) + ' <small>' + fmt(cnt) + '</small></button>';
     }
     html += '<button type="button" class="hf-chip' + (pref.lang === 'flirt' ? ' on' : '') + '" data-hf-lang="flirt" aria-pressed="' + (pref.lang === 'flirt' ? 'true' : 'false') + '">💘 플러팅 <small>' + fmt(countLinesFor('flirt')) + '</small></button>';
     els.langChips.innerHTML = html;
@@ -437,12 +483,29 @@
       totalPat += parr.length;
       for (var pi = 0; pi < parr.length; pi++) totalEx += (parr[pi].examples ? parr[pi].examples.length : 1);
     }
+    var totalVoc = 0;
+    for (var vt = 0; vt < ORDER.length; vt++) totalVoc += countVocabFor(ORDER[vt]);
     els.modeChips.innerHTML =
       '<button type="button" class="hf-chip' + (pref.mode === 'situation' ? ' on' : '') + '" data-hf-mode="situation" aria-pressed="' + (pref.mode === 'situation' ? 'true' : 'false') + '">🔥 상황 <small>' + fmt(totalLines) + '</small></button>' +
-      '<button type="button" class="hf-chip' + (pref.mode === 'pattern' ? ' on' : '') + '" data-hf-mode="pattern" aria-pressed="' + (pref.mode === 'pattern' ? 'true' : 'false') + '">🎯 핵심 패턴 <small>' + fmt(totalPat) + ' · 예문 ' + fmt(totalEx) + '</small></button>';
+      '<button type="button" class="hf-chip' + (pref.mode === 'pattern' ? ' on' : '') + '" data-hf-mode="pattern" aria-pressed="' + (pref.mode === 'pattern' ? 'true' : 'false') + '">🎯 핵심 패턴 <small>' + fmt(totalPat) + ' · 예문 ' + fmt(totalEx) + '</small></button>' +
+      '<button type="button" class="hf-chip' + (pref.mode === 'vocab' ? ' on' : '') + '" data-hf-mode="vocab" aria-pressed="' + (pref.mode === 'vocab' ? 'true' : 'false') + '">📚 단어장 <small>' + fmt(totalVoc) + '</small></button>';
 
     var fhtml = '';
-    if (pref.mode === 'pattern') {
+    if (pref.mode === 'vocab') {
+      var varr = ((window.MALPOP_VOCAB || {})[pref.lang]) || [];
+      var vcounts = {}, vorder = [];
+      for (var va = 0; va < varr.length; va++) {
+        var vc = varr[va].cat || '';
+        if (!vcounts[vc]) { vcounts[vc] = 0; vorder.push(vc); }
+        vcounts[vc]++;
+      }
+      fhtml += '<button type="button" class="hf-chip' + (pref.cat === '전체' ? ' on' : '') + '" data-hf-cat="전체" aria-pressed="' + (pref.cat === '전체' ? 'true' : 'false') + '">전체 <small>' + fmt(varr.length) + '</small></button>';
+      for (var vci = 0; vci < vorder.length; vci++) {
+        var vcn = vorder[vci];
+        fhtml += '<button type="button" class="hf-chip' + (pref.cat === vcn ? ' on' : '') + '" data-hf-cat="' + esc(vcn) + '" aria-pressed="' + (pref.cat === vcn ? 'true' : 'false') + '">' + (VOC_EMOJI[vcn] || '') + ' ' + esc(vcn) + ' <small>' + fmt(vcounts[vcn]) + '</small></button>';
+      }
+      els.filterLabel.textContent = '단어장 주제';
+    } else if (pref.mode === 'pattern') {
       var arr = P[pref.lang] || [];
       var counts = {};
       for (var a = 0; a < arr.length; a++) {
@@ -482,15 +545,19 @@
     var L = langMeta(pref.lang);
     var what = pref.mode === 'pattern'
       ? (L.flag + ' ' + L.name + ' · 🎯 핵심 패턴 ' + fmt(list.length) + '문장')
-      : (L.flag + ' ' + L.name + ' · 🔥 ' + (pref.lang === 'flirt' ? '플러팅' : (pref.sit === '전체' ? '상황 전체' : '상황 ' + pref.sit)) + ' ' + fmt(list.length) + '문장');
+      : (pref.mode === 'vocab'
+        ? (L.flag + ' ' + L.name + ' · 📚 ' + (pref.cat === '전체' ? '단어장 전체' : '단어장 ' + pref.cat) + ' ' + fmt(list.length) + '단어')
+        : (L.flag + ' ' + L.name + ' · 🔥 ' + (pref.lang === 'flirt' ? '플러팅' : (pref.sit === '전체' ? '상황 전체' : '상황 ' + pref.sit)) + ' ' + fmt(list.length) + '문장'));
     els.info.textContent = what + ' · ' + (isPro() ? 'Pro 무제한 연속 듣기' : '3문장 맛보기 후 Pro 안내') + ' · 재생 순서: 한국어 → 외국어 → 느리게 0.8x (0.8초 쉼)';
   }
   function openSheet() {
     if (syncFromView()) stopForSourceChange();
-    rebuild();
-    renderBar(); renderNow(); renderStep(null);
-    renderSheet();
-    els.sheet.hidden = false;
+    withVocabReady(function () {
+      rebuild();
+      renderBar(); renderNow(); renderStep(null);
+      renderSheet();
+      els.sheet.hidden = false;
+    });
   }
   function closeSheet() { if (els.sheet) els.sheet.hidden = true; }
 
@@ -510,9 +577,9 @@
     afterPick();
   }
   function pickMode(mode) {
-    pref.mode = mode === 'pattern' ? 'pattern' : 'situation';
+    pref.mode = (mode === 'pattern' || mode === 'vocab') ? mode : 'situation';
     pref.sit = '전체'; pref.cat = '전체';
-    if (pref.mode === 'pattern' && pref.lang === 'flirt') pref.lang = 'en';
+    if ((pref.mode === 'pattern' || pref.mode === 'vocab') && pref.lang === 'flirt') pref.lang = 'en';
     savePref();
     afterPick();
   }
@@ -521,11 +588,13 @@
 
   function startFromSheet() {
     closeSheet();
-    stopForSourceChange();
-    rebuild();
-    sessionDone = 0; idx = 0; step = 0;
-    renderNow(); renderBar();
-    start();
+    withVocabReady(function () {
+      stopForSourceChange();
+      rebuild();
+      sessionDone = 0; idx = 0; step = 0;
+      renderNow(); renderBar();
+      start();
+    });
   }
 
   /* ── CSS ── */
@@ -673,6 +742,14 @@
     FREE_LIMIT: FREE_LIMIT,
     PAUSE_MS: PAUSE_MS,
     open: open,
+    openVocab: function (langId, cat) {
+      pref.mode = 'vocab';
+      if (langId && META[langId]) pref.lang = langId;
+      pref.cat = cat || '전체';
+      pref.sit = '전체';
+      savePref();
+      open();
+    },
     close: close,
     toggle: togglePlay,
     pause: pause,

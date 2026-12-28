@@ -1,10 +1,10 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop (kr.malpop.com) — 🔍 통합 단어 찾기 (Global Instant Search) v1.1 · 2026-12-28
+   말팝 MalPop (kr.malpop.com) — 🔍 통합 단어 찾기 (Global Instant Search) v1.2 · 2026-12-28
    · 홈 헤더 `🔍 단어 찾기` 버튼 + 모든 내부 화면 헤더의 🔍 아이콘 버튼으로 열림
-   · 검색 대상(한 번에): 상황 13,790(기존 13,000 + 실전 끝판왕 추가팩 790) · 패턴 3,000 · 단어장 2,000 ·
+   · 검색 대상(한 번에): 상황 13,790(기존 13,000 + 실전 끝판왕 추가팩 790) · 패턴 3,000 · 단어장 5,000(2,000 + 확장 3,000) ·
      유머·속뜻 500 · 직역 교정 200 · 비즈니스 140 · 눈치·온도 100 · 연결어 100 · 여행 키트 140 · 리듬 학습곡 30
-     = 총 20,000개 (2만 돌파!)
-   · 첫 열기 때 지연 청크 3종을 먼저 불러온 뒤 색인: data-situations-ext790.js · data-connectors-100.js · vocab-data.js
+     = 총 23,000개 (2만 3천 돌파!)
+   · 첫 열기 때 지연 청크를 먼저 불러온 뒤 색인: data-situations-ext790.js · data-connectors-100.js · vocab-data.js + data-vocab-ext3k.js
    · 한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색
    · 첫 열기 때만 색인 생성(지연) · 입력 150ms 디바운스 · 상위 40개만 DOM 렌더
    · 결과별 🔊 1.0x / 🐢 0.8x 듣기(TTS) + `…에서 보기 ›` (해당 탭 · 언어/분류 필터로 이동)
@@ -99,7 +99,7 @@
     });
   }
 
-  /* ── 색인 1) 첫 열기 때 지연 생성 (단어장 2,000은 vocab-data.js 지연 로드 후 합류) ── */
+  /* ── 색인 1) 첫 열기 때 지연 생성 (단어장 5,000은 vocab-data.js + data-vocab-ext3k.js 지연 로드·병합 후 합류) ── */
   function gsBuildBase() {
     if (gsIndex) return;
     gsIndex = [];
@@ -278,11 +278,12 @@
     }
   }
 
-  /* ── 색인 2) 📚 단어장 2,000 — vocab-data.js 첫 로드 때 합류 ── */
-  function gsAddVocab() {
+  /* ── 색인 2) 📚 단어장 5,000(2,000 + data-vocab-ext3k.js +3,000) — 단어장 첫 로드(병합 완료) 때 합류 ── */
+  function gsAddVocab(allowPartial) {
     if (gsVocabAdded || !gsIndex) return;
     var V = window.MALPOP_VOCAB;
     if (!V) return;
+    if (!window.__MALPOP_VOCAB_EXT_MERGED && !allowPartial) return;
     gsVocabAdded = true;
     var ord = ['en', 'zh', 'ja', 'es', 'vi', 'th', 'fr', 'de', 'id', 'pt'];
     var langs = Object.keys(V).sort(function (a, b) { return ord.indexOf(a) - ord.indexOf(b); });
@@ -305,16 +306,16 @@
     gsUpdateTotal();
   }
 
-  /* ── 검색 모달 총량 배지 (#gSearchTotal) — 색인에 실제로 들어간 개수 = 20,000 ── */
+  /* ── 검색 모달 총량 배지 (#gSearchTotal) — 색인에 실제로 들어간 개수 = 23,000 ── */
   function gsUpdateTotal() {
     var el = byId('gSearchTotal');
     if (!el || !gsIndex) return;
     el.textContent = '총 ' + gsFmt(gsIndex.length) + '개 검색';
   }
 
-  /* ── 색인 3) 📚 단어장 2,000 — 첫 열기 때 vocab-data.js 지연 로드 후 합류 ── */
+  /* ── 색인 3) 📚 단어장 5,000 — 첫 열기 때 vocab-data.js(2,000) + data-vocab-ext3k.js(+3,000) 지연 로드·병합 후 합류 ── */
   function gsStartVocab() {
-    if (window.MALPOP_VOCAB) { gsAddVocab(); return; }
+    if (window.MALPOP_VOCAB && window.__MALPOP_VOCAB_EXT_MERGED) { gsAddVocab(); return; }
     if (gsVocabLoading) return;
     if (window.__malpopVocab && typeof window.__malpopVocab.loadVocabData === 'function') {
       gsVocabLoading = true;
@@ -322,7 +323,12 @@
         gsVocabLoading = false;
         gsAddVocab();
         if (gsIsOpen()) gsRender();
-      }).catch(function () { gsVocabLoading = false; });
+      }).catch(function () {
+        gsVocabLoading = false;
+        /* 확장 청크 로드 실패 시에도 기존 2,000개는 검색되도록 폴백 */
+        gsAddVocab(true);
+        if (gsIsOpen()) gsRender();
+      });
     }
   }
 

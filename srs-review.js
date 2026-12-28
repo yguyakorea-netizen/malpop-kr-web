@@ -190,6 +190,7 @@
       '.srs-kind{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--coral-soft);color:var(--coral-d);white-space:nowrap}',
       '.srs-kind.tone{background:#EFE3FA;color:#6A3FA0}',
       '.srs-kind.manual{background:var(--sky);color:var(--sky-ink)}',
+      '.srs-kind.vocab{background:var(--mint);color:var(--mint-ink)}',
       '.srs-lang{font-size:11px;font-weight:800;color:var(--ink-2)}',
       '.srs-step{margin-left:auto;font-size:11px;font-weight:800;color:var(--ink-3);white-space:nowrap}',
       '.srs-bar{height:6px;border-radius:99px;background:#EFE7D8;margin-top:8px;overflow:hidden}',
@@ -279,6 +280,7 @@
   function kindLabel(kind) {
     if (kind === 'quiz') return { cls: 'quiz', txt: '🎮 1분 퀴즈' };
     if (kind === 'tone') return { cls: 'tone', txt: '🌡️ 온도 퀴즈' };
+    if (kind === 'vocab') return { cls: 'vocab', txt: '📚 필수 단어장' };
     return { cls: 'manual', txt: '📌 복습 담기' };
   }
   function nextIntervalText(item) {

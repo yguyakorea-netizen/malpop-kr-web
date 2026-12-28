@@ -1,14 +1,17 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 📚 10개 언어 필수 단어장 2,000개 · v2.0
-   · 데이터: vocab-data.js (window.MALPOP_VOCAB) — 첫 단어장 열기 때 지연 로드
-   · 10개 언어(en·zh·ja·es·vi·th·fr·de·id·pt) × 200개(10주제 × 20) = 2,000개 · 0 중복
-   · 무료 규칙: 언어별 앞 5개(인사·기본) + 주제마다 첫 단어 1개 = 언어별 14개(총 140개) 무료
-     / 나머지 1,860개 Pro 잠금 → 탭하면 기존 페이월(openPaywall('vocab'))
+   말팝 MalPop — 📚 10개 언어 필수 단어장 5,000개 · v3.1 (2026-12-28)
+   · 데이터: vocab-data.js(2,000) + data-vocab-ext3k.js(+3,000, 지연 로드) → window.MALPOP_VOCAB 병합
+   · 10개 언어(en·zh·ja·es·vi·th·fr·de·id·pt) × 500개(25주제 × 20) = 5,000개 · 0 중복
+     (기존 10주제 × 20 + 확장 15주제 × 20: 일상·회화·비즈니스·여행·공항·호텔·숙박·맛집·요리·쇼핑·직구·AI·IT·SNS·트렌드·감정·심리·병원·건강·법률·금융·문화·엔터·학교·시험·연애·관계·속담·관용)
+   · 무료 규칙: 언어별 앞 5개(인사·기본) + 주제마다 첫 단어 1개 = 언어별 30개(총 300개) 무료
+     / 나머지 4,710개 Pro 잠금 → 탭하면 기존 페이월(openPaywall('vocab'))
    · 🎨 대표 일러스트 50장: 주제별 상위 5단어 × 10주제 → assets/vocab-illus/voc-<주제>-0<1~5>.webp
      (모든 언어가 같은 주제·같은 순서라 10개 언어에 그대로 재사용 · 지연 로딩)
    · 두 가지 모드:
        ① 📇 단어 카드 — 20장씩 '더 보기' · 🔊 듣기(단어 → 예문) · ☆ 저장(찜)
-       ② 🃏 플래시카드 — 1탭 뒤집기 (앞: 일러스트 + 원문 + 🔊 듣기 / 뒤: 한글 발음 · 뜻 · 예문)
+       ② 🃏 플래시카드 v3 — 3D 뒤집기 · 좌/우 스와이프(아직 헷갈려 ↔ 외웠어!) · PC ←/→/Space
+          · 🔀 셔플 · 🎧 자동 재생(핸즈프리: 한국어 뜻 → 외국어 1.0x → 0.8x) · 진행 바 N / M
+          · 좌 '아직 헷갈려' → window.__malpopSrs.add 로 다시 만날 날(SRS) 자동 등록
    · TTS = window.MalPopTTS.speak({ text, lang, rate, pitch }) (Android 네이티브 / 웹 speechSynthesis)
    · 로드 순서: index.html(인라인) → tts.js → data-*.js → patterns-*.js → saved.js → smalltalk.js → patterns-ui.js → 이 파일
    ═════════════════════════════════════════════════════════════ */
@@ -36,7 +39,23 @@ const VOCAB_CATS = [
   { name: '형용사', emoji: '✨' },
   { name: '감정·성격', emoji: '💛' },
   { name: '몸·날씨', emoji: '☀️' },
-  { name: '직장·생활', emoji: '💼' }
+  { name: '직장·생활', emoji: '💼' },
+  /* ── v3.1 확장 15주제 (각 20단어 × 10개 언어) ── */
+  { name: '일상·회화', emoji: '💬' },
+  { name: '비즈니스', emoji: '💼' },
+  { name: '여행·공항', emoji: '✈️' },
+  { name: '호텔·숙박', emoji: '🏨' },
+  { name: '맛집·요리', emoji: '🍳' },
+  { name: '쇼핑·직구', emoji: '🛒' },
+  { name: 'AI·IT', emoji: '🤖' },
+  { name: 'SNS·트렌드', emoji: '📱' },
+  { name: '감정·심리', emoji: '💭' },
+  { name: '병원·건강', emoji: '🏥' },
+  { name: '법률·금융', emoji: '⚖️' },
+  { name: '문화·엔터', emoji: '🎬' },
+  { name: '학교·시험', emoji: '🎓' },
+  { name: '연애·관계', emoji: '💕' },
+  { name: '속담·관용', emoji: '📜' }
 ];
 const VOCAB_CAT_EMOJI = {};
 VOCAB_CATS.forEach(c => { VOCAB_CAT_EMOJI[c.name] = c.emoji; });
@@ -50,6 +69,7 @@ const VOCAB_CAT_SLUG = {
 };
 const VOCAB_PAGE = 20;
 const VOCAB_DATA_URL = 'vocab-data.js';
+const VOCAB_EXT_URL = 'data-vocab-ext3k.js';   // +3,000개 지연 로드 (15주제 × 20 × 10개 언어)
 
 let vocLangIdx = 0;
 let vocCat = '전체';
@@ -59,7 +79,16 @@ let vocRendered = 0;
 let vocCurLang = null;
 let vocFlashPos = 0;
 let vocFlashFlipped = false;
+let vocFlashList = [];           // vocFiltered 안의 순서(셔플 반영)
+let vocFlashKey = '';
+let vocShuffled = false;
+let vocFlashAuto = false;        // 🎧 자동 재생(핸즈프리)
+let vocFlashAutoSeq = 0;
+let vocFlashTimer = null;
+let vocFlashKnown = 0;
+let vocFlashConfused = 0;
 let vocDataPromise = null;
+let vocExtPromise = null;
 let vocCardSeq = 0;
 let vocPlaying = null;           // { btn, seq, idle }
 
@@ -142,16 +171,16 @@ function vocTotals() {
     items += arr.length;
     free += vocFreeCount(arr);
   });
-  return { langs: VOCAB_LANGS.length, items: items || 2000, free: free || 140 };
+  return { langs: VOCAB_LANGS.length, items: items || 5000, free: free || 290 };
 }
 
 function refreshVocabLabels() {
   const t = vocTotals();
-  const perLang = t.langs ? Math.round(t.items / t.langs) : 200;
+  const perLang = t.langs ? Math.round(t.items / t.langs) : 500;
   const set = (id, text) => { const n = document.getElementById(id); if (n) n.textContent = text; };
   set('vocabSubtitle', 'MalPop · ' + t.langs + '개 언어 × ' + perLang + '개 필수 단어 ' + vocCount(t.items) + '개');
   set('vocabFreeChip', '무료 ' + t.free + '개');
-  set('vocabBannerSub', t.free + '개 무료 · ' + vocCount(t.items - t.free) + '개 Pro · 1탭 플래시카드');
+  set('vocabBannerSub', t.free + '개 무료 · ' + vocCount(t.items - t.free) + '개 Pro · 3D 스와이프 플래시카드');
   const h = document.querySelector('#viewVocab .chat-title b');
   if (h) h.textContent = '📚 필수 단어장 ' + vocCount(t.items) + '개';
   const bn = document.querySelector('#vocabBanner .qb-txt b');
@@ -160,8 +189,8 @@ function refreshVocabLabels() {
   if (vocView) vocView.setAttribute('aria-label', '10개 언어 필수 단어장 ' + vocCount(t.items) + '개');
 }
 
-/* ── 지연 로드: 첫 단어장 열기 때 vocab-data.js 를 한 번만 불러온다 ── */
-function loadVocabData() {
+/* ── 지연 로드: 첫 단어장 열기 때 vocab-data.js(2,000) → data-vocab-ext3k.js(+3,000) 순서로 한 번만 불러와 병합 ── */
+function loadVocabBase() {
   if (window.MALPOP_VOCAB) return Promise.resolve(true);
   if (vocDataPromise) return vocDataPromise;
   vocDataPromise = new Promise((resolve, reject) => {
@@ -182,12 +211,54 @@ function loadVocabData() {
   });
   return vocDataPromise;
 }
+function vocMergeExt() {
+  const E = window.MALPOP_VOCAB_EXT3K;
+  if (!E || !E.data) return false;
+  if (window.__MALPOP_VOCAB_EXT_MERGED) return true;
+  window.MALPOP_VOCAB = window.MALPOP_VOCAB || {};
+  Object.keys(E.data).forEach((lang) => {
+    const arr = window.MALPOP_VOCAB[lang] || [];
+    const have = {};
+    arr.forEach((it) => { have[it.id] = 1; });
+    E.data[lang].forEach((it) => { if (!have[it.id]) arr.push(it); });
+    window.MALPOP_VOCAB[lang] = arr;
+  });
+  window.__MALPOP_VOCAB_EXT_MERGED = true;
+  return true;
+}
+function loadVocabExt() {
+  if (window.__MALPOP_VOCAB_EXT_MERGED) return Promise.resolve(true);
+  if (vocExtPromise) return vocExtPromise;
+  vocExtPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = VOCAB_EXT_URL;
+    s.async = true;
+    s.id = 'vocabExt3kScript';
+    s.onload = () => {
+      try {
+        if (vocMergeExt()) resolve(true);
+        else { vocExtPromise = null; reject(new Error('empty-ext')); }
+      } catch (e) { vocExtPromise = null; reject(e); }
+    };
+    s.onerror = () => {
+      vocExtPromise = null;
+      try { s.remove(); } catch (e) {}
+      reject(new Error('network-ext'));
+    };
+    document.head.appendChild(s);
+  });
+  return vocExtPromise;
+}
+function loadVocabData() {
+  if (window.MALPOP_VOCAB && window.__MALPOP_VOCAB_EXT_MERGED) return Promise.resolve(true);
+  return loadVocabBase().then(loadVocabExt);
+}
 
 function showVocabLoading() {
   const sc = document.getElementById('vocabScroll');
   if (!sc) return;
   sc.innerHTML = '<div class="voc-state-card"><span class="voc-state-ico">📚</span>' +
-    '<b>단어장 불러오는 중…</b><p>10개 언어 × 200개 = 2,000개 필수 단어를 준비하고 있어요</p></div>';
+    '<b>단어장 불러오는 중…</b><p>10개 언어 × 500개 = 5,000개 필수 단어를 준비하고 있어요</p></div>';
 }
 function showVocabError() {
   const sc = document.getElementById('vocabScroll');
@@ -431,7 +502,7 @@ function renderVocabCards() {
       '<span class="pat-intro-ico voc-intro-ico">📚</span>' +
       '<div class="pack-intro-txt">' +
         '<b>필수 단어 ' + items.length + '개 · ' + L.flag + ' ' + vocEsc(L.name) + '</b>' +
-        '<span class="tutor-tag">10개 주제 × ' + (items.length / 10) + '개 · 10개 언어 각 ' + items.length + '개 = 총 ' + vocCount(t.items) + '개</span>' +
+        '<span class="tutor-tag">' + VOCAB_CATS.length + '개 주제 × ' + (items.length / VOCAB_CATS.length) + '개 · 10개 언어 각 ' + items.length + '개 = 총 ' + vocCount(t.items) + '개</span>' +
       '</div>' +
       '<span class="pack-intro-cnt">' + (vocCat === '전체'
         ? items.length + '개 중 ' + freeCount + '개 무료'
@@ -442,11 +513,12 @@ function renderVocabCards() {
 
   const cta = document.createElement('div');
   cta.className = 'pack-cta';
+  const perLangFree = freeCount;
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
     '<h3>필수 단어 ' + vocCount(t.items) + '개, 전부 열어볼까요?</h3>' +
-    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 14개(앞 ' + VOCAB_FREE_N + '개 + 주제별 첫 단어) 무료 체험 ' + t.free + '개<br>' +
-    'Pro는 나머지 ' + vocCount(t.items - t.free) + '개 단어 전체 + 1탭 플래시카드</p>' +
+    '<p>' + t.langs + '개 언어 × ' + VOCAB_CATS.length + '개 주제 · 언어별 ' + perLangFree + '개(앞 ' + VOCAB_FREE_N + '개 + 주제별 첫 단어) 무료 체험 ' + t.free + '개<br>' +
+    'Pro는 나머지 ' + vocCount(t.items - t.free) + '개 단어 전체 + 3D 스와이프 플래시카드</p>' +
     '<button type="button" id="vocCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
   cta.querySelector('#vocCtaBtn').addEventListener('click', () => openPaywall('vocab'));
@@ -454,41 +526,282 @@ function renderVocabCards() {
   appendVocabCards();
 }
 
-/* ── 🃏 플래시카드 모드 렌더 ── */
+/* ── 🃏 플래시카드 v3 — 3D 뒤집기 · 좌우 스와이프 · 셔플 · 자동 재생 · 진행 바 ── */
 function flashWordSub(it) {
   if (it.pinyin) return '<p class="lc-pin voc-pinyin" translate="no">' + vocEsc(it.pinyin) + '</p>';
   if (it.reading) return '<p class="lc-reading voc-reading" translate="no">' + vocEsc(it.reading) + '</p>';
   return '';
+}
+function vocShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function vocFlashCurrent() {
+  const L = vocCurLang || vocLang();
+  const items = vocList(L.id);
+  const k = vocFlashList[vocFlashPos];
+  if (k == null) return null;
+  const i = vocFiltered[k];
+  if (i == null || !items[i]) return null;
+  return { L: L, items: items, i: i, k: k, it: items[i] };
+}
+/* 좌 '아직 헷갈려' → 다시 만날 날(SRS) 복습 노트 자동 등록 */
+function vocFlashSrsAdd(it, L, i) {
+  if (!window.__malpopSrs || typeof window.__malpopSrs.add !== 'function') return false;
+  const card = {
+    id: 'voc:' + L.id + ':' + (it.id || i),
+    kind: 'vocab',
+    front: it.text,
+    meaning: it.ko,
+    phon: it.phonetic_ko || '',
+    tts: L.tts,
+    flag: L.flag,
+    langName: L.name,
+    context: '📚 필수 단어장 · ' + it.cat,
+    note: it.ex ? (it.ex + (it.ex_ko ? ' — ' + it.ex_ko : '')) : '',
+    stage: '단어장',
+    srcId: it.id || ''
+  };
+  return !!window.__malpopSrs.add(card, { wrong: true, from: 'vocab' });
+}
+function vocFlashFlip() {
+  const c = document.getElementById('vocFlashCard');
+  if (!c || c.classList.contains('voc-flash-locked')) return;
+  vocFlashFlipped = !vocFlashFlipped;
+  c.classList.toggle('flipped', vocFlashFlipped);
+  c.setAttribute('aria-pressed', vocFlashFlipped ? 'true' : 'false');
+}
+function vocStopFlashAuto() {
+  vocFlashAutoSeq++;
+  if (vocFlashTimer) { clearTimeout(vocFlashTimer); vocFlashTimer = null; }
+  if (vocFlashAuto) {
+    vocFlashAuto = false;
+    vocCardSeq++;
+    vocPlaying = null;
+    if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
+  }
+  const btn = document.getElementById('vocFlashAuto');
+  if (btn) { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); btn.textContent = '🎧 자동 재생'; }
+}
+function vocSpeakStep(text, ttsLang, rate, cb) {
+  if (!text) { if (cb) cb({ ok: false }); return; }
+  if (!window.MalPopTTS || typeof window.MalPopTTS.speak !== 'function') { if (cb) cb({ ok: false }); return; }
+  try {
+    Promise.resolve(window.MalPopTTS.speak({ text: text, lang: ttsLang, rate: rate, pitch: 1.03 })).then((res) => {
+      if (cb) cb(res || { ok: false });
+    }).catch(() => { if (cb) cb({ ok: false }); });
+  } catch (e) { if (cb) cb({ ok: false }); }
+}
+/* 🎧 자동 재생(핸즈프리 연계) — 앞면 외국어 1.0x → 뒷면 한국어 뜻 1.0x → 앞면 외국어 0.8x → 다음 카드 */
+function vocFlashAutoRun(seq) {
+  if (!vocFlashAuto || seq !== vocFlashAutoSeq) return;
+  if (!vocView || vocView.hidden || vocMode !== 'flash') { vocStopFlashAuto(); return; }
+  const cur = vocFlashCurrent();
+  if (!cur) return;
+  const { L, items, i, it } = cur;
+  if (!vocIsFree(i, items)) {
+    vocStopFlashAuto();
+    toast('🔒 여기까지는 무료 체험! Pro로 5,000개 전체를 자동 재생할 수 있어요');
+    openPaywall('vocab');
+    return;
+  }
+  const card = document.getElementById('vocFlashCard');
+  if (vocFlashFlipped) { vocFlashFlipped = false; if (card) { card.classList.remove('flipped'); card.setAttribute('aria-pressed', 'false'); } }
+  document.querySelectorAll('#vocFlashCard .voc-flash-listen.playing').forEach((b) => b.classList.remove('playing'));
+  vocSpeakStep(it.text, L.tts, 1.0, (res) => {
+    if (seq !== vocFlashAutoSeq || !vocFlashAuto) return;
+    vocFlashFlipped = true;
+    if (card) { card.classList.add('flipped'); card.setAttribute('aria-pressed', 'true'); }
+    vocFlashTimer = setTimeout(() => {
+      if (seq !== vocFlashAutoSeq || !vocFlashAuto) return;
+      vocSpeakStep(it.ko, 'ko-KR', 1.0, () => {
+        if (seq !== vocFlashAutoSeq || !vocFlashAuto) return;
+        vocFlashFlipped = false;
+        if (card) { card.classList.remove('flipped'); card.setAttribute('aria-pressed', 'false'); }
+        vocFlashTimer = setTimeout(() => {
+          if (seq !== vocFlashAutoSeq || !vocFlashAuto) return;
+          vocSpeakStep(it.text, L.tts, 0.8, () => {
+            if (seq !== vocFlashAutoSeq || !vocFlashAuto) return;
+            vocFlashTimer = setTimeout(() => {
+              if (seq !== vocFlashAutoSeq || !vocFlashAuto) return;
+              if (vocFlashPos < vocFlashList.length - 1) vocFlashPos++;
+              else vocFlashPos = 0;
+              renderVocabFlash();
+              vocFlashTimer = setTimeout(() => { if (vocFlashAuto) vocFlashAutoRun(vocFlashAutoSeq); }, 420);
+            }, 800);
+          });
+        }, 500);
+      });
+    }, 450);
+  });
+}
+function vocFlashToggleAuto() {
+  if (vocFlashAuto) { vocStopFlashAuto(); return; }
+  vocFlashAuto = true;
+  const seq = ++vocFlashAutoSeq;
+  const btn = document.getElementById('vocFlashAuto');
+  if (btn) { btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); btn.textContent = '⏸ 자동 재생 중'; }
+  toast('🎧 자동 재생 시작 — 한국어 뜻 → 외국어 1.0x → 0.8x로 이어서 들려요');
+  vocFlashAutoRun(seq);
+}
+function vocFlashAdvance() {
+  if (vocFlashPos < vocFlashList.length - 1) { vocFlashPos++; }
+  else { vocFlashPos = 0; toast('🎉 마지막 카드까지 완료! 처음부터 다시 시작해요'); }
+  renderVocabFlash();
+  if (vocFlashAuto) {
+    vocFlashTimer = setTimeout(() => { if (vocFlashAuto) vocFlashAutoRun(vocFlashAutoSeq); }, 420);
+  }
+}
+/* 좌: 아직 헷갈려 → SRS 자동 등록 / 우: 외웠어! */
+function vocFlashAnswer(kind) {
+  const cur = vocFlashCurrent();
+  if (!cur) return;
+  if (!vocIsFree(cur.i, cur.items)) { openPaywall('vocab'); return; }
+  if (vocFlashAuto) { vocStopFlashAuto(); }
+  if (kind === 'confused') {
+    const ok = vocFlashSrsAdd(cur.it, cur.L, cur.i);
+    vocFlashConfused++;
+    toast(ok ? '📌 아직 헷갈려 — 다시 만날 날(SRS)에 자동 등록!' : '📌 아직 헷갈려 — 복습 노트에 담았어요');
+  } else {
+    vocFlashKnown++;
+    toast('👍 외웠어! 다음 카드로 넘어가요');
+  }
+  vocFlashAdvance();
+}
+function vocWireFlashSwipe(card) {
+  let sx = 0, sy = 0, active = false, moved = false;
+  const reset = () => {
+    card.classList.remove('dragging', 'swipe-left', 'swipe-right');
+    card.style.transform = ''; card.style.transition = ''; card.style.opacity = '';
+  };
+  const start = (x, y) => { sx = x; sy = y; active = true; moved = false; card.classList.add('dragging'); };
+  const move = (x, y) => {
+    if (!active) return;
+    const dx = x - sx, dy = y - sy;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      moved = true;
+      const d = Math.max(-120, Math.min(120, dx));
+      card.style.transform = 'translateX(' + d + 'px) rotate(' + (d / 26) + 'deg)';
+      card.classList.toggle('swipe-right', d > 30);
+      card.classList.toggle('swipe-left', d < -30);
+      const tag = card.querySelector('.voc-flash-swipe-tag');
+      if (tag) tag.textContent = d < -30 ? '📌 아직 헷갈려' : (d > 30 ? '👍 외웠어!' : '');
+    }
+  };
+  const end = (x, y) => {
+    if (!active) return;
+    active = false;
+    const dx = x - sx, dy = y - sy;
+    if (Math.abs(dx) >= 70 && Math.abs(dx) > Math.abs(dy)) {
+      const right = dx > 0;
+      card.style.transition = 'transform .16s ease, opacity .16s ease';
+      card.style.transform = 'translateX(' + (right ? 420 : -420) + 'px) rotate(' + (right ? 14 : -14) + 'deg)';
+      card.style.opacity = '.15';
+      setTimeout(() => { vocFlashAnswer(right ? 'known' : 'confused'); }, 140);
+    } else {
+      reset();
+      if (!moved) vocFlashFlip();
+    }
+  };
+  card.addEventListener('dragstart', (e) => { e.preventDefault(); });
+  card.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.voc-flash-listen')) return;
+    if (e.pointerType === 'mouse') { try { e.preventDefault(); } catch (err) {} }
+    try { card.setPointerCapture(e.pointerId); } catch (err) {}
+    start(e.clientX, e.clientY);
+  });
+  card.addEventListener('pointermove', (e) => move(e.clientX, e.clientY));
+  card.addEventListener('pointerup', (e) => end(e.clientX, e.clientY));
+  card.addEventListener('pointercancel', () => { active = false; reset(); });
+  card.addEventListener('keydown', (e) => {
+    if (e.target !== card) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); vocFlashFlip(); }
+  });
 }
 
 function renderVocabFlash() {
   const L = vocLang();
   const items = vocList(L.id);
   const sc = document.getElementById('vocabScroll');
+  if (!sc) return;
   sc.innerHTML = '';
   sc.scrollTop = 0;
 
   vocCurLang = L;
   vocFiltered = vocVisibleIndices(items);
   if (!vocFiltered.length) vocFiltered = items.map((_, i) => i);
-  if (vocFlashPos >= vocFiltered.length) vocFlashPos = 0;
-  if (vocFlashPos < 0) vocFlashPos = 0;
+
+  const n = vocFiltered.length;
+  const key = L.id + '|' + vocCat + '|' + (vocShuffled ? 's' : 'n') + '|' + n;
+  if (vocFlashKey !== key) {
+    vocFlashKey = key;
+    vocFlashPos = 0;
+    vocFlashFlipped = false;
+    vocFlashList = Array.from({ length: n }, (_, k) => k);
+    if (vocShuffled) vocFlashList = vocShuffle(vocFlashList);
+  }
+  if (!vocFlashList.length || vocFlashList.length !== n) {
+    vocFlashList = Array.from({ length: n }, (_, k) => k);
+    if (vocShuffled) vocFlashList = vocShuffle(vocFlashList);
+  }
+  if (vocFlashPos >= n) vocFlashPos = 0;
   vocFlashFlipped = false;
 
-  const i = vocFiltered[vocFlashPos];
-  const it = items[i];
+  const cur = vocFlashCurrent();
+  const i = cur.i, it = cur.it;
   const locked = !vocIsFree(i, items);
   const illus = vocIllusFor(items, i);
   const freeN = vocFreeCount(items);
+  const pct = Math.round(((vocFlashPos + 1) / Math.max(1, n)) * 100);
 
   const meta = document.createElement('div');
   meta.className = 'voc-flash-meta';
   meta.innerHTML =
-    '<span class="pack-intro-cnt" id="vocFlashCount">' + (vocFlashPos + 1) + ' / ' + vocFiltered.length + '</span>' +
+    '<span class="pack-intro-cnt" id="vocFlashCount">' + (vocFlashPos + 1) + ' / ' + vocCount(n) + '</span>' +
     '<span class="lc-tag">' + L.flag + ' ' + vocEsc(L.name) + '</span>' +
     '<span class="lc-mood m1">' + (VOCAB_CAT_EMOJI[it.cat] || '📚') + ' ' + vocEsc(it.cat) + '</span>' +
     (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>');
   sc.appendChild(meta);
+
+  /* 진행 바 N / M */
+  const prog = document.createElement('div');
+  prog.className = 'voc-flash-progress';
+  prog.id = 'vocFlashProgress';
+  prog.setAttribute('role', 'progressbar');
+  prog.setAttribute('aria-valuemin', '1');
+  prog.setAttribute('aria-valuemax', String(n));
+  prog.setAttribute('aria-valuenow', String(vocFlashPos + 1));
+  prog.setAttribute('aria-label', '플래시카드 진행 ' + (vocFlashPos + 1) + ' / ' + n);
+  prog.innerHTML = '<i style="width:' + pct + '%"></i>';
+  sc.appendChild(prog);
+
+  /* 도구 바 — 🔀 셔플 · 🎧 자동 재생(핸즈프리) */
+  const tools = document.createElement('div');
+  tools.className = 'voc-flash-tools';
+  tools.innerHTML =
+    '<button type="button" id="vocFlashShuffle" class="' + (vocShuffled ? 'on' : '') + '" aria-pressed="' + (vocShuffled ? 'true' : 'false') + '">🔀 셔플 ' + (vocShuffled ? 'ON' : 'OFF') + '</button>' +
+    '<button type="button" id="vocFlashAuto" class="auto' + (vocFlashAuto ? ' on' : '') + '" aria-pressed="' + (vocFlashAuto ? 'true' : 'false') + '">' + (vocFlashAuto ? '⏸ 자동 재생 중' : '🎧 자동 재생') + '</button>';
+  sc.appendChild(tools);
+  tools.querySelector('#vocFlashShuffle').addEventListener('click', () => {
+    vocShuffled = !vocShuffled;
+    vocFlashKey = '';
+    if (vocFlashAuto) vocStopFlashAuto();
+    renderVocabFlash();
+    toast(vocShuffled ? '🔀 셔플 켜짐 — 카드 순서를 섞었어요' : '🔀 셔플 꺼짐 — 원래 순서로 돌아왔어요');
+  });
+  tools.querySelector('#vocFlashAuto').addEventListener('click', () => {
+    vocFlashToggleAuto();
+    const b = document.getElementById('vocFlashAuto');
+    if (b) {
+      b.classList.toggle('on', vocFlashAuto);
+      b.setAttribute('aria-pressed', vocFlashAuto ? 'true' : 'false');
+      b.textContent = vocFlashAuto ? '⏸ 자동 재생 중' : '🎧 자동 재생';
+    }
+  });
 
   if (locked) {
     const lock = document.createElement('div');
@@ -499,6 +812,7 @@ function renderVocabFlash() {
     lock.setAttribute('role', 'button');
     lock.tabIndex = 0;
     lock.innerHTML =
+      '<span class="voc-flash-side">🔒 Pro 잠금</span>' +
       (illus ? '<img class="voc-flash-illus voc-flash-illus-locked" src="' + vocEsc(illus) + '" alt="" width="320" height="320" loading="lazy" decoding="async">' : '') +
       '<span class="voc-state-ico">🔒</span>' +
       '<b>이 단어는 Pro에서 열려요</b>' +
@@ -516,53 +830,44 @@ function renderVocabFlash() {
     card.setAttribute('role', 'button');
     card.tabIndex = 0;
     card.setAttribute('aria-pressed', 'false');
-    card.setAttribute('aria-label', '카드를 눌러 앞면과 뒷면을 뒤집기');
+    card.setAttribute('aria-label', '플래시카드 — 누르면 뒤집히고, 좌우로 밀면 헷갈려/외웠어');
     card.innerHTML =
-      '<span class="voc-flash-hint" aria-hidden="true">👆 카드를 누르면 뒤집혀요</span>' +
-      '<div class="voc-flash-face voc-flash-front">' +
-        '<span class="voc-flash-side">앞면 · 원문</span>' +
-        (illus ? '<img class="voc-flash-illus" src="' + vocEsc(illus) + '" alt="" width="320" height="320" loading="lazy" decoding="async">' : '') +
-        '<p class="voc-word voc-flash-word" lang="' + L.tts + '" translate="no">' + vocEsc(it.text) + '</p>' +
-        flashWordSub(it) +
-        '<button type="button" class="voc-flash-listen" id="vocFlashListen" aria-label="' + vocEsc(it.text) + ' 듣기">🔊 듣기</button>' +
-      '</div>' +
-      '<div class="voc-flash-face voc-flash-back">' +
-        '<span class="voc-flash-side">뒷면 · 발음 · 뜻 · 예문</span>' +
-        '<p class="voc-phon voc-flash-phon" translate="no">🔊 ' + vocEsc(it.phonetic_ko) + '</p>' +
-        '<p class="voc-flash-ko">“' + vocEsc(it.ko) + '”</p>' +
-        '<div class="voc-ex voc-flash-ex">' +
-          '<span class="pat-ex-n">예문</span>' +
-          '<p class="voc-ex-text" lang="' + L.tts + '" translate="no">' + vocEsc(it.ex) + '</p>' +
-          '<p class="voc-ex-ko">' + vocEsc(it.ex_ko) + '</p>' +
+      '<span class="voc-flash-swipe-tag" aria-hidden="true"></span>' +
+      '<div class="voc-flash-inner">' +
+        '<div class="voc-flash-face voc-flash-front">' +
+          '<span class="voc-flash-hint" aria-hidden="true">👆 탭=뒤집기 · ← 아직 헷갈려 · → 외웠어!</span>' +
+          '<span class="voc-flash-side">앞면 · 원문</span>' +
+          (illus ? '<img class="voc-flash-illus" src="' + vocEsc(illus) + '" alt="" width="320" height="320" loading="lazy" decoding="async">' : '') +
+          '<p class="voc-word voc-flash-word" lang="' + L.tts + '" translate="no">' + vocEsc(it.text) + '</p>' +
+          flashWordSub(it) +
+          '<p class="voc-phon voc-flash-phon" translate="no">🔊 ' + vocEsc(it.phonetic_ko) + '</p>' +
+          '<button type="button" class="voc-flash-listen" id="vocFlashListen" aria-label="' + vocEsc(it.text) + ' 듣기">🔊 듣기</button>' +
         '</div>' +
-        '<button type="button" class="voc-flash-listen voc-flash-ex-listen" id="vocFlashExListen" aria-label="예문 듣기">🔊 예문 듣기</button>' +
+        '<div class="voc-flash-face voc-flash-back">' +
+          '<span class="voc-flash-side">뒷면 · 뜻 · 발음 · 예문</span>' +
+          '<p class="voc-flash-ko">“' + vocEsc(it.ko) + '”</p>' +
+          '<p class="voc-phon voc-flash-phon" translate="no">🔊 ' + vocEsc(it.phonetic_ko) + '</p>' +
+          '<div class="voc-ex voc-flash-ex">' +
+            '<span class="pat-ex-n">예문</span>' +
+            '<p class="voc-ex-text" lang="' + L.tts + '" translate="no">' + vocEsc(it.ex) + '</p>' +
+            '<p class="voc-ex-ko">' + vocEsc(it.ex_ko) + '</p>' +
+          '</div>' +
+          '<button type="button" class="voc-flash-listen voc-flash-ex-listen" id="vocFlashExListen" aria-label="예문 듣기">🔊 예문 듣기</button>' +
+        '</div>' +
       '</div>';
-
-    const flip = () => {
-      vocFlashFlipped = !vocFlashFlipped;
-      card.classList.toggle('flipped', vocFlashFlipped);
-      card.setAttribute('aria-pressed', vocFlashFlipped ? 'true' : 'false');
-      const hint = card.querySelector('.voc-flash-hint');
-      if (hint) hint.textContent = vocFlashFlipped ? '👆 카드를 누르면 앞면으로 돌아가요' : '👆 카드를 누르면 뒤집혀요';
-    };
-    card.addEventListener('click', (e) => {
-      if (e.target && e.target.closest && e.target.closest('.voc-flash-listen')) return;
-      flip();
-    });
-    card.addEventListener('keydown', (e) => {
-      if (e.target !== card) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
-    });
+    vocWireFlashSwipe(card);
     sc.appendChild(card);
 
     const bWord = card.querySelector('#vocFlashListen');
     if (bWord) bWord.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (vocFlashAuto) vocStopFlashAuto();
       vocSpeakOne(it.text, L, bWord, '🔊 듣기');
     });
     const bEx = card.querySelector('#vocFlashExListen');
     if (bEx) bEx.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (vocFlashAuto) vocStopFlashAuto();
       vocSpeakOne(it.ex, L, bEx, '🔊 예문 듣기');
     });
   }
@@ -570,29 +875,55 @@ function renderVocabFlash() {
   const nav = document.createElement('div');
   nav.className = 'voc-flash-nav';
   nav.innerHTML =
-    '<button type="button" class="voc-flip-nav" id="vocFlashPrev"' + (vocFlashPos <= 0 ? ' disabled' : '') + '>← 이전</button>' +
+    '<button type="button" class="voc-flip-confused" id="vocFlashConfused">← 아직 헷갈려</button>' +
     (locked ? '' : '<button type="button" class="voc-flip-main" id="vocFlashFlip">🔄 뒤집기</button>') +
-    '<button type="button" class="voc-flip-nav" id="vocFlashNext"' + (vocFlashPos >= vocFiltered.length - 1 ? ' disabled' : '') + '>다음 →</button>';
+    '<button type="button" class="voc-flip-known" id="vocFlashKnown">외웠어! →</button>';
   sc.appendChild(nav);
+
+  const skip = document.createElement('div');
+  skip.className = 'voc-flash-skip';
+  skip.innerHTML =
+    '<button type="button" id="vocFlashPrev">‹ 이전 카드</button>' +
+    '<button type="button" id="vocFlashNext">다음 카드 ›</button>' +
+    '<button type="button" id="vocFlashHf">🎧 핸즈프리 연속 듣기</button>';
+  sc.appendChild(skip);
 
   const tip = document.createElement('p');
   tip.className = 'voc-flash-tip';
-  tip.textContent = '🃏 앞면: 원문 + 🔊 듣기 · 뒷면: 한글 발음 · 뜻 · 예문 — 카드를 한 번 누르면 바로 뒤집혀요';
+  tip.textContent = '🃏 탭 = 3D 뒤집기 · 좌 스와이프/← = 아직 헷갈려(다시 만날 날 SRS 자동 등록) · 우 스와이프/→ = 외웠어! · Space = 뒤집기 · 지금 ' + (vocFlashKnown + vocFlashConfused) + '장 응답';
   sc.appendChild(tip);
 
-  const prev = nav.querySelector('#vocFlashPrev');
-  if (prev) prev.addEventListener('click', () => { if (vocFlashPos > 0) { vocFlashPos--; renderVocabFlash(); } });
-  const next = nav.querySelector('#vocFlashNext');
-  if (next) next.addEventListener('click', () => { if (vocFlashPos < vocFiltered.length - 1) { vocFlashPos++; renderVocabFlash(); } });
+  const bConf = nav.querySelector('#vocFlashConfused');
+  if (bConf) bConf.addEventListener('click', () => vocFlashAnswer('confused'));
+  const bKnown = nav.querySelector('#vocFlashKnown');
+  if (bKnown) bKnown.addEventListener('click', () => vocFlashAnswer('known'));
   const bFlip = nav.querySelector('#vocFlashFlip');
-  if (bFlip) bFlip.addEventListener('click', () => {
-    const c = document.getElementById('vocFlashCard');
-    if (c) c.click();
+  if (bFlip) bFlip.addEventListener('click', () => vocFlashFlip());
+  const prev = skip.querySelector('#vocFlashPrev');
+  if (prev) prev.addEventListener('click', () => { if (vocFlashAuto) vocStopFlashAuto(); vocFlashPos = (vocFlashPos - 1 + n) % n; renderVocabFlash(); });
+  const next = skip.querySelector('#vocFlashNext');
+  if (next) next.addEventListener('click', () => { if (vocFlashAuto) vocStopFlashAuto(); vocFlashPos = (vocFlashPos + 1) % n; renderVocabFlash(); });
+  const hfBtn = skip.querySelector('#vocFlashHf');
+  if (hfBtn) hfBtn.addEventListener('click', () => {
+    if (vocFlashAuto) vocStopFlashAuto();
+    const Lh = vocLang();
+    if (window.__malpopHandsfree && typeof window.__malpopHandsfree.openVocab === 'function') {
+      window.__malpopHandsfree.openVocab(Lh.id, vocCat === '전체' ? '전체' : vocCat);
+      toast('🎧 핸즈프리 연속 듣기 — 한국어 뜻 → 외국어 1.0x → 0.8x로 이어서 들려요');
+    } else if (window.__malpopHandsfree && typeof window.__malpopHandsfree.open === 'function') {
+      window.__malpopHandsfree.open();
+    }
   });
+
+  if (vocFlashAuto) {
+    const ab = document.getElementById('vocFlashAuto');
+    if (ab) { ab.classList.add('on'); ab.setAttribute('aria-pressed', 'true'); ab.textContent = '⏸ 자동 재생 중'; }
+  }
 }
 
 /* ── 모드 토글 ── */
 function setVocabMode(mode) {
+  if (vocFlashAuto) vocStopFlashAuto();
   vocMode = (mode === 'flash') ? 'flash' : 'card';
   document.querySelectorAll('#vocabModeTabs .mode-tab').forEach((b) => {
     const on = b.dataset.vmode === vocMode;
@@ -607,6 +938,7 @@ function setVocabMode(mode) {
 /* ── 뷰 전체 렌더(언어·주제 칩 + 본문) ── */
 function renderVocabBody() {
   if (!window.MALPOP_VOCAB) return;
+  if (vocView) vocView.classList.toggle('flash-mode', vocMode === 'flash');
   if (vocMode === 'flash') renderVocabFlash();
   else renderVocabCards();
 }
@@ -629,7 +961,8 @@ function renderVocab() {
       b.innerHTML = vocEsc(lg.flag + ' ' + lg.name) + ' <span class="ctab-n">' + (vocList(lg.id).length || 100) + '</span>';
       b.addEventListener('click', () => {
         if (vocLangIdx === i) return;
-        vocLangIdx = i; vocCat = '전체'; vocFlashPos = 0;
+        if (vocFlashAuto) vocStopFlashAuto();
+        vocLangIdx = i; vocCat = '전체'; vocFlashPos = 0; vocFlashKey = '';
         renderVocab();
       });
       langTabs.appendChild(b);
@@ -651,7 +984,7 @@ function renderVocab() {
       b.setAttribute('aria-selected', vocCat === name ? 'true' : 'false');
       b.dataset.cat = name;
       b.innerHTML = (name === '전체' ? '전체' : (VOCAB_CAT_EMOJI[name] || '') + ' ' + vocEsc(name)) + ' <span class="mt-n">' + vocCount(n) + '</span>';
-      b.addEventListener('click', () => { vocCat = name; vocFlashPos = 0; renderVocab(); });
+      b.addEventListener('click', () => { if (vocFlashAuto) vocStopFlashAuto(); vocCat = name; vocFlashPos = 0; vocFlashKey = ''; renderVocab(); });
       catTabs.appendChild(b);
     });
   }
@@ -662,6 +995,7 @@ function renderVocab() {
 /* ── 화면 열기/닫기 ── */
 function openVocab() {
   stopTimer(); stopSpeech(); stopListening();
+  if (vocFlashAuto) vocStopFlashAuto();
   if (typeof stopPackRec === 'function') { try { stopPackRec(); } catch (e) {} }
   if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
   vocCardSeq++;
@@ -672,7 +1006,7 @@ function openVocab() {
   vocView.hidden = false;
   try { window.scrollTo(0, 0); } catch (e) {}
 
-  if (window.MALPOP_VOCAB) { refreshVocabLabels(); renderVocab(); return; }
+  if (window.MALPOP_VOCAB && window.__MALPOP_VOCAB_EXT_MERGED) { refreshVocabLabels(); renderVocab(); return; }
   showVocabLoading();
   loadVocabData().then(() => {
     refreshVocabLabels();
@@ -681,6 +1015,7 @@ function openVocab() {
 }
 function hideVocab() {
   if (!vocView) return;
+  if (vocFlashAuto) vocStopFlashAuto();
   vocView.hidden = true;
   vocCardSeq++;
   vocPlaying = null;
@@ -704,6 +1039,24 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* PC 키보드 — ← 아직 헷갈려(SRS 등록) · → 외웠어! · Space 뒤집기 (플래시카드 모드에서만) */
+document.addEventListener('keydown', (e) => {
+  if (!vocView || vocView.hidden || vocMode !== 'flash') return;
+  const t = e.target;
+  const tag = (t && t.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+  const pw = document.getElementById('paywall');
+  if (pw && !pw.hidden) return;
+  const gm = document.getElementById('gSearchModal');
+  if (gm && !gm.hidden) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); vocFlashAnswer('confused'); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); vocFlashAnswer('known'); }
+  else if (e.key === ' ' || e.code === 'Space') {
+    if (t && t.closest && t.closest('#vocFlashCard')) return;   // 카드 자체 핸들러가 처리
+    e.preventDefault(); vocFlashFlip();
+  }
+});
+
 /* 다른 화면이 열릴 때(저장·스몰톡·패턴) 단어장이 겹쳐 보이지 않도록 */
 ['packBackBtn', 'patBackBtn', 'savedBackBtn', 'quizBackBtn'].forEach((id) => {
   const b = document.getElementById(id);
@@ -715,12 +1068,18 @@ refreshVocabLabels();
 
 window.__malpopVocab = {
   VOCAB_LANGS, VOCAB_CATS, VOCAB_FREE_N, VOCAB_FREE_FIRST_OF_CAT, VOCAB_ILLUS_N, VOCAB_PAGE, VOCAB_CAT_SLUG,
-  vocList, vocTotals, refreshVocabLabels, loadVocabData,
+  VOCAB_DATA_URL, VOCAB_EXT_URL,
+  vocList, vocTotals, refreshVocabLabels, loadVocabData, loadVocabExt, vocMergeExt,
   openVocab, hideVocab, renderVocab, renderVocabBody, setVocabMode,
   appendVocabCards, buildVocabCard,
   vocCatPos, vocIllusFor, vocVisibleIndices, vocFreeCount,
+  renderVocabFlash, vocFlashFlip, vocFlashAnswer, vocFlashToggleAuto, vocStopFlashAuto, vocFlashSrsAdd, vocFlashCurrent,
   isFree: (i, langId) => vocIsFree(i, langId ? vocList(langId) : null),
   illusFor: (i, langId) => vocIllusFor(vocList(langId || vocLang().id), i),
   catPos: (i, langId) => vocCatPos(vocList(langId || vocLang().id), i),
-  getState: () => ({ vocLangIdx, vocCat, vocMode, vocFlashPos, vocFlashFlipped, filtered: vocFiltered.slice(), rendered: vocRendered })
+  getState: () => ({
+    vocLangIdx, vocCat, vocMode, vocFlashPos, vocFlashFlipped, filtered: vocFiltered.slice(), rendered: vocRendered,
+    extLoaded: !!window.__MALPOP_VOCAB_EXT_MERGED, shuffled: vocShuffled, auto: vocFlashAuto,
+    known: vocFlashKnown, confused: vocFlashConfused, flashLen: vocFlashList.length, flashHead: vocFlashList.slice(0, 12)
+  })
 };
