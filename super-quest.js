@@ -236,6 +236,8 @@
       '.sq-badge{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#fff;color:#94570B;white-space:nowrap}',
       '.sq-link.sq-srs.has .sq-badge{background:var(--coral-cta);color:#fff}',
       '.sq-link.sq-tq{background:linear-gradient(120deg,#F0E9FC,#fff);border-color:#DDD0F5;color:#5A3CA8}',
+      '.sq-link.sq-hf{grid-column:1 / -1;min-height:42px;background:linear-gradient(120deg,#15243F 0%,#2B3F66 100%);border-color:#15243F;color:#FFF4E8;font-size:12px}',
+      '.sq-hf .sq-badge{background:#FFB4A5;color:#15243F}',
       '@media (max-width:380px){.sq-links{grid-template-columns:1fr}}',
       '@media (min-width:900px){',
       '  .sq-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:20px;row-gap:8px;padding:14px 18px;margin-top:16px}',
@@ -283,12 +285,14 @@
         '<div class="sq-links">' +
           '<button type="button" class="sq-link sq-srs" id="sqSrsBtn" aria-label="다시 만날 날 SRS 오답노트 열기">🔁 다시 만날 날 <span class="sq-badge" id="sqSrsBadge">오늘 복습할 0개</span></button>' +
           '<button type="button" class="sq-link sq-tq" id="sqToneQuizBtn" aria-label="눈치·온도 퀴즈 열기">🌡️ 온도 퀴즈 <span aria-hidden="true">›</span></button>' +
+          '<button type="button" class="sq-link sq-hf" id="sqHfBtn" aria-label="핸즈프리 연속 듣기 열기">🎧 핸즈프리 연속 듣기 <span class="sq-badge" id="sqHfBadge">3문장 맛보기</span></button>' +
         '</div>' +
       '</section>';
     widgetBuilt = true;
 
     var bSrs = $('sqSrsBtn'); if (bSrs) bSrs.addEventListener('click', function () { if (window.__malpopSrs) window.__malpopSrs.open(); });
     var bTq = $('sqToneQuizBtn'); if (bTq) bTq.addEventListener('click', function () { if (window.__malpopToneQuiz) window.__malpopToneQuiz.open(); });
+    var bHf = $('sqHfBtn'); if (bHf) bHf.addEventListener('click', function () { if (window.__malpopHandsfree) window.__malpopHandsfree.open(); });
     var mL = $('sqMListen'); if (mL) mL.addEventListener('click', function () { if (window.__malpopToneQuiz) window.__malpopToneQuiz.open(); });
     var mR = $('sqMReview'); if (mR) mR.addEventListener('click', function () { if (window.__malpopSrs) window.__malpopSrs.open(); });
     var mQ = $('sqMQuiz'); if (mQ) mQ.addEventListener('click', function () { if (window.__malpopToneQuiz) window.__malpopToneQuiz.open(); });

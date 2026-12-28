@@ -1062,6 +1062,7 @@ body.phon-off .pat-phon{display:none !important}
         <li><span class="ck">🎭</span><span>눈치·온도 3단계 슬라이더 100세트 전체<small>10개 언어 × 10세트 · 🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 + 👃 눈치 포인트·🔊 듣기 (20세트 무료 / 80세트 Pro)</small></span></li>
         <li><span class="ck">🎮</span><span>오늘의 1분 퀴즈 다시 도전<small>Pro는 오늘 문제를 뺀 새 5문제로 한 번 더 · 데일리 5문제는 무료</small></span></li>
         <li><span class="ck">🔁</span><span>다시 만날 날 — SRS 복습 무제한<small>틀린 문장을 1 → 3 → 7 → 14일 간격으로 · 무료 하루 10장 · Pro 무제한</small></span></li>
+        <li><span class="ck">🎧</span><span>핸즈프리 연속 듣기 무제한<small>한국어 1.0x → 외국어 1.0x → 느리게 0.8x 자동 반복 — 10개 언어 13,000문장 · 핵심 패턴 3,000개</small></span></li>
         <li><span class="ck">🔁</span><span>3회 반복 학습 무제한<small>1.0x → 0.75x → 따라 말하기, 모든 패턴에서</small></span></li>
         <li><span class="ck">✓</span><span>광고 제거<small>배너 광고 없이 1분에 집중해요</small></span></li>
       </ul>
@@ -1960,6 +1961,10 @@ function openPaywall(reason) {
     $('#pwTitle').textContent = '다시 만날 날 — 복습 무제한으로 열어볼까요?';
     sub.textContent = '틀린 문장을 1 → 3 → 7 → 14일 간격으로 다시 만나요 · 무료 하루 10장 / Pro 무제한 + 주간 복습 리포트';
     $('#pwCta').textContent = '7일 무료로 시작하기';
+  } else if (pwReason === 'handsfree') {
+    $('#pwTitle').textContent = '🎧 핸즈프리 연속 듣기, Pro로 무제한!';
+    sub.textContent = '한국어 → 외국어 → 느리게 0.8x 자동 반복 · 10개 언어 상황 13,000문장 + 핵심 패턴 3,000개(예문 6,000) 무제한 연속 듣기 · 광고 제거';
+    $('#pwCta').textContent = '7일 무료로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
     sub.textContent = '무제한 대화 · 10개 언어 13,000문장 · 핵심 패턴 3,000개 · 필수 단어 2,000개 · 오늘의 1분 퀴즈 · 광고 제거';
@@ -2139,7 +2144,8 @@ window.MALPOP_QUIZ_OPTIONS = {
 <script src="global-search.js?v=1.0.0"></script>
 <script src="tone-quiz-data.js?v=1.0.0"></script>
 <script src="srs-review.js?v=1.0.0"></script>
-<script src="super-quest.js?v=1.0.0"></script>
+<script src="super-quest.js?v=1.0.1"></script>
 <script src="tone-quiz.js?v=1.0.0"></script>
+<script src="handsfree.js?v=1.0.0"></script>
 </body>
 </html>
