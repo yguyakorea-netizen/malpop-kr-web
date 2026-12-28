@@ -6,14 +6,17 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBF5EA">
 <meta name="naver-site-verification" content="174b41a0e823afef16b4898d992ccbe3c98ea42a" />
-<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 13,000개(10개 언어 각 1,300 · 13가지 상황 × 100 · 설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 3,000개 + 📚 필수 단어장 2,000개(10개 언어 × 200 · 대표 일러스트 50장 · 한글 발음·뜻·예문·1탭 플래시카드) + 😂 나라별 유머·속뜻 500 + ❌ 콩글리시·직역 교정 200쌍 + ✈️ 해외여행 생존 키트 10개국 + 💼 직장·비즈니스 팩 140 + 🎭 눈치·온도 3단계 슬라이더 100 + 🎵 리듬 학습곡 30곡 + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝).">
+<meta name="description" content="말팝(MalPop) — 1분 회화 파트너 에밀리와 하루 딱 1분, 1분 실전 대화 10종(카페·공항·호텔·출근·쇼핑·식당·택시·병원·데이트·전화) + 영·중·일·스페인·베트남·태국·프랑스·독일·인도네시아·포르투갈어 10개 언어 스몰톡·상황멘트 13,000개(10개 언어 각 1,300 · 13가지 상황 × 100 · 설렘·플러팅 멘트 1,000개 포함) + 핵심 패턴 3,000개 + 📚 필수 단어장 2,000개(10개 언어 × 200 · 대표 일러스트 50장 · 한글 발음·뜻·예문·1탭 플래시카드) + 😂 나라별 유머·속뜻 500 + ❌ 콩글리시·직역 교정 200쌍 + ✈️ 해외여행 생존 키트 10개국 + 💼 직장·비즈니스 팩 140 + 🎭 눈치·온도 3단계 슬라이더 100 + 🎵 리듬 학습곡 30곡 + 🎮 오늘의 1분 퀴즈 70문제(매일 5문제 · 1분이면 끝) + 🔥 오늘의 3분 코스·불꽃 달력(주 1회 냉동권) + 🔁 다시 만날 날 SRS(1·3·7·14일) + 🌡️ 눈치·온도 퀴즈 3지선다(10개 언어 100세트).">
 <title>말팝 — 하루 1분, 10개 언어 회화</title>
 <link rel="canonical" href="https://kr.malpop.com/">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/webp" href="assets/malpop-logo-v2.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-3d-32x32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-3d-64x64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-3d-180.png">
 <style>
 *{box-sizing:border-box}
 :root{
+  color-scheme: light only;
   --bg:#FBF5EA; --bg-2:#F6EEDF; --card:#FFFFFF;
   --ink:#15243F; --ink-2:#4E5B73; --ink-3:#646C7E;
   /* WCAG AA 대비(2026-12-25 감사 P1): ink-3 4.85:1(bg)·5.27:1(card), coral-d 4.90:1(bg)·5.32:1(card),
@@ -27,7 +30,7 @@
   --nav-h:64px;
 }
 html,body{height:100%}
-html{-webkit-text-size-adjust:100%;background:var(--bg)}
+html{-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:light only}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:Pretendard,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -660,14 +663,14 @@ body.phon-off .pat-phon{display:none !important}
 
   <!-- Web preview banner — standalone site (kr.malpop.com) -->
   <div class="webpreview-bar" role="note">
-    <a class="wp-back" href="https://kr.malpop.com/">← 말팝 홈</a>
+    <a class="wp-back notranslate" href="https://malpop.com/" target="_blank" rel="noopener" translate="no">← MalPop</a>
     <span class="wp-txt">웹 미리보기 — Google Play 클로즈드 베타 곧 출시</span>
   </div>
 
   <!-- ════════ HOME ════════ -->
   <section id="viewHome" class="home" aria-label="홈">
     <header class="top">
-      <div class="brand"><img class="logo-img" src="assets/malpop-logo-v2.webp" alt="말팝 로고" width="34" height="34">말팝<span class="en">MalPop</span></div>
+      <div class="brand"><img class="logo-img" src="assets/malpop-3d-handglobe-kr-256.webp" alt="미니 지구본을 든 말팝 3D 마스코트" width="34" height="34">말팝<span class="en">MalPop</span></div>
       <div class="top-actions">
         <button class="gsearch-btn" id="gSearchBtn" type="button" aria-label="통합 단어 찾기 열기"><span class="gs-emoji" aria-hidden="true">🔍</span> <span>단어 찾기</span></button>
         <button class="pro-pill" id="homeProBtn">Pro <i>·</i> <span class="pp-price">월 9,900원</span></button>
@@ -690,6 +693,9 @@ body.phon-off .pat-phon{display:none !important}
       <small>하루 3회 무료 · 매일 자정에 새로 채워져요</small>
     </div>
     </div>
+
+    <!-- ════════ 🔥 오늘의 3분 코스 + 불꽃 달력 (마운트: super-quest.js) ════════ -->
+    <div id="superQuestMount"></div>
 
     <button class="quiz-banner" id="quizBanner" type="button" aria-label="오늘의 1분 퀴즈 열기">
       <span class="qb-ico" aria-hidden="true">🎮</span>
@@ -921,7 +927,7 @@ body.phon-off .pat-phon{display:none !important}
       <header class="mpq-top">
         <button class="mpq-back" id="quizBackBtn" type="button" aria-label="뒤로">←</button>
         <div class="mpq-brand">
-          <img class="mpq-logo" src="assets/malpop-logo-v2.webp" alt="MalPop" width="32" height="32">
+          <img class="mpq-logo" src="assets/malpop-3d-handglobe-kr-256.webp" alt="MalPop" width="32" height="32">
           <span class="mpq-brand-name">Mal<span class="pop">Pop</span></span>
           <span class="mpq-brand-sub">🎮 1분 퀴즈</span>
         </div>
@@ -968,8 +974,8 @@ body.phon-off .pat-phon{display:none !important}
           </div>
           <p class="mpq-q-prompt" id="mpqQPrompt">이 표현, 무슨 뜻일까요?</p>
           <div class="mpq-phrase-box">
-            <p class="mpq-phrase" id="mpqQPhrase" lang="en" translate="no"></p>
-            <p class="mpq-phonetic" id="mpqQPhon" translate="no"></p>
+            <p class="mpq-phrase notranslate" id="mpqQPhrase" lang="en" translate="no"></p>
+            <p class="mpq-phonetic notranslate" id="mpqQPhon" translate="no"></p>
             <div class="mpq-listen-row">
               <button class="mpq-listen-btn" id="mpqListenBtn" type="button" aria-label="듣기"><span aria-hidden="true">🔊</span> 듣기</button>
               <span class="mpq-listen-hint" id="mpqListenHint">영어 · 1.0x</span>
@@ -980,6 +986,7 @@ body.phon-off .pat-phon{display:none !important}
             <div class="mpq-fb-head"><span id="mpqFbIcon" aria-hidden="true">✅</span><b id="mpqFbHead">정답!</b></div>
             <p class="mpq-fb-answer" id="mpqFbAnswer"></p>
             <p class="mpq-fb-tip" id="mpqFbTip"></p>
+            <button class="mpq-srs-btn" id="mpqSrsBtn" type="button" hidden>🔁 복습 담기</button>
             <button class="mpq-next-btn" id="mpqNextBtn" type="button">다음 문제 →</button>
           </div>
         </section>
@@ -1023,6 +1030,12 @@ body.phon-off .pat-phon{display:none !important}
 
   <!-- ════════ 🎭 눈치·온도 3단계 슬라이더 100세트 (마운트: tone-slider-ui.js 가 #viewTone 을 그린다) ════════ -->
   <div id="toneMount"></div>
+
+  <!-- ════════ 🔁 다시 만날 날 — SRS 오답노트 (마운트: srs-review.js 가 #viewSrs 를 그린다) ════════ -->
+  <div id="srsMount"></div>
+
+  <!-- ════════ 🌡️ 눈치·온도 퀴즈 (마운트: tone-quiz.js 가 #viewToneQuiz 를 그린다) ════════ -->
+  <div id="toneQuizMount"></div>
 </div>
 
 <!-- ════════ PAYWALL ════════ -->
@@ -1048,6 +1061,7 @@ body.phon-off .pat-phon{display:none !important}
         <li><span class="ck">💼</span><span>직장·비즈니스 팩 140 전체<small>영어 30 · 일본어·중국어 각 20 · 7개 언어 각 10 — 이메일·화상회의·스몰토크·정중한 거절 (20개 무료 / 120개 Pro)</small></span></li>
         <li><span class="ck">🎭</span><span>눈치·온도 3단계 슬라이더 100세트 전체<small>10개 언어 × 10세트 · 🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 + 👃 눈치 포인트·🔊 듣기 (20세트 무료 / 80세트 Pro)</small></span></li>
         <li><span class="ck">🎮</span><span>오늘의 1분 퀴즈 다시 도전<small>Pro는 오늘 문제를 뺀 새 5문제로 한 번 더 · 데일리 5문제는 무료</small></span></li>
+        <li><span class="ck">🔁</span><span>다시 만날 날 — SRS 복습 무제한<small>틀린 문장을 1 → 3 → 7 → 14일 간격으로 · 무료 하루 10장 · Pro 무제한</small></span></li>
         <li><span class="ck">🔁</span><span>3회 반복 학습 무제한<small>1.0x → 0.75x → 따라 말하기, 모든 패턴에서</small></span></li>
         <li><span class="ck">✓</span><span>광고 제거<small>배너 광고 없이 1분에 집중해요</small></span></li>
       </ul>
@@ -1087,8 +1101,8 @@ body.phon-off .pat-phon{display:none !important}
       </div>
       <div class="rep-card">
         <div class="rep-meta" id="repMeta"></div>
-        <p class="rep-pattern" id="repPattern"></p>
-        <p class="pat-phon rep-phon" id="repPhon" translate="no"></p>
+        <p class="rep-pattern notranslate" id="repPattern" translate="no"></p>
+        <p class="pat-phon rep-phon notranslate" id="repPhon" translate="no"></p>
         <p class="rep-ko" id="repKo" translate="no"></p>
         <div class="pat-exs" id="repExs"></div>
       </div>
@@ -1549,7 +1563,7 @@ function toast(msg) {
 function hideAllViews() {
   el.viewChat.hidden = true;
   el.viewHome.hidden = true;
-  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewTone'].forEach((id) => {
+  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewTone', 'viewSrs', 'viewToneQuiz'].forEach((id) => {
     const n = document.getElementById(id); if (n) n.hidden = true;
   });
 }
@@ -1703,9 +1717,9 @@ function addFixCard(orig, better, why, ko, phon) {
   card.innerHTML =
     '<div class="fix-top"><span class="fix-badge">교정</span><b>' + (same ? '이 표현, 완벽해요!' : '더 자연스럽게') + '</b></div>' +
     (same ? '' : '<div class="fix-orig"></div>') +
-    '<div class="fix-better"><span></span><button class="say-btn" aria-label="문장 듣기">🔊</button></div>' +
+    '<div class="fix-better"><span class="notranslate" translate="no"></span><button class="say-btn" aria-label="문장 듣기">🔊</button></div>' +
     (ko ? '<p class="fix-ko" translate="no"></p>' : '') +
-    (phon ? '<p class="fix-phon" translate="no"></p>' : '') +
+    (phon ? '<p class="fix-phon notranslate" translate="no"></p>' : '') +
     '<p class="fix-why"><b>왜?</b> <span></span></p>';
   if (!same) card.querySelector('.fix-orig').textContent = orig;
   card.querySelector('.fix-better span').textContent = better;
@@ -1942,6 +1956,10 @@ function openPaywall(reason) {
     $('#pwTitle').textContent = '눈치·온도 3단계 슬라이더 100세트, 전부 열어볼까요?';
     sub.textContent = '10개 언어 × 10세트 · 🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 슬라이더 · 언어별 첫 2세트(20세트) 무료 / 80세트 Pro';
     $('#pwCta').textContent = '7일 무료로 시작하기';
+  } else if (pwReason === 'srs') {
+    $('#pwTitle').textContent = '다시 만날 날 — 복습 무제한으로 열어볼까요?';
+    sub.textContent = '틀린 문장을 1 → 3 → 7 → 14일 간격으로 다시 만나요 · 무료 하루 10장 / Pro 무제한 + 주간 복습 리포트';
+    $('#pwCta').textContent = '7일 무료로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
     sub.textContent = '무제한 대화 · 10개 언어 13,000문장 · 핵심 패턴 3,000개 · 필수 단어 2,000개 · 오늘의 1분 퀴즈 · 광고 제거';
@@ -2010,7 +2028,7 @@ function wireBackButton() {
       if (rep && !rep.hidden && window.__malpopPatterns) { window.__malpopPatterns.closeRepeat(); return; }
       if (!el.paywall.hidden) { closePaywall(); return; }
       if (!el.viewChat.hidden) { state.endedShown = false; showHome(); return; }
-      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewTone'];
+      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewTone', 'viewSrs', 'viewToneQuiz'];
       for (let i = 0; i < ids.length; i++) {
         const n = document.getElementById(ids[i]);
         if (n && !n.hidden) { showHome(); return; }
@@ -2119,5 +2137,9 @@ window.MALPOP_QUIZ_OPTIONS = {
 </script>
 <script src="quiz-engine.js"></script>
 <script src="global-search.js?v=1.0.0"></script>
+<script src="tone-quiz-data.js?v=1.0.0"></script>
+<script src="srs-review.js?v=1.0.0"></script>
+<script src="super-quest.js?v=1.0.0"></script>
+<script src="tone-quiz.js?v=1.0.0"></script>
 </body>
 </html>

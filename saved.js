@@ -37,6 +37,8 @@ function toggleSaved(item) {
   persistSaved();
   toast('저장했어요 · 저장 탭에서 모아봐요');
   renderSaved();
+  /* 🔥 오늘의 3분 코스 — '복습/북마크 1회' 미션에 반영 (super-quest.js가 구독) */
+  try { document.dispatchEvent(new CustomEvent('malpop:saved-added', { detail: { key: item.key, type: item.type, lang: item.lang, text: item.text } })); } catch (e) {}
   return true;
 }
 function removeSaved(key) {

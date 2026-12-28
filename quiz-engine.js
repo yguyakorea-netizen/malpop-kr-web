@@ -155,7 +155,7 @@
     var el = {};
     ['proPill', 'modeKo', 'modeGlobal', 'langRow', 'hero', 'dateChip', 'streakChip', 'heroTitle', 'heroSub',
       'dots', 'qCount', 'barFill', 'qcard', 'qChip', 'qKind', 'qPrompt', 'qPhrase', 'qPhon', 'listenBtn',
-      'listenHint', 'options', 'feedback', 'fbIcon', 'fbHead', 'fbAnswer', 'fbTip', 'nextBtn', 'badgeCard',
+      'listenHint', 'options', 'feedback', 'fbIcon', 'fbHead', 'fbAnswer', 'fbTip', 'srsBtn', 'nextBtn', 'badgeCard',
       'badgeRibbon', 'badgeStamp', 'badgeTitle', 'badgeSub', 'badgeScore', 'badgeAnswers', 'badgeStreak',
       'badgeDate', 'retryBtn', 'retryNote', 'badgeNote', 'resetBtn', 'toast'].forEach(function (id) {
         el[id] = $('#mpq' + id.charAt(0).toUpperCase() + id.slice(1));
@@ -198,6 +198,37 @@
     }
     function ui() { return S.mode === 'ko' ? data.ko.ui : data.global.ui[S.lang]; }
     function curQ() { return (S.round && S.round.qs[S.round.idx]) ? S.round.qs[S.round.idx] : null; }
+    /* 🔁 다시 만날 날(SRS) 카드 — 오답·'복습 담기' 시 srs-review.js 로 전달 */
+    function buildSrsCard(q) {
+      if (!q) return null;
+      if (S.mode === 'ko') {
+        return {
+          id: 'qz:ko:' + q.id, kind: 'quiz',
+          front: q.text, meaning: q.ko, phon: q.phonetic || '',
+          tts: q.tts || 'en-US', flag: q.flag || '', langName: q.langName || '',
+          context: (TAG_EMOJI[q.tag] || '💬') + ' ' + (q.tag || ''), note: q.tip || ''
+        };
+      }
+      if (q.type === 'region') {
+        var dobj = data.global.dialects[q.key] || {};
+        var reg = data.global.regions[q.answer] || {};
+        return {
+          id: 'qz:global:region:' + q.id, kind: 'quiz',
+          front: dobj.ko || '', meaning: (dobj.meaning && dobj.meaning[S.lang]) || '',
+          phon: phonGlobal(dobj), tts: 'ko-KR',
+          flag: reg.flag || '🇰🇷', langName: '한국어 방언',
+          context: '말팝 Korean · 방언', note: '표준어: ' + ((dobj.standard && dobj.standard.ko) || '')
+        };
+      }
+      var sobj = data.global.slang[q.key] || {};
+      return {
+        id: 'qz:global:slang:' + q.id, kind: 'quiz',
+        front: sobj.ko || '', meaning: (sobj.meaning && sobj.meaning[S.lang]) || '',
+        phon: phonGlobal(sobj), tts: 'ko-KR',
+        flag: '🇰🇷', langName: '한국어 슬랭',
+        context: '말팝 Korean · 슬랭', note: (sobj.tag && sobj.tag[S.lang]) || ''
+      };
+    }
     function dispatch(name, detail) {
       try {
         var ev = new CustomEvent(name, { detail: detail });
@@ -286,6 +317,12 @@
       S.round.lastChoice = i;
       renderQuestion();
       renderHero();
+      /* 🔁 다시 만날 날(SRS) 연동 — 틀리면 srs-review.js 가 오답노트에 자동 등록 */
+      dispatch('malpop:quiz-answer', {
+        mode: S.mode, date: S.date, qid: q.id,
+        correct: S.round.answers[S.round.idx] === true, practice: !!S.round.practice,
+        card: buildSrsCard(q)
+      });
     }
     function next() {
       if (S.screen !== 'playing' || !S.round) return;
@@ -685,9 +722,15 @@
             el.nextBtn.textContent = isLast ? U.results : U.next;
             el.nextBtn.setAttribute('data-action', isLast ? 'results' : 'next');
           }
+          if (el.srsBtn) {
+            el.srsBtn.hidden = false;
+            el.srsBtn.disabled = false;
+            el.srsBtn.textContent = '🔁 복습 담기';
+          }
         } else {
           el.feedback.hidden = true;
           el.feedback.className = 'mpq-feedback';
+          if (el.srsBtn) el.srsBtn.hidden = true;
         }
       }
     }
@@ -778,6 +821,14 @@
         });
       }
       if (el.nextBtn) el.nextBtn.addEventListener('click', next);
+      if (el.srsBtn) el.srsBtn.addEventListener('click', function () {
+        if (S.screen !== 'playing' || !S.round) return;
+        if (S.round.answers[S.round.idx] === undefined) return;
+        var q = curQ(); if (!q) return;
+        dispatch('malpop:quiz-review-add', { mode: S.mode, date: S.date, qid: q.id, card: buildSrsCard(q) });
+        el.srsBtn.textContent = '✓ 복습 노트에 담김';
+        el.srsBtn.disabled = true;
+      });
       if (el.listenBtn) el.listenBtn.addEventListener('click', onListen);
       if (el.retryBtn) el.retryBtn.addEventListener('click', onRetryClick);
       if (el.proPill) el.proPill.addEventListener('click', onProPillClick);
