@@ -1,8 +1,10 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop (kr.malpop.com) — 🔍 통합 단어 찾기 (Global Instant Search) v1.0 · 2026-12-28
+   말팝 MalPop (kr.malpop.com) — 🔍 통합 단어 찾기 (Global Instant Search) v1.1 · 2026-12-28
    · 홈 헤더 `🔍 단어 찾기` 버튼 + 모든 내부 화면 헤더의 🔍 아이콘 버튼으로 열림
-   · 검색 대상(한 번에): 상황 13,000 · 패턴 3,000 · 단어장 2,000(첫 열기 때 지연 로드) ·
-     유머·속뜻 500 · 직역 교정 200 · 비즈니스 140 · 눈치·온도 100 · 여행 키트 · 리듬 학습곡 30
+   · 검색 대상(한 번에): 상황 13,790(기존 13,000 + 실전 끝판왕 추가팩 790) · 패턴 3,000 · 단어장 2,000 ·
+     유머·속뜻 500 · 직역 교정 200 · 비즈니스 140 · 눈치·온도 100 · 연결어 100 · 여행 키트 140 · 리듬 학습곡 30
+     = 총 20,000개 (2만 돌파!)
+   · 첫 열기 때 지연 청크 3종을 먼저 불러온 뒤 색인: data-situations-ext790.js · data-connectors-100.js · vocab-data.js
    · 한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색
    · 첫 열기 때만 색인 생성(지연) · 입력 150ms 디바운스 · 상위 40개만 DOM 렌더
    · 결과별 🔊 1.0x / 🐢 0.8x 듣기(TTS) + `…에서 보기 ›` (해당 탭 · 언어/분류 필터로 이동)
@@ -21,6 +23,7 @@
     { key: 'hum',  badge: '😂 유머·속뜻',   run: '유머에서 보기' },
     { key: 'mis',  badge: '❌ 직역 교정',   run: '교정에서 보기' },
     { key: 'biz',  badge: '💼 비즈니스',    run: '비즈니스 보기' },
+    { key: 'conn', badge: '🔗 연결어',      run: '연결어에서 보기' },
     { key: 'tone', badge: '🎭 눈치·온도',   run: '온도에서 보기' },
     { key: 'trv',  badge: '✈️ 여행 키트',   run: '여행 키트 보기' },
     { key: 'song', badge: '🎵 리듬 학습곡', run: '학습곡 보기' }
@@ -248,6 +251,31 @@
         });
       }
     }
+
+    /* 🔗 연결어·접속사·부사 100팩 — MALPOP_KR_CONNECTORS (첫 검색 때 지연 로드 · data-connectors-100.js) */
+    var CN = window.MALPOP_KR_CONNECTORS;
+    if (CN && CN.items) {
+      var cnCat = {};
+      (CN.categories || []).forEach(function (c) { cnCat[c.id] = c.name || c.id; });
+      for (var cN = 0; cN < CN.items.length; cN++) {
+        var ci = CN.items[cN];
+        var cnLabel = cnCat[ci.cat] || ci.cat;
+        if (ci.cat === 'pair' && ci.casual && ci.polite) {
+          gsPush('conn', ci.lang, {
+            main: ci.polite.text, sub: ci.polite.pron, mean: ci.ko,
+            note: '😎 ' + ci.casual.text + '  ↔  🙇 ' + ci.polite.text + ' · ' + ci.easy,
+            extra: [ci.casual.text, ci.casual.pron, ci.casual.ko, ci.polite.text, ci.polite.pron, ci.polite.ko, ci.easy, ci.ex.text, ci.ex.ko, cnLabel].join(' '),
+            label: cnLabel, jv: ci.cat, speak: ci.polite.text
+          });
+        } else {
+          gsPush('conn', ci.lang, {
+            main: ci.text, sub: ci.pron, mean: ci.ko, note: ci.easy,
+            extra: [ci.ex.text, ci.ex.ko, ci.easy, cnLabel].join(' '),
+            label: cnLabel, jv: ci.cat, speak: ci.text
+          });
+        }
+      }
+    }
   }
 
   /* ── 색인 2) 📚 단어장 2,000 — vocab-data.js 첫 로드 때 합류 ── */
@@ -274,10 +302,18 @@
         });
       }
     });
+    gsUpdateTotal();
   }
 
-  function gsEnsureIndex() {
-    if (!gsIndex) gsBuildBase();
+  /* ── 검색 모달 총량 배지 (#gSearchTotal) — 색인에 실제로 들어간 개수 = 20,000 ── */
+  function gsUpdateTotal() {
+    var el = byId('gSearchTotal');
+    if (!el || !gsIndex) return;
+    el.textContent = '총 ' + gsFmt(gsIndex.length) + '개 검색';
+  }
+
+  /* ── 색인 3) 📚 단어장 2,000 — 첫 열기 때 vocab-data.js 지연 로드 후 합류 ── */
+  function gsStartVocab() {
     if (window.MALPOP_VOCAB) { gsAddVocab(); return; }
     if (gsVocabLoading) return;
     if (window.__malpopVocab && typeof window.__malpopVocab.loadVocabData === 'function') {
@@ -285,9 +321,35 @@
       window.__malpopVocab.loadVocabData().then(function () {
         gsVocabLoading = false;
         gsAddVocab();
-        if (gsIsOpen() && gsNorm(byId('gSearchInput') ? byId('gSearchInput').value : '')) gsRender();
+        if (gsIsOpen()) gsRender();
       }).catch(function () { gsVocabLoading = false; });
     }
+  }
+
+  /* ── 첫 열기: 지연 청크 2종(상황 +790 · 연결어 100)을 먼저 불러온 뒤 기본 색인 생성 ── */
+  var gsPrepping = false;
+  function gsEnsureIndex() {
+    if (gsIndex) { gsStartVocab(); return; }
+    if (gsPrepping) return;
+    gsPrepping = true;
+    var jobs = [];
+    if (!window.MALPOP_SIT_EXT790 && window.__malpop && typeof window.__malpop.ensureSitExt790 === 'function') {
+      jobs.push(function (cb) { window.__malpop.ensureSitExt790(function () { cb(); }); });
+    }
+    if (!window.MALPOP_KR_CONNECTORS && window.__malpopConnectors && typeof window.__malpopConnectors.ensureData === 'function') {
+      jobs.push(function (cb) { window.__malpopConnectors.ensureData(function () { cb(); }); });
+    }
+    function finish() {
+      gsPrepping = false;
+      gsBuildBase();
+      gsUpdateTotal();
+      if (gsIsOpen()) gsRender();
+      gsStartVocab();
+    }
+    if (!jobs.length) { finish(); return; }
+    var left = jobs.length, fired = false;
+    function tick() { left--; if (left <= 0 && !fired) { fired = true; finish(); } }
+    jobs.forEach(function (j) { try { j(tick); } catch (e) { tick(); } });
   }
 
   /* ── 검색 ── */
@@ -367,7 +429,7 @@
   }
 
   function gsStartHtml() {
-    var h = '<p class="gs-empty gs-start">한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색하면<br>상황 · 패턴 · 단어장 · 유머 · 교정 · 비즈니스 · 온도 · 여행 키트 · 학습곡을 한 번에 찾아요.</p>';
+    var h = '<p class="gs-empty gs-start">한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색하면<br>상황 · 패턴 · 단어장 · 유머 · 교정 · 비즈니스 · 연결어 · 온도 · 여행 키트 · 학습곡을 한 번에 찾아요.</p>';
     h += '<div class="gs-sugwrap"><span class="gs-suglab">이런 검색어</span>';
     for (var i = 0; i < SUGS.length; i++) {
       h += '<button type="button" class="gs-sug" data-gs-sug="' + gsEsc(SUGS[i]) + '">' + gsEsc(SUGS[i]) + '</button>';
@@ -383,6 +445,11 @@
     if (clear) clear.hidden = !raw;
     var qn = gsNorm(raw);
     gsShown = [];
+    if (!gsIndex) {
+      if (meta) meta.textContent = '';
+      box.innerHTML = '<p class="gs-empty">검색 색인을 준비하고 있어요…<br>잠시만 기다려 주세요.</p>';
+      return;
+    }
     if (!qn) {
       if (meta) meta.textContent = '';
       box.innerHTML = gsStartHtml();
@@ -495,6 +562,11 @@
           try { window.__malpopBusiness.setFilter(h.lang || 'all', h.jv || 'all'); } catch (e) {}
           if (window.__malpopBusiness.openBusinessPack) window.__malpopBusiness.openBusinessPack();
         }
+      } else if (h.key === 'conn') {
+        if (window.__malpopConnectors) {
+          try { window.__malpopConnectors.setFilter(h.lang || 'all', h.jv || 'all'); } catch (e) {}
+          if (window.__malpopConnectors.openConnectors) window.__malpopConnectors.openConnectors();
+        }
       } else if (h.key === 'tone') {
         if (window.__malpopTone) {
           try { window.__malpopTone.setFilter(h.lang || 'all', h.jv || 'all'); } catch (e) {}
@@ -588,6 +660,8 @@
     close: gsClose,
     isOpen: gsIsOpen,
     render: gsRender,
-    indexSize: function () { return gsIndex ? gsIndex.length : 0; }
+    indexSize: function () { return gsIndex ? gsIndex.length : 0; },
+    total: function () { return gsIndex ? gsIndex.length : 0; },
+    groupCount: function (key) { return (gsIndex || []).filter(function (e) { return e.key === key; }).length; }
   };
 })();

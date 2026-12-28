@@ -15,6 +15,9 @@
    · v1.4: de·id·pt 추가 → 10개 언어 4,330문장 · 💘 플러팅 1,000개 (10개 언어 × 100)
    · v1.9: 확장 7개 언어(es·vi·th·fr·de·id·pt) 190 → 1,000문장 → 10개 언어 각 1,000 = 10,000문장 · 💘 플러팅 1,000개 그대로
    · v2.3(2026-12-27): 숙박 · 전화 · 관광·촬영 3개 단독 상황 추가 (+300/언어) → 10개 언어 각 1,300 = 13,000문장
+   · v3.0(2026-12-28): 💬 실전 끝판왕 회화 추가팩 +790 (data-situations-ext790.js 지연 로드) → 10개 언어 각 1,379 = 13,790문장
+     · 신규 8상황: 🛒 직구·환불 · 🤖 AI·업무 · 📱 SNS·댓글 · 🚗 운전·렌트카 · 🐾 반려·육아 · 🏠 집·부동산 · 🎫 팝업·공연 · 🚨 응급·분실
+     · 기존 13,000문장은 한 줄도 바꾸지 않고 뒤에 붙이기만 한다 (중복 0 · free 플래그 없음 = Pro 라인)
    ═════════════════════════════════════════════════════════════ */
 'use strict';
 
@@ -40,7 +43,16 @@ const PACK_SITUATIONS = [
   { name: '설렘 멘트', emoji: '💗', cls: 'm1' },
   { name: '고백·사과', emoji: '🤗', cls: 'm1' },
   { name: '긴급 상황', emoji: '🚨', cls: 'm2' },
-  { name: '다정·화해', emoji: '🤗', cls: 'm2' }
+  { name: '다정·화해', emoji: '🤗', cls: 'm2' },
+  /* ── v3.0 신규 8상황 (data-situations-ext790.js · +790) ── */
+  { name: '직구·환불', emoji: '🛒', cls: 'm3' },
+  { name: 'AI·업무', emoji: '🤖', cls: 'm2' },
+  { name: 'SNS·댓글', emoji: '📱', cls: 'm4' },
+  { name: '운전·렌트카', emoji: '🚗', cls: 'm1' },
+  { name: '반려·육아', emoji: '🐾', cls: 'm3' },
+  { name: '집·부동산', emoji: '🏠', cls: 'm2' },
+  { name: '팝업·공연', emoji: '🎫', cls: 'm4' },
+  { name: '응급·분실', emoji: '🚨', cls: 'm1' }
 ];
 const SITUATION_EMOJI = {};
 const SITUATION_CLASS = {};
@@ -172,6 +184,60 @@ function startPackRepeat(c, line, btn, card) {
   try { packRec.start(); } catch (e) { stopPackRec(); }
 }
 
+/* ───────── 💬 실전 끝판왕 회화 추가팩 +790 (data-situations-ext790.js · 지연 로드) ─────────
+   기존 13,000 상황(10개 언어 × 1,300)은 그대로 두고, 최신 초실전 8카테고리 790문장을 lines 뒤에 붙인다.
+   첫 상황 화면 열기(openPack) 또는 통합 검색 첫 열기(global-search.js) 때 한 번만 불러온다. */
+const SIT_EXT_SRC = 'data-situations-ext790.js?v=1.0.0';
+const SIT_EXT_COUNT = 790;
+const SIT_EXT_TAGS = ['직구·환불', 'AI·업무', 'SNS·댓글', '운전·렌트카', '반려·육아', '집·부동산', '팝업·공연', '응급·분실'];
+let sitExtState = 'idle';   // idle | loading | ready | error
+let sitExtApplied = false;
+const sitExtQueue = [];
+
+function applySitExt790() {
+  const X = window.MALPOP_SIT_EXT790;
+  if (!X || !X.lines) return false;
+  if (sitExtApplied) return true;
+  let added = 0;
+  SMALLTALK_IDS.forEach((id) => {
+    const c = (window.MALPOP_DATA || {})[id];
+    if (!c) return;
+    const extra = Array.isArray(X.lines[id]) ? X.lines[id] : [];
+    if (!extra.length) return;
+    c.lines = (c.lines || []).concat(extra);
+    added += extra.length;
+  });
+  sitExtApplied = true;
+  return added > 0;
+}
+
+function ensureSitExt790(cb) {
+  if (sitExtState === 'ready') { if (typeof cb === 'function') { try { cb(true); } catch (e) {} } return; }
+  if (typeof cb === 'function') sitExtQueue.push(cb);
+  if (sitExtState === 'loading') return;
+  sitExtState = 'loading';
+  const sc = document.createElement('script');
+  sc.src = SIT_EXT_SRC;
+  sc.async = true;
+  sc.onload = () => {
+    const ok = applySitExt790();
+    sitExtState = ok ? 'ready' : 'error';
+    try { refreshPackLabels(); } catch (e) {}
+    const pv = document.getElementById('viewPack');
+    if (ok && pv && !pv.hidden) { try { renderPack(); } catch (e) {} }
+    try { document.dispatchEvent(new CustomEvent('malpop:sit-ext-ready', { detail: { ok: ok } })); } catch (e) {}
+    const q = sitExtQueue.splice(0);
+    q.forEach((fn) => { try { fn(ok); } catch (e) {} });
+  };
+  sc.onerror = () => {
+    sitExtState = 'error';
+    try { console.warn('[sit-ext] data-situations-ext790.js load failed'); } catch (e) {}
+    const q = sitExtQueue.splice(0);
+    q.forEach((fn) => { try { fn(false); } catch (e) {} });
+  };
+  (document.head || document.documentElement).appendChild(sc);
+}
+
 function packTotals() {
   const situations = {};
   let lines = 0, free = 0;
@@ -187,13 +253,24 @@ function fmtCount(n) { return Number(n).toLocaleString('ko-KR'); }
 
 function refreshPackLabels() {
   const t = packTotals();
+  /* 아직 지연 로드 전이라도 홈·헤더 숫자는 최종 합계(13,790)로 일관되게 보여 준다 */
+  const shown = t.lines + (sitExtState === 'ready' ? 0 : SIT_EXT_COUNT);
+  const perLang = Math.round(shown / Math.max(1, t.langs));
+  const tagCount = (function () {
+    const seen = {};
+    const c0 = SMALLTALK[0];
+    if (!c0) return 13;
+    c0.lines.forEach((l) => { seen[l.tag] = 1; });
+    return Object.keys(seen).length + (sitExtState === 'ready' ? 0 : SIT_EXT_TAGS.length);
+  })();
   const set = (id, text) => { const n = document.getElementById(id); if (n) n.textContent = text; };
-  set('smalltalkCount', fmtCount(t.lines) + '개 멘트');
+  set('smalltalkCount', fmtCount(shown) + '개 멘트');
   set('flirtCount', fmtCount(FLIRT_TOTAL) + '개 멘트');
-  set('packSubtitle', 'MalPop · ' + t.langs + '개 언어 센스 한마디 ' + fmtCount(t.lines) + '개');
+  set('packSubtitle', 'MalPop · ' + t.langs + '개 언어 센스 한마디 ' + fmtCount(shown) + '개');
   set('packFreeChip', '무료 ' + t.free + '개');
-  set('packFeatTitle', t.langs + '개 언어 ' + fmtCount(t.lines) + '문장 전체');
-  set('packFeatSub', '10개 언어 × 1,300문장 = 13,000문장(13가지 상황 × 100, 설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기');
+  set('packFeatTitle', t.langs + '개 언어 ' + fmtCount(shown) + '문장 전체');
+  set('packFeatSub', t.langs + '개 언어 × ' + fmtCount(perLang) + '문장 = ' + fmtCount(shown) + '문장(' + tagCount + '가지 상황, 설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기');
+  document.querySelectorAll('.mode-tab[data-mode="pack"]').forEach((b) => { b.textContent = '🔥 상황 ' + fmtCount(shown); });
 }
 
 /* opts: { flirt: true } → 💘 10개 언어 설렘 멘트 합본(1,000) · { situation: '설렘 멘트' } → 상황 필터 지정 */
@@ -208,6 +285,7 @@ function openPack(opts) {
   packFlirt = !!(opts && opts.flirt);
   packSituation = (opts && opts.situation) || (packFlirt ? FLIRT_TAG : '전체');
   renderPack();
+  ensureSitExt790();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
@@ -445,7 +523,7 @@ function renderPack() {
         ? fmtCount(c.lines.length) + '개 중 ' + freeCount + '개 무료'
         : SITUATION_EMOJI[packSituation] + ' ' + escHtml(packSituation) + ' ' + fmtCount(packFiltered.length) + '개') + '</span>' +
     '</div>' +
-    '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(c.intro) + '</p>';
+    '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(String(c.intro || '').replace('13가지 상황 × 100문장 = 1,300개', '21가지 상황 · 1,379개').replace('13가지 상황별', '21가지 상황별').replace('1,300개', '1,379개')) + '</p>';
   sc.appendChild(intro);
 
   const t = packTotals();
@@ -454,7 +532,7 @@ function renderPack() {
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
     '<h3>' + t.langs + '개 언어 ' + fmtCount(t.lines) + '개 멘트, 전부 열어볼까요?</h3>' +
-    '<p>13가지 상황 × ' + t.langs + '개 언어 · 무료 체험은 언어별 3개씩 ' + t.free + '개<br>Pro는 스몰톡 ' + fmtCount(t.lines) + '문장과 핵심 패턴 ' + fmtCount(typeof patTotals === 'function' ? patTotals().items : 3000) + '개, 광고 제거까지</p>' +
+    '<p>' + Object.keys(counts).length + '가지 상황 × ' + t.langs + '개 언어 · 무료 체험은 언어별 3개씩 ' + t.free + '개<br>Pro는 스몰톡 ' + fmtCount(t.lines) + '문장과 핵심 패턴 ' + fmtCount(typeof patTotals === 'function' ? patTotals().items : 3000) + '개, 광고 제거까지</p>' +
     '<button type="button" id="packCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
   cta.querySelector('#packCtaBtn').addEventListener('click', () => openPaywall('pack'));
@@ -470,5 +548,6 @@ document.getElementById('packBackBtn').addEventListener('click', () => {
 refreshPackLabels();
 window.__malpop = Object.assign({}, window.__malpop || {}, {
   state, SMALLTALK, FLIRT_PACK, FLIRT_TOTAL, FLIRT_TAG, PACK_SITUATIONS, packTutorIdx, openPack, openFlirtPack, renderPack,
-  openPaywall, closePaywall, showHome, speakPack, similarity, packTotals, refreshPackLabels, appendPackCards
+  openPaywall, closePaywall, showHome, speakPack, similarity, packTotals, refreshPackLabels, appendPackCards,
+  ensureSitExt790, SIT_EXT_TAGS, getSitExtState: () => sitExtState
 });
