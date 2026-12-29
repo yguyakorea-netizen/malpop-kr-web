@@ -263,26 +263,48 @@
   function safeVoices(synth) {
     try { return (synth && synth.getVoices && synth.getVoices()) || []; } catch (e) { return []; }
   }
+  /* ── 🔊 Smart voice ranking (exact locale › quality · same language prefix fallback) ──
+     점수 = 로케일 일치(요청 로케일 정확 100 > 같은 언어 우선 지역 70-… > 언어만 45 / 다른 지역 35) + 품질 가산점.
+     고품질: Natural · Neural · Premium · Enhanced · Wavenet · Siri · Google · Online / 로봇 보이스(eSpeak·compact·novelty…)는 감점. */
+  const VOICE_FALLBACK = {
+    en: ['en-us', 'en-gb', 'en-au', 'en-ca'], ko: ['ko-kr'], ja: ['ja-jp'], zh: ['zh-cn', 'zh-tw', 'zh-hk'],
+    es: ['es-es', 'es-mx', 'es-419', 'es-us'], fr: ['fr-fr', 'fr-ca', 'fr-be', 'fr-ch'], de: ['de-de', 'de-at', 'de-ch'],
+    it: ['it-it', 'it-ch'], vi: ['vi-vn'], th: ['th-th'], id: ['id-id'], pt: ['pt-br', 'pt-pt']
+  };
+  const VOICE_BAD = /espeak|compact|novelty|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|hysterical|jester|junior|organ|superstar|trinoids|whisper|zarvox/i;
+  let noVoiceNoticed = false;
+  function voiceQuality(v) {
+    const n = String((v && v.name) || '');
+    if (VOICE_BAD.test(n)) return -200;
+    let q = 0;
+    if (/natural/i.test(n)) q += 60;
+    if (/neural/i.test(n)) q += 55;
+    if (/premium/i.test(n)) q += 50;
+    if (/enhanced/i.test(n)) q += 45;
+    if (/wavenet/i.test(n)) q += 45;
+    if (/siri/i.test(n)) q += 40;
+    if (/google/i.test(n)) q += 35;
+    if (/online/i.test(n)) q += 25;
+    if (v && v.localService === false) q += 10;
+    if (v && v.default) q += 5;
+    return q;
+  }
   function pickVoice(synth, voices, lang) {
     if (!voices || !voices.length) return null;
-    const tag = String(lang || 'en-US').replace('_', '-');
-    const base = tag.split('-')[0].toLowerCase();
-    if (base === 'zh') return voices.find(v => /zh[-_]CN/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang)) || null;
-    if (base === 'ja') return voices.find(v => /ja[-_]JP/i.test(v.lang)) || voices.find(v => /^ja/i.test(v.lang)) || null;
-    if (base === 'ko') return voices.find(v => /ko[-_]KR/i.test(v.lang)) || voices.find(v => /^ko/i.test(v.lang)) || null;
-    if (base === 'es') return voices.find(v => /es[-_]ES/i.test(v.lang)) || voices.find(v => /es[-_]MX/i.test(v.lang)) || voices.find(v => /^es/i.test(v.lang)) || null;
-    if (base === 'vi') return voices.find(v => /vi[-_]VN/i.test(v.lang)) || voices.find(v => /^vi/i.test(v.lang)) || null;
-    if (base === 'th') return voices.find(v => /th[-_]TH/i.test(v.lang)) || voices.find(v => /^th/i.test(v.lang)) || null;
-    if (base === 'fr') return voices.find(v => /fr[-_]FR/i.test(v.lang)) || voices.find(v => /^fr/i.test(v.lang)) || null;
-    if (base === 'de') return voices.find(v => /de[-_]DE/i.test(v.lang)) || voices.find(v => /^de/i.test(v.lang)) || null;
-    if (base === 'id') return voices.find(v => /id[-_]ID/i.test(v.lang)) || voices.find(v => /^id/i.test(v.lang)) || null;
-    if (base === 'pt') return voices.find(v => /pt[-_]BR/i.test(v.lang)) || voices.find(v => /pt[-_]PT/i.test(v.lang)) || voices.find(v => /^pt/i.test(v.lang)) || null;
-    if (base === 'en' && /GB/i.test(tag)) return voices.find(v => /en[-_]GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
-    if (base === 'en') {
-      const us = voices.filter(v => /en[-_]US/i.test(v.lang));
-      return us.find(v => /female|Samantha|Jenny|Google US English|Zira|Aria/i.test(v.name)) || us[0] || voices.find(v => /^en/i.test(v.lang)) || null;
+    const want = String(lang || 'en-US').toLowerCase().replace(/_/g, '-');
+    const base = want.split('-')[0];
+    const pref = VOICE_FALLBACK[base] || [want];
+    let best = null, bestScore = -1e9;
+    for (let i = 0; i < voices.length; i++) {
+      const v = voices[i];
+      const vl = String((v && v.lang) || '').toLowerCase().replace(/_/g, '-');
+      if (!vl || vl.split('-')[0] !== base) continue;
+      let s = voiceQuality(v);
+      if (vl === want) s += 100;
+      else { const fi = pref.indexOf(vl); if (fi >= 0) s += 70 - fi * 3; else if (vl === base) s += 45; else s += 35; }
+      if (s > bestScore) { bestScore = s; best = v; }
     }
-    return voices.find(v => v.lang && v.lang.toLowerCase().indexOf(base) === 0) || null;
+    return best;
   }
 
   function settle(entry, res) {
@@ -481,8 +503,8 @@
         if (entry.settled) return;
         voices = safeVoices(synth);
         if (!voices.length) {
-          /* 음성 엔진 자체가 없는 환경(headless·무음성 Linux 등) → speak 해도 무음 대기만 생김 */
-          settle(entry, { ok: false, engine: 'none', reason: 'no-engine', lang: lang });
+          /* 음성 목록 자체가 비어 있음(headless·무음성 Linux 등) → speak 해도 무음 대기만 생김 · 세션당 1회만 안내 */
+          settle(entry, { ok: false, engine: 'none', reason: 'no-voice', lang: lang });
           return;
         }
         speakWeb(entry, synth, voices, text, lang, rate, pitch);
@@ -500,7 +522,7 @@
       u.rate = Math.max(0.1, Math.min(10, rate));
       u.pitch = Math.max(0, Math.min(2, pitch));
       const v = pickVoice(synth, voices, lang);
-      if (v) u.voice = v;
+      if (v) u.voice = v; else notifyNoVoice(lang);
       u.onend = function () { settle(entry, { ok: true, engine: 'web' }); };
       u.onerror = function (ev) {
         if (entry.settled) return;
@@ -529,15 +551,29 @@
   function messageFor(res) {
     if (!res) return '';
     if (res.reason === 'lang-unsupported') return '이 기기의 음성 합성(TTS)에 ' + langKo(res.lang) + ' 음성이 없어요. 설정 → 텍스트 읽어주기에서 음성 데이터를 설치해 주세요';
+    if (res.reason === 'no-voice') return '이 기기의 음성 목록에 ' + langKo(res.lang) + ' 음성이 없어요 — 문장을 직접 소리 내어 읽어보세요. 설정 → 텍스트 읽어주기에서 음성을 추가할 수 있어요';
     if (res.reason === 'no-engine') return '이 기기에서는 소리를 재생할 수 없어요. 문장을 직접 소리 내어 읽어보세요';
     if (res.reason === 'timeout') return '소리를 끝까지 재생하지 못했어요. 다시 눌러보거나 직접 읽어보세요';
     return '소리를 재생하지 못했어요. 다시 눌러보거나 직접 읽어보세요';
   }
-  /* 실패 안내 토스트 — 같은 문구는 4초에 한 번만 */
+  /* 음성 없음 안내 — 세션당 1회만 가볍게 토스트 (alert 금지 · 기본 음성으로 조용히 폴백) */
+  function notifyNoVoice(lang, toastFn) {
+    if (noVoiceNoticed) return false;
+    noVoiceNoticed = true;
+    const msg = '이 기기의 음성 목록에 ' + langKo(lang) + ' 음성이 없어요 — 기본 음성으로 읽어 드릴게요. 설정 → 텍스트 읽어주기에서 음성을 추가할 수 있어요';
+    const fn = (typeof toastFn === 'function') ? toastFn : (typeof window.toast === 'function' ? window.toast : null);
+    if (fn) fn(msg);
+    return true;
+  }
+  /* 실패 안내 토스트 — 같은 문구는 4초에 한 번만 · 'no-voice'는 세션당 1회만 */
   function notifyFailure(res, toastFn) {
     if (!res || res.ok || res.interrupted) return;
     if (res.reason === 'empty' || res.reason === 'stop') return;
     const msg = messageFor(res);
+    if (res.reason === 'no-voice') {
+      if (noVoiceNoticed) return;
+      noVoiceNoticed = true;
+    }
     const now = Date.now();
     if (lastFail.msg === msg && now - lastFail.at < 4000) return;
     lastFail = { at: now, msg: msg };
@@ -550,6 +586,7 @@
     stop: stop,
     notifyFailure: notifyFailure,
     messageFor: messageFor,
+    pickVoiceFor: function (lang) { const sy = webSynth(); return sy ? pickVoice(sy, safeVoices(sy), lang) : null; },
     audioFor: audioFor,
     audioUrl: function (lang, text) { return resolveAudioUrl(audioFor(lang, text)); },
     hasAudio: function (lang, text) { return !!audioFor(lang, text); },
