@@ -1,10 +1,10 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop (kr.malpop.com) — 🔍 통합 단어 찾기 (Global Instant Search) v1.2 · 2026-12-28
+   말팝 MalPop (kr.malpop.com) — 🔍 통합 단어 찾기 (Global Instant Search) v1.3 · 2026-12-29
    · 홈 헤더 `🔍 단어 찾기` 버튼 + 모든 내부 화면 헤더의 🔍 아이콘 버튼으로 열림
    · 검색 대상(한 번에): 상황 13,790(기존 13,000 + 실전 끝판왕 추가팩 790) · 패턴 3,000 · 단어장 5,000(2,000 + 확장 3,000) ·
-     유머·속뜻 500 · 직역 교정 200 · 비즈니스 140 · 눈치·온도 100 · 연결어 100 · 여행 키트 140 · 리듬 학습곡 30
-     = 총 23,000개 (2만 3천 돌파!)
-   · 첫 열기 때 지연 청크를 먼저 불러온 뒤 색인: data-situations-ext790.js · data-connectors-100.js · vocab-data.js + data-vocab-ext3k.js
+     미드 실전 표현 600 · 유머·속뜻 500 · 직역 교정 200 · 비즈니스 140 · 눈치·온도 100 · 연결어 100 · 여행 키트 140 · 리듬 학습곡 30
+     = 총 23,600개 (미드 600 추가!)
+   · 첫 열기 때 지연 청크를 먼저 불러온 뒤 색인: data-situations-ext790.js · data-connectors-100.js · data-us-drama-600.js · vocab-data.js + data-vocab-ext3k.js
    · 한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색
    · 첫 열기 때만 색인 생성(지연) · 입력 150ms 디바운스 · 상위 40개만 DOM 렌더
    · 결과별 🔊 1.0x / 🐢 0.8x 듣기(TTS) + `…에서 보기 ›` (해당 탭 · 언어/분류 필터로 이동)
@@ -24,6 +24,7 @@
     { key: 'mis',  badge: '❌ 직역 교정',   run: '교정에서 보기' },
     { key: 'biz',  badge: '💼 비즈니스',    run: '비즈니스 보기' },
     { key: 'conn', badge: '🔗 연결어',      run: '연결어에서 보기' },
+    { key: 'drm',  badge: '🎬 미드',        run: '미드에서 보기' },
     { key: 'tone', badge: '🎭 눈치·온도',   run: '온도에서 보기' },
     { key: 'trv',  badge: '✈️ 여행 키트',   run: '여행 키트 보기' },
     { key: 'song', badge: '🎵 리듬 학습곡', run: '학습곡 보기' }
@@ -180,6 +181,22 @@
       }
     }
 
+    /* 🎬 미드 실전 표현 600 — MALPOP_KR_DRAMA (첫 검색 때 지연 로드 · data-us-drama-600.js) */
+    var DR = window.MALPOP_KR_DRAMA;
+    if (DR && DR.items) {
+      var drCat = {};
+      (DR.categories || []).forEach(function (c) { drCat[c.id] = (c.icon ? c.icon + ' ' : '') + (c.name || c.id); });
+      for (var dN = 0; dN < DR.items.length; dN++) {
+        var di = DR.items[dN];
+        var drLabel = drCat[di.cat] || di.cat;
+        gsPush('drm', 'en', {
+          main: di.en, sub: di.pron, mean: di.ko, note: di.tip,
+          extra: [di.tip, drLabel].join(' '),
+          label: drLabel, jv: di.cat, speak: di.en
+        });
+      }
+    }
+
     /* 🎭 눈치·온도 3단계 슬라이더 100세트 */
     var T = window.MALPOP_KR_TONE;
     if (T && T.items) {
@@ -306,7 +323,7 @@
     gsUpdateTotal();
   }
 
-  /* ── 검색 모달 총량 배지 (#gSearchTotal) — 색인에 실제로 들어간 개수 = 23,000 ── */
+  /* ── 검색 모달 총량 배지 (#gSearchTotal) — 색인에 실제로 들어간 개수 = 23,600 ── */
   function gsUpdateTotal() {
     var el = byId('gSearchTotal');
     if (!el || !gsIndex) return;
@@ -332,7 +349,7 @@
     }
   }
 
-  /* ── 첫 열기: 지연 청크 2종(상황 +790 · 연결어 100)을 먼저 불러온 뒤 기본 색인 생성 ── */
+  /* ── 첫 열기: 지연 청크(상황 +790 · 연결어 100 · 미드 600)를 먼저 불러온 뒤 기본 색인 생성 ── */
   var gsPrepping = false;
   function gsEnsureIndex() {
     if (gsIndex) { gsStartVocab(); return; }
@@ -344,6 +361,9 @@
     }
     if (!window.MALPOP_KR_CONNECTORS && window.__malpopConnectors && typeof window.__malpopConnectors.ensureData === 'function') {
       jobs.push(function (cb) { window.__malpopConnectors.ensureData(function () { cb(); }); });
+    }
+    if (!window.MALPOP_KR_DRAMA && window.__malpopDrama && typeof window.__malpopDrama.ensureData === 'function') {
+      jobs.push(function (cb) { window.__malpopDrama.ensureData(function () { cb(); }); });
     }
     function finish() {
       gsPrepping = false;
@@ -435,7 +455,7 @@
   }
 
   function gsStartHtml() {
-    var h = '<p class="gs-empty gs-start">한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색하면<br>상황 · 패턴 · 단어장 · 유머 · 교정 · 비즈니스 · 연결어 · 온도 · 여행 키트 · 학습곡을 한 번에 찾아요.</p>';
+    var h = '<p class="gs-empty gs-start">한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색하면<br>상황 · 패턴 · 단어장 · 미드 · 유머 · 교정 · 비즈니스 · 연결어 · 온도 · 여행 키트 · 학습곡을 한 번에 찾아요.</p>';
     h += '<div class="gs-sugwrap"><span class="gs-suglab">이런 검색어</span>';
     for (var i = 0; i < SUGS.length; i++) {
       h += '<button type="button" class="gs-sug" data-gs-sug="' + gsEsc(SUGS[i]) + '">' + gsEsc(SUGS[i]) + '</button>';
@@ -572,6 +592,11 @@
         if (window.__malpopConnectors) {
           try { window.__malpopConnectors.setFilter(h.lang || 'all', h.jv || 'all'); } catch (e) {}
           if (window.__malpopConnectors.openConnectors) window.__malpopConnectors.openConnectors();
+        }
+      } else if (h.key === 'drm') {
+        if (window.__malpopDrama) {
+          try { window.__malpopDrama.setFilter(h.jv || 'all', ''); } catch (e) {}
+          if (window.__malpopDrama.openDrama) window.__malpopDrama.openDrama();
         }
       } else if (h.key === 'tone') {
         if (window.__malpopTone) {
