@@ -255,7 +255,9 @@ def run(live=False, report_name='report-smart-voice.txt'):
             meta = pg.evaluate("() => Array.from(document.querySelectorAll('meta')).map(m => m.content || '').join(' ')")
             check('G1 %s meta intact' % HERO_TOTAL, HERO_TOTAL in meta, HERO_TOTAL in meta)
             maps = pg.evaluate("() => ({ sample: Object.keys(window.MalPopTTS.sampleMap || {}).length, free: Object.keys(window.MalPopTTS.audioMap || {}).length, hasMp3: window.MalPopTTS.hasAudio('en-US', " + json.dumps(MP3_TEXT) + "), url: window.MalPopTTS.audioUrl('en-US', " + json.dumps(MP3_TEXT) + ") })")
-            check('G2 MP3 maps intact (150 sample + 32 free = 182)', maps['sample'] == 150 and maps['free'] == 182, (maps['sample'], maps['free']))
+            b2n = pg.evaluate("() => Object.keys(window.MALPOP_AUDIO_B2_MAP || {}).length")
+            check('G2 MP3 maps intact (150 sample + 32 free = 182 local, + B2 layer)', maps['sample'] == 150 and maps['free'] == 182 + b2n and b2n in (0, 500),
+                  (maps['sample'], maps['free'], b2n))
             check('G3 MP3 url resolves for free-sample text', bool(maps['hasMp3']) and 'audio/sample/' in (maps['url'] or ''), maps['url'])
             res3 = pg.evaluate("(t) => window.MalPopTTS.speak({ text: t, lang: 'en-US', rate: 1 })", MP3_TEXT)
             check('G4 MP3-first engine plays (engine = audio)', bool(res3) and res3.get('engine') == 'audio' and res3.get('ok') is True, res3)
