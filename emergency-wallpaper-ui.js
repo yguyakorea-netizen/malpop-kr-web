@@ -235,7 +235,15 @@
       '.quiz-banner.ew-banner .qb-badge{background:#0E6473}',
       '.quiz-banner.ew-banner .qb-txt b{flex-wrap:wrap;white-space:normal;row-gap:2px}',
       '.quiz-banner.ew-banner .qb-txt small{white-space:normal;line-height:1.35}',
-      '@media (min-width:900px){.ew-preview{max-width:320px}}'
+      '@media (min-width:900px){',
+      '  .ew-intro p{font-size:12.5px}',
+      '  #ewLangTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 8px;overflow-x:visible}',
+      '  #ewLangTabs .ctab{justify-content:center;min-width:0;width:100%;overflow:hidden;font-size:12px;padding:8px 6px}',
+      '  #ewScroll{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start;gap:12px 16px}',
+      '  .ew-preview-wrap{grid-column:1;grid-row:1 / span 6}',
+      '  .ew-preview{max-width:100%}',
+      '  .ew-intro,.ew-summary,.ew-actions,.ew-status,.ew-hint,.ew-facts{grid-column:2}',
+      '}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(st);
   }
