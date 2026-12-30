@@ -144,7 +144,7 @@
     return { id: 'tq:' + item.id + ':pick', qtype: 'pick', item: item, correct: target, shownStage: null, seed: 'pick|' + item.id + '|' + dateSeed() + '|' + attempt };
   }
   function buildRound(lang) {
-    var free = ITEMS.filter(function (it) { return it.lang === lang && it.free_sample; });
+    var free = ITEMS.filter(function (it) { return it.lang === lang && (it.free_sample || window.APP_IS_PRO === true); });
     var qs = [];
     for (var i = 0; i < free.length; i++) {
       var it = free[i];
@@ -470,6 +470,7 @@
   }
 
   function renderLocked() {
+    if (window.APP_IS_PRO === true) return '';
     var items = ITEMS.filter(function (it) { return it.lang === state.lang && !it.free_sample; });
     if (!items.length) return '';
     var L = langById(state.lang);

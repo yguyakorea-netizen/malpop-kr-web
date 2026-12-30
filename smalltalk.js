@@ -311,7 +311,7 @@ function buildPackCard(c, line, i, num) {
   const L = (line && line.srcId && PACK_LANG_BY_ID[line.srcId]) || c;
   const srcIdx = (line && typeof line.srcIdx === 'number') ? line.srcIdx : i;
   const showNum = (typeof num === 'number') ? num : i;
-  const locked = !line.free;
+  const locked = !line.free && window.APP_IS_PRO !== true;
   const card = document.createElement('article');
   card.className = 'line-card' + (locked ? ' locked' : '');
   card.dataset.i = String(srcIdx);

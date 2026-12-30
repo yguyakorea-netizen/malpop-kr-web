@@ -344,7 +344,7 @@ function vocSpeakOne(text, L, btn, idle) {
 /* ── 📇 단어 카드 1장 ── */
 function buildVocabCard(L, it, i, num) {
   const items = vocList(L.id);
-  const locked = !vocIsFree(i, items);
+  const locked = !vocIsFree(i, items) && window.APP_IS_PRO !== true;
   const illus = vocIllusFor(items, i);
   const dispNo = num || vocCatPos(items, i) || (i + 1);
   const card = document.createElement('article');
@@ -603,7 +603,7 @@ function vocFlashAutoRun(seq) {
   const cur = vocFlashCurrent();
   if (!cur) return;
   const { L, items, i, it } = cur;
-  if (!vocIsFree(i, items)) {
+  if (!vocIsFree(i, items) && window.APP_IS_PRO !== true) {
     vocStopFlashAuto();
     toast('🔒 여기까지는 맛보기 체험! Pro로 5,000개 전체를 자동 재생할 수 있어요');
     openPaywall('vocab');
@@ -660,7 +660,7 @@ function vocFlashAdvance() {
 function vocFlashAnswer(kind) {
   const cur = vocFlashCurrent();
   if (!cur) return;
-  if (!vocIsFree(cur.i, cur.items)) { openPaywall('vocab'); return; }
+  if (!vocIsFree(cur.i, cur.items) && window.APP_IS_PRO !== true) { openPaywall('vocab'); return; }
   if (vocFlashAuto) { vocStopFlashAuto(); }
   if (kind === 'confused') {
     const ok = vocFlashSrsAdd(cur.it, cur.L, cur.i);
@@ -753,7 +753,7 @@ function renderVocabFlash() {
 
   const cur = vocFlashCurrent();
   const i = cur.i, it = cur.it;
-  const locked = !vocIsFree(i, items);
+  const locked = !vocIsFree(i, items) && window.APP_IS_PRO !== true;
   const illus = vocIllusFor(items, i);
   const freeN = vocFreeCount(items);
   const pct = Math.round(((vocFlashPos + 1) / Math.max(1, n)) * 100);

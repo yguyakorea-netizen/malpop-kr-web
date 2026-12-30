@@ -212,7 +212,7 @@
     var L = langById(it.lang);
     var c = catById(it.category);
     var cm = catMeta(it.category);
-    var locked = !it.free_sample;
+    var locked = !it.free_sample && window.APP_IS_PRO !== true;
 
     var art = document.createElement('article');
     art.className = 'line-card mk-card' + (locked ? ' locked' : '');

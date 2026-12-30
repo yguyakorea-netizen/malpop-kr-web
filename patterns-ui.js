@@ -110,7 +110,7 @@ function patExInner(ex, L, k) {
 
 /* ── 카드 1장 ── */
 function buildPatternCard(L, it, i) {
-  const locked = !patIsFree(i);
+  const locked = !patIsFree(i) && window.APP_IS_PRO !== true;
   const card = document.createElement('article');
   card.className = 'line-card pat-card' + (locked ? ' locked' : '');
   card.dataset.i = String(i);
