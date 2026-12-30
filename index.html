@@ -1185,6 +1185,9 @@ body.phon-off .pat-phon{display:none !important}
 
   <!-- ════════ 🎬 미드 실전 표현 600 (마운트: drama-ui.js 가 #viewDrama 를 그린다 · data-us-drama-600.js 지연 로드) ════════ -->
   <div id="dramaMount"></div>
+
+  <!-- ════════ 📱 9:16 여행 비상 배경화면 (마운트: emergency-wallpaper-ui.js 가 #viewEmergencyWall 을 그린다) ════════ -->
+  <div id="wall916Mount"></div>
 </div>
 
 <!-- ════════ PAYWALL ════════ -->
@@ -1717,7 +1720,7 @@ function toast(msg) {
 function hideAllViews() {
   el.viewChat.hidden = true;
   el.viewHome.hidden = true;
-  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewConnectors', 'viewDrama', 'viewTone', 'viewSrs', 'viewToneQuiz'].forEach((id) => {
+  ['viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewConnectors', 'viewDrama', 'viewEmergencyWall', 'viewTone', 'viewSrs', 'viewToneQuiz'].forEach((id) => {
     const n = document.getElementById(id); if (n) n.hidden = true;
   });
 }
@@ -2196,7 +2199,7 @@ function wireBackButton() {
       if (rep && !rep.hidden && window.__malpopPatterns) { window.__malpopPatterns.closeRepeat(); return; }
       if (!el.paywall.hidden) { closePaywall(); return; }
       if (!el.viewChat.hidden) { state.endedShown = false; showHome(); return; }
-      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewConnectors', 'viewDrama', 'viewTone', 'viewSrs', 'viewToneQuiz'];
+      const ids = ['viewSaved', 'viewPatterns', 'viewPack', 'viewVocab', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewConnectors', 'viewDrama', 'viewEmergencyWall', 'viewTone', 'viewSrs', 'viewToneQuiz'];
       for (let i = 0; i < ids.length; i++) {
         const n = document.getElementById(ids[i]);
         if (n && !n.hidden) { showHome(); return; }
@@ -2317,5 +2320,6 @@ window.MALPOP_QUIZ_OPTIONS = {
 <script src="super-quest.js?v=1.0.1"></script>
 <script src="tone-quiz.js?v=1.1.0"></script>
 <script src="handsfree.js?v=1.1.0"></script>
+<script src="emergency-wallpaper-ui.js?v=1.0.0"></script>
 </body>
 </html>
