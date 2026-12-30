@@ -3,7 +3,7 @@
    · 데이터: vocab-data.js(2,000) + data-vocab-ext3k.js(+3,000, 지연 로드) → window.MALPOP_VOCAB 병합
    · 10개 언어(en·zh·ja·es·vi·th·fr·de·id·pt) × 500개(25주제 × 20) = 5,000개 · 0 중복
      (기존 10주제 × 20 + 확장 15주제 × 20: 일상·회화·비즈니스·여행·공항·호텔·숙박·맛집·요리·쇼핑·직구·AI·IT·SNS·트렌드·감정·심리·병원·건강·법률·금융·문화·엔터·학교·시험·연애·관계·속담·관용)
-   · 무료 규칙: 언어별 앞 5개(인사·기본) + 주제마다 첫 단어 1개 = 언어별 30개(총 300개) 무료
+   · 맛보기 규칙: 언어별 앞 5개(인사·기본) + 주제마다 첫 단어 1개 = 언어별 30개(총 300개) 맛보기
      / 나머지 4,710개 Pro 잠금 → 탭하면 기존 페이월(openPaywall('vocab'))
    · 🎨 대표 일러스트 50장: 주제별 상위 5단어 × 10주제 → assets/vocab-illus/voc-<주제>-0<1~5>.webp
      (모든 언어가 같은 주제·같은 순서라 10개 언어에 그대로 재사용 · 지연 로딩)
@@ -59,8 +59,8 @@ const VOCAB_CATS = [
 ];
 const VOCAB_CAT_EMOJI = {};
 VOCAB_CATS.forEach(c => { VOCAB_CAT_EMOJI[c.name] = c.emoji; });
-const VOCAB_FREE_N = 5;          // 언어별 앞 5개(인사·기본)는 무료
-const VOCAB_FREE_FIRST_OF_CAT = true; // + 주제(카테고리)마다 첫 단어 1개도 무료 맛보기
+const VOCAB_FREE_N = 5;          // 언어별 앞 5개(인사·기본)는 맛보기
+const VOCAB_FREE_FIRST_OF_CAT = true; // + 주제(카테고리)마다 첫 단어 1개도 맛보기
 const VOCAB_ILLUS_N = 5;         // 주제별 상위 5단어에 대표 일러스트(10주제 × 5 = 50장)
 const VOCAB_CAT_SLUG = {
   '인사·기본': 'greet', '숫자·시간': 'numbers', '카페·음식': 'food', '쇼핑·돈': 'shop',
@@ -107,7 +107,7 @@ function vocCatPos(items, i) {
   for (let k = i - 1; k >= 0; k--) if (items[k].cat === it.cat) p++;
   return p;
 }
-/* 무료 규칙: 언어별 앞 5개(인사·기본) + 주제마다 첫 단어 1개 */
+/* 맛보기 규칙: 언어별 앞 5개(인사·기본) + 주제마다 첫 단어 1개 */
 function vocIsFreeItem(items, i) {
   if (i < VOCAB_FREE_N) return true;
   return VOCAB_FREE_FIRST_OF_CAT && vocCatPos(items, i) === 1;
@@ -179,8 +179,8 @@ function refreshVocabLabels() {
   const perLang = t.langs ? Math.round(t.items / t.langs) : 500;
   const set = (id, text) => { const n = document.getElementById(id); if (n) n.textContent = text; };
   set('vocabSubtitle', 'MalPop · ' + t.langs + '개 언어 × ' + perLang + '개 필수 단어 ' + vocCount(t.items) + '개');
-  set('vocabFreeChip', '무료 ' + t.free + '개');
-  set('vocabBannerSub', t.free + '개 무료 · ' + vocCount(t.items - t.free) + '개 Pro · 3D 스와이프 플래시카드');
+  set('vocabFreeChip', '맛보기 ' + t.free + '개');
+  set('vocabBannerSub', t.free + '개 맛보기 · ' + vocCount(t.items - t.free) + '개 Pro · 3D 스와이프 플래시카드');
   const h = document.querySelector('#viewVocab .chat-title b');
   if (h) h.textContent = '📚 필수 단어장 ' + vocCount(t.items) + '개';
   const bn = document.querySelector('#vocabBanner .qb-txt b');
@@ -359,7 +359,7 @@ function buildVocabCard(L, it, i, num) {
     '<span class="lc-num">' + String(dispNo).padStart(2, '0') + '</span>' +
     '<span class="lc-tag">' + L.flag + ' ' + vocEsc(L.name) + '</span>' +
     '<span class="lc-mood m1">' + (VOCAB_CAT_EMOJI[it.cat] || '📚') + ' ' + vocEsc(it.cat) + '</span>' +
-    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>');
+    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">맛보기 체험</span>');
   if (!locked && typeof makeSaveButton === 'function') {
     head.appendChild(makeSaveButton({
       key: 'voc:' + L.id + ':' + i,
@@ -505,10 +505,10 @@ function renderVocabCards() {
         '<span class="tutor-tag">' + VOCAB_CATS.length + '개 주제 × ' + (items.length / VOCAB_CATS.length) + '개 · 10개 언어 각 ' + items.length + '개 = 총 ' + vocCount(t.items) + '개</span>' +
       '</div>' +
       '<span class="pack-intro-cnt">' + (vocCat === '전체'
-        ? items.length + '개 중 ' + freeCount + '개 무료'
+        ? items.length + '개 중 ' + freeCount + '개 맛보기'
         : (VOCAB_CAT_EMOJI[vocCat] || '') + ' ' + vocEsc(vocCat) + ' ' + vocFiltered.length + '개') + '</span>' +
     '</div>' +
-    '<p class="pack-intro-desc">🔊 듣기(단어 → 예문) · 한글 발음 · 뜻 · 예문 · ☆ 저장. 언어별 앞 ' + VOCAB_FREE_N + '개 + 주제마다 첫 단어 1개는 무료로 열려요!</p>';
+    '<p class="pack-intro-desc">🔊 듣기(단어 → 예문) · 한글 발음 · 뜻 · 예문 · ☆ 저장. 언어별 앞 ' + VOCAB_FREE_N + '개 + 주제마다 첫 단어 1개는 맛보기로 열려요!</p>';
   sc.appendChild(intro);
 
   const cta = document.createElement('div');
@@ -517,7 +517,7 @@ function renderVocabCards() {
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
     '<h3>필수 단어 ' + vocCount(t.items) + '개, 전부 열어볼까요?</h3>' +
-    '<p>' + t.langs + '개 언어 × ' + VOCAB_CATS.length + '개 주제 · 언어별 ' + perLangFree + '개(앞 ' + VOCAB_FREE_N + '개 + 주제별 첫 단어) 무료 체험 ' + t.free + '개<br>' +
+    '<p>' + t.langs + '개 언어 × ' + VOCAB_CATS.length + '개 주제 · 언어별 ' + perLangFree + '개(앞 ' + VOCAB_FREE_N + '개 + 주제별 첫 단어) 맛보기 체험 ' + t.free + '개<br>' +
     'Pro는 나머지 ' + vocCount(t.items - t.free) + '개 단어 전체 + 3D 스와이프 플래시카드</p>' +
     '<button type="button" id="vocCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
@@ -605,7 +605,7 @@ function vocFlashAutoRun(seq) {
   const { L, items, i, it } = cur;
   if (!vocIsFree(i, items)) {
     vocStopFlashAuto();
-    toast('🔒 여기까지는 무료 체험! Pro로 5,000개 전체를 자동 재생할 수 있어요');
+    toast('🔒 여기까지는 맛보기 체험! Pro로 5,000개 전체를 자동 재생할 수 있어요');
     openPaywall('vocab');
     return;
   }
@@ -764,7 +764,7 @@ function renderVocabFlash() {
     '<span class="pack-intro-cnt" id="vocFlashCount">' + (vocFlashPos + 1) + ' / ' + vocCount(n) + '</span>' +
     '<span class="lc-tag">' + L.flag + ' ' + vocEsc(L.name) + '</span>' +
     '<span class="lc-mood m1">' + (VOCAB_CAT_EMOJI[it.cat] || '📚') + ' ' + vocEsc(it.cat) + '</span>' +
-    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>');
+    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">맛보기 체험</span>');
   sc.appendChild(meta);
 
   /* 진행 바 N / M */
@@ -816,7 +816,7 @@ function renderVocabFlash() {
       (illus ? '<img class="voc-flash-illus voc-flash-illus-locked" src="' + vocEsc(illus) + '" alt="" width="320" height="320" loading="lazy" decoding="async">' : '') +
       '<span class="voc-state-ico">🔒</span>' +
       '<b>이 단어는 Pro에서 열려요</b>' +
-      '<p>' + L.flag + ' ' + vocEsc(L.name) + ' 무료 ' + freeN + '개(앞 ' + VOCAB_FREE_N + '개 + 주제별 첫 단어)<br>나머지 ' + (items.length - freeN) + '개는 Pro에서 전부 열려요</p>' +
+      '<p>' + L.flag + ' ' + vocEsc(L.name) + ' 맛보기 ' + freeN + '개(앞 ' + VOCAB_FREE_N + '개 + 주제별 첫 단어)<br>나머지 ' + (items.length - freeN) + '개는 Pro에서 전부 열려요</p>' +
       '<span class="voc-flash-pro-btn">Pro 보기</span>';
     lock.addEventListener('click', () => openPaywall('vocab'));
     lock.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPaywall('vocab'); } });

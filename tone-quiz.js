@@ -1,14 +1,14 @@
 /* ═════════════════════════════════════════════════════════════
    말팝 MalPop (kr.malpop.com) — 🌡️ 눈치·온도 퀴즈 v1.0 · 2026-12-28
    · 데이터: tone-slider-data.js (window.MALPOP_KR_TONE · 100세트) + tone-quiz-data.js (window.MALPOP_KR_TONE_QUIZ)
-   · 10개 언어 선택 → 그 언어의 무료 샘플 2세트로 3지선다 퀴즈 4문제
+   · 10개 언어 선택 → 그 언어의 맛보기 샘플 2세트로 3지선다 퀴즈 4문제
        · 장면 → 온도 고르기 ('이 장면, 몇 도로 말할까요?' · 🔥 친근한 말 / 🙂 정중한 말 / 🎩 격식 있는 말)
        · 문장 → 온도 고르기 ('이 말은 몇 도일까요?')
        · 온도 → 문장 고르기 ('🙂 정중한 말로 고르세요' · 문장 3개 중 고르기)
    · 정답 후: 3단 나란히 비교 + 🔊 1.0x / 🐢 0.8x 듣기 + 👃 눈치 포인트
    · 오답 시: 짧은 이유(왜?) + 틀린 문장을 🔁 다시 만날 날(SRS)에 자동 등록
    · '🔁 복습 담기' 버튼으로 맞힌 문장도 직접 담기 가능
-   · 무료 = 언어별 첫 2세트(총 20세트) 퀴즈 / 나머지 80세트는 🔒 Pro → openPaywall('tone')
+   · 맛보기 = 언어별 첫 2세트(총 20세트) 퀴즈 / 나머지 80세트는 🔒 Pro → openPaywall('tone')
    · 저장: localStorage.malpop_kr_tonequiz_v1 { v, lang, daily:{date,answered,correct}, last:{date,lang,score,total} }
    · 공개 API: window.__malpopToneQuiz { open, close, setLang, restart, getState }
    ═════════════════════════════════════════════════════════════ */
@@ -292,7 +292,7 @@
         '<header class="pack-top">' +
           '<button type="button" class="icon-btn" id="tqBackBtn" aria-label="뒤로">←</button>' +
           '<div class="chat-title"><b>🌡️ 눈치·온도 퀴즈</b><span id="tqSubtitle">이 장면, 몇 도로 말할까요? · 3지선다</span></div>' +
-          '<span class="free-chip" id="tqChip">무료 2세트</span>' +
+          '<span class="free-chip" id="tqChip">맛보기 2세트</span>' +
         '</header>' +
         '<div class="ctabs" id="tqLangTabs" role="tablist" aria-label="언어 선택"></div>' +
         '<div class="pack-scroll tq-scroll" id="tqScroll"></div>' +
@@ -493,9 +493,9 @@
     var freeN = ITEMS.filter(function (it) { return it.lang === state.lang && it.free_sample; }).length;
     var lockedN = ITEMS.filter(function (it) { return it.lang === state.lang && !it.free_sample; }).length;
     var sub = $('tqSubtitle');
-    if (sub) sub.textContent = L.flag + ' ' + L.name + ' · 무료 ' + freeN + '세트 + Pro ' + lockedN + '세트 · 3지선다';
+    if (sub) sub.textContent = L.flag + ' ' + L.name + ' · 맛보기 ' + freeN + '세트 + Pro ' + lockedN + '세트 · 3지선다';
     var chip = $('tqChip');
-    if (chip) chip.textContent = '무료 ' + freeN + '세트';
+    if (chip) chip.textContent = '맛보기 ' + freeN + '세트';
 
     var html = '';
     if (state.idx < state.round.length) html += renderQuestion();
@@ -744,7 +744,7 @@
         results: state.results.slice(),
         done: state.idx >= state.round.length,
         last: loadSaved().last,
-        duePrompt: state.round.length ? '무료 2세트 = 4문제' : ''
+        duePrompt: state.round.length ? '맛보기 2세트 = 4문제' : ''
       };
     }
   };

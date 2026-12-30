@@ -5,7 +5,7 @@
               ③ '🔁 복습 담기' 버튼(malpop:quiz-review-add · 온도 퀴즈의 복습 담기)
    · 저장: localStorage.malpop_kr_srs_v1 { v, items:{ id:{ box, due, wrong, seen, ...card } }, daily:{date,count} }
      · box 0=오늘·내일 첫 복습(+1일) → 1(+3일) → 2(+7일) → 3(+14일) → 4(🌟 마스터)
-   · 무료 하루 10장 / Pro 무제한 (window.APP_IS_PRO === true)
+   · 맛보기 하루 10장 / Pro 무제한 (window.APP_IS_PRO === true)
    · 화면: index.html #srsMount 안에 #viewSrs(드로어)를 그리고, 다른 화면이 열리면 자동으로 닫힌다
    · 공개 API: window.__malpopSrs { add, grade, has, dueCount, upcomingCount, masteredCount, open, close, getState }
    ═════════════════════════════════════════════════════════════ */
@@ -15,7 +15,7 @@
   var STORE_KEY = 'malpop_kr_srs_v1';
   var INTERVALS = [1, 3, 7, 14];   // box 0 → 1일, 1 → 3일, 2 → 7일, 3 → 14일
   var MASTER_BOX = 4;               // box 4 = 졸업(🌟)
-  var FREE_DAILY = 10;              // 무료 하루 복습 10장
+  var FREE_DAILY = 10;              // 하루 맛보기 복습 10장
   var OTHER_VIEWS = ['viewHome', 'viewChat', 'viewPack', 'viewPatterns', 'viewVocab', 'viewSaved', 'viewQuiz', 'viewHumor', 'viewMistakes', 'viewTravelKit', 'viewBusinessPack', 'viewTone', 'viewToneQuiz'];
   var WEEKDAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -301,7 +301,7 @@
     var chip = $('srsChip');
     if (chip) chip.textContent = '오늘 ' + due + '개';
     var sub = $('srsSubtitle');
-    if (sub) sub.textContent = '틀린 것만 1 · 3 · 7 · 14일 간격 · 무료 하루 ' + FREE_DAILY + '장';
+    if (sub) sub.textContent = '틀린 것만 1 · 3 · 7 · 14일 간격 · 하루 ' + FREE_DAILY + '장 맛보기';
   }
 
   function speakCard(item, rate) {
@@ -401,7 +401,7 @@
       return;
     }
 
-    /* 완료 / 빈 큐 / 무료 한도 */
+    /* 완료 / 빈 큐 / 맛보기 한도 */
     var due = dueCount(), up = upcomingList();
     if (session && session.dueAtStart > 0 && (session.doneOk + session.doneNo) > 0) {
       main += '<div class="srs-panel">' +
@@ -417,7 +417,7 @@
     } else if (due > 0 && session && session.limitHit && session.ids.length === 0) {
       main += '<div class="srs-panel">' +
         '<img class="srs-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="64" height="64">' +
-        '<h3>오늘 무료 복습 ' + FREE_DAILY + '장을 다 했어요</h3>' +
+        '<h3>오늘 복습 ' + FREE_DAILY + '장을 다 했어요</h3>' +
         '<p>오늘 다시 만날 카드가 ' + due + '장 더 있어요.<br>내일 다시 만나거나, Pro로 무제한 복습해요.</p>' +
         '<div class="srs-panel-actions"><button type="button" class="srs-p-link" id="srsGoPro">👑 Pro로 무제한 복습하기</button></div>' +
       '</div>';
@@ -438,7 +438,7 @@
     if (session && session.limitHit && (session.doneOk + session.doneNo) > 0) {
       main += '<div class="srs-pro" id="srsProCard">' +
         '<h3>👑 Pro는 복습 무제한</h3>' +
-        '<p>오늘 무료 복습 ' + FREE_DAILY + '장을 다 썼어요 · 남은 ' + due + '장 + 주간 복습 리포트</p>' +
+        '<p>오늘 복습 ' + FREE_DAILY + '장을 다 썼어요 · 남은 ' + due + '장 + 주간 복습 리포트</p>' +
         '<button type="button" id="srsProBtn">Pro 월 ₩9,900으로 무제한 열기</button>' +
       '</div>';
     }
@@ -473,7 +473,7 @@
   function appendHint(sc) {
     var p = document.createElement('p');
     p.className = 'srs-hint';
-    p.innerHTML = '간격: 1일 → 3일 → 7일 → 14일 → 🌟 · 맞히면 다음 단계, 헷갈리면 1일 리셋 · 무료 하루 ' + FREE_DAILY + '장 / Pro 무제한';
+    p.innerHTML = '간격: 1일 → 3일 → 7일 → 14일 → 🌟 · 맞히면 다음 단계, 헷갈리면 1일 리셋 · 하루 ' + FREE_DAILY + '장 맛보기 / Pro 무제한';
     sc.appendChild(p);
   }
 

@@ -3,7 +3,7 @@
    · 데이터: data-connectors-100.js (window.MALPOP_KR_CONNECTORS) — 화면 첫 열기·검색 첫 열기 때 지연 로드(lazy chunk)
    · 10개 언어 × 10 = 100 (5분류 × 20: 연결어 · 접속사 · 부사 · 추임새 · 반말↔존댓말)
    · 초보자용 한 줄 쉬운 뜻풀이(easy) + 실제 예시(ex) + 한글 발음(중국어 병음 · 일본어 로마지) + 🔊 듣기
-   · 무료 체험 = 언어별 대표 2개(연결어 1 + 반말↔존댓말 1) = 20개 / 나머지 80개는 Pro 잠금 → 탭하면 openPaywall('connectors')
+   · 맛보기 체험 = 언어별 대표 2개(연결어 1 + 반말↔존댓말 1) = 20개 / 나머지 80개는 Pro 잠금 → 탭하면 openPaywall('connectors')
    · 다른 화면이 열리면 MutationObserver로 자동으로 닫힌다 (다른 파일 수정 없이 동작)
    · 공개 API: window.__malpopConnectors { openConnectors, hideConnectors, render, setFilter, ensureData, getState }
    ═════════════════════════════════════════════════════════════ */
@@ -165,7 +165,7 @@
         '<header class="pack-top">' +
           '<button type="button" class="icon-btn" id="cnBackBtn" aria-label="뒤로">←</button>' +
           '<div class="chat-title"><b>🔗 연결어·접속사·부사 100팩</b><span id="cnSubtitle">10개 언어 · 이어 주는 풀 · 느낌 꾸며 주는 말 · 쿠션 말</span></div>' +
-          '<span class="free-chip" id="cnChip">무료 20개</span>' +
+          '<span class="free-chip" id="cnChip">맛보기 20개</span>' +
         '</header>' +
         '<div class="ctabs" id="cnLangTabs" role="tablist" aria-label="언어 선택"></div>' +
         '<div class="mtabs" id="cnCatTabs" role="tablist" aria-label="분류 필터"></div>' +
@@ -188,7 +188,7 @@
       '<span class="qb-ico" aria-hidden="true">🔗</span>' +
       '<span class="qb-txt">' +
         '<b>연결어·접속사·부사 100팩 <span class="qb-badge">10개 언어</span></b>' +
-        '<small>이어 주는 풀 · 느낌 꾸며 주는 말 · 쿠션 말 · 반말↔존댓말 · 20개 무료 체험</small>' +
+        '<small>이어 주는 풀 · 느낌 꾸며 주는 말 · 쿠션 말 · 반말↔존댓말 · 20개 맛보기 체험</small>' +
       '</span>' +
       '<span class="qb-go" aria-hidden="true">›</span>';
     btn.addEventListener('click', openConnectors);
@@ -299,7 +299,7 @@
       '<span class="lc-num">' + num + '</span>' +
       '<span class="lc-tag">' + esc(L.flag + ' ' + L.name) + '</span>' +
       '<span class="cn-badge cn-c-' + esc(it.cat) + '">' + c.emoji + ' ' + esc(c.name) + '</span>' +
-      (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>') +
+      (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">맛보기 체험</span>') +
       '</div>';
 
     var body = '';
@@ -405,7 +405,7 @@
         '</div>' +
         '<span class="pack-intro-cnt" id="cnCnt">' + count(list.length) + '개</span>' +
       '</div>' +
-      '<p class="pack-intro-desc">한국인이 외국어로 말할 때 문장을 자연스럽게 이어 주는 연결어·접속사·부사·추임새·반말↔존댓말 100개. 카드마다 초보자용 쉬운 한 줄 뜻풀이와 예시가 있어요. 언어별 대표 2개(총 ' + freeN + '개)는 무료 체험 · 나머지 ' + count(total - freeN) + '개는 Pro.</p>' +
+      '<p class="pack-intro-desc">한국인이 외국어로 말할 때 문장을 자연스럽게 이어 주는 연결어·접속사·부사·추임새·반말↔존댓말 100개. 카드마다 초보자용 쉬운 한 줄 뜻풀이와 예시가 있어요. 언어별 대표 2개(총 ' + freeN + '개)는 맛보기 체험 · 나머지 ' + count(total - freeN) + '개는 Pro.</p>' +
       guide;
 
     var frag = document.createDocumentFragment();
@@ -424,7 +424,7 @@
     cta.innerHTML =
       '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
       '<h3>연결어·접속사·부사 100팩, 전부 열어볼까요?</h3>' +
-      '<p>10개 언어 × 10개 = 100개 (' + freeN + '개 무료 체험 / ' + count(total - freeN) + '개 Pro)<br>연결어·접속사·부사·추임새·반말↔존댓말 + 쉬운 한 줄 뜻풀이·예시·🔊 듣기</p>' +
+      '<p>10개 언어 × 10개 = 100개 (' + freeN + '개 맛보기 체험 / ' + count(total - freeN) + '개 Pro)<br>연결어·접속사·부사·추임새·반말↔존댓말 + 쉬운 한 줄 뜻풀이·예시·🔊 듣기</p>' +
       '<button type="button" id="cnCtaBtn">Pro 월 ₩9,900으로 열기</button>';
     frag.appendChild(cta);
 
@@ -443,7 +443,7 @@
       sub.textContent = parts.join(' · ');
     }
     var chip = $('cnChip');
-    if (chip) chip.textContent = (cnLang === 'all' && cnCat === 'all') ? '무료 ' + freeN + '개' : count(list.length) + '개';
+    if (chip) chip.textContent = (cnLang === 'all' && cnCat === 'all') ? '맛보기 ' + freeN + '개' : count(list.length) + '개';
   }
 
   /* ── 화면 열기/닫기 ── */

@@ -2,7 +2,7 @@
    말팝 MalPop — 🎯 핵심 패턴 3,000개 · 🔁 3회 반복 학습 · 🔤 쉬운 한글 발음 토글 · v1.8
    · 데이터: patterns-{en,zh,ja,es,vi,th,fr,de,id,pt}.js (window.MALPOP_PATTERNS)
    · 10개 언어 각 300개(10개 주제 × 30개) = 3,000개 · 예문 6,000개 · 0 중복
-   · 언어별 앞 3개 무료 체험 / 나머지 Pro 잠금 → 탭하면 기존 페이월
+   · 언어별 앞 3개 맛보기 체험 / 나머지 Pro 잠금 → 탭하면 기존 페이월
    · 3회 반복: ① 1.0x 듣기 → ② 0.75x 느리게 → ③ 따라 말하기 (SpeechRecognition, 미지원·실패 시 “말했어요! 다음”)
    · 발음 표기 토글: phonetic_ko(쉬운 한글 발음)를 카드·모달에서 즉시 ON/OFF
    · 듣기 = MalPopTTS 브리지 (Android 네이티브 TTS 1.0x/0.75x · 웹 speechSynthesis 폴백)
@@ -83,7 +83,7 @@ function refreshPatternLabels() {
   const set = (id, text) => { const n = document.getElementById(id); if (n) n.textContent = text; };
   set('patternCount', fmtCount(t.items) + '개 패턴');
   set('patSubtitle', 'MalPop · 핵심 패턴 ' + fmtCount(t.items) + '개, 3회 반복');
-  set('patFreeChip', '무료 ' + t.free + '개');
+  set('patFreeChip', '맛보기 ' + t.free + '개');
 }
 
 /* ── 발음 표기(phonetic_ko) 토글 ── */
@@ -121,7 +121,7 @@ function buildPatternCard(L, it, i) {
   head.innerHTML = '<span class="lc-num">' + String(i + 1).padStart(2, '0') + '</span>' +
     '<span class="lc-tag">' + L.flag + ' ' + escHtml(L.name) + '</span>' +
     '<span class="lc-mood m1">' + (PAT_CAT_EMOJI[it.category] || '') + ' ' + escHtml(it.category) + '</span>' +
-    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>');
+    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">맛보기 체험</span>');
   if (!locked && typeof makeSaveButton === 'function') {
     head.appendChild(makeSaveButton({
       key: 'pat:' + L.id + ':' + i,
@@ -281,7 +281,7 @@ function renderPatterns() {
         '<span class="tutor-tag">하나만 외우면 열 문장이 술술 — 10개 언어 각 300개씩 · 총 3,000개</span>' +
       '</div>' +
       '<span class="pack-intro-cnt">' + (patCat === '전체'
-        ? items.length + '개 중 ' + freeCount + '개 무료'
+        ? items.length + '개 중 ' + freeCount + '개 맛보기'
         : (PAT_CAT_EMOJI[patCat] || '') + ' ' + escHtml(patCat) + ' ' + patFiltered.length + '개') + '</span>' +
     '</div>' +
     '<p class="pack-intro-desc">🔊 1.0x 듣기 → 🐢 0.75x 느리게 → 🎤 따라 말하기. 3번 반복하면 입에 붙어요!</p>';
@@ -294,7 +294,7 @@ function renderPatterns() {
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
     '<h3>핵심 패턴 ' + fmtCount(t.items) + '개, 전부 열어볼까요?</h3>' +
-    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 3개씩 무료 체험 ' + t.free + '개<br>Pro는 핵심 패턴 ' + fmtCount(t.items) + '개와 3회 반복 학습 무제한, 스몰톡 ' + (stTotal ? fmtCount(stTotal) + '문장' : '10,000문장') + '까지</p>' +
+    '<p>' + t.langs + '개 언어 × 10개 주제 · 언어별 3개씩 맛보기 체험 ' + t.free + '개<br>Pro는 핵심 패턴 ' + fmtCount(t.items) + '개와 3회 반복 학습 무제한, 스몰톡 ' + (stTotal ? fmtCount(stTotal) + '문장' : '10,000문장') + '까지</p>' +
     '<button type="button" id="patCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
   cta.querySelector('#patCtaBtn').addEventListener('click', () => openPaywall('pattern'));
@@ -380,7 +380,7 @@ function openRepeat(langIdx, i) {
   meta.innerHTML = '<span class="lc-num">' + String(i + 1).padStart(2, '0') + ' / ' + patList(L.id).length + '</span>' +
     '<span class="lc-tag">' + L.flag + ' ' + escHtml(L.name) + '</span>' +
     '<span class="lc-mood m1">' + (PAT_CAT_EMOJI[it.category] || '') + ' ' + escHtml(it.category) + '</span>' +
-    '<span class="lc-free">무료 체험</span>';
+    '<span class="lc-free">맛보기 체험</span>';
 
   const patEl = document.getElementById('repPattern');
   patEl.textContent = it.pattern;

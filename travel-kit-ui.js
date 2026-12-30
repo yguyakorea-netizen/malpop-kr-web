@@ -3,9 +3,9 @@
    · 데이터: travel-kit-data.js (window.MALPOP_TRAVEL_KIT) — 10개 언어권 × (앱 6 · 꿀팁 4 · 생존 문장 3 · 긴급번호)
    · 화면: index.html 의 #travelKitMount 안에 #viewTravelKit(드로어)를 그리고, 홈에 배너를 끼운다
    · 10개 국가(언어) 칩 — 고르면 그 나라의 훅·요약·긴급번호(tel: 링크)를 바로 보여준다
-   · 무료 = hook_ko · summary_ko · 긴급번호(영사콜센터 0404 포함, 탭하면 전화)
+   · 맛보기 = hook_ko · summary_ko · 긴급번호(영사콜센터 0404 포함, 탭하면 전화)
      Pro 보너스 = 필수 앱 6개(공식 링크) · 현지 꿀팁 4가지 · 도착 1초 생존 문장 3개(🔊 MalPopTTS)
-   · Pro 상태 = window.APP_IS_PRO === true (Google Play Billing 연결 전에는 항상 false = 무료 미리보기)
+   · Pro 상태 = window.APP_IS_PRO === true (Google Play Billing 연결 전에는 항상 false = 맛보기 미리보기)
    · Pro 잠금 화면의 'Pro 보너스 보기' → 기존 페이월(openPaywall('travelkit'))
    · 다른 화면이 열리면 MutationObserver로 자동으로 닫힌다 (다른 파일 수정 없이 동작)
    · 로드 순서: index.html(인라인) → tts.js → data-*.js → … → mistakes-ui.js → travel-kit-data.js → 이 파일
@@ -161,8 +161,8 @@
       '<section id="viewTravelKit" class="pack culture-view tk-view" hidden aria-label="해외여행 생존 키트 10개국">' +
         '<header class="pack-top">' +
           '<button type="button" class="icon-btn" id="tkBackBtn" aria-label="뒤로">←</button>' +
-          '<div class="chat-title"><b>✈️ 해외여행 생존 키트</b><span id="tkSubtitle">10개국 · 긴급번호 무료 · Pro 보너스</span></div>' +
-          '<span class="free-chip" id="tkChip">긴급번호 무료</span>' +
+          '<div class="chat-title"><b>✈️ 해외여행 생존 키트</b><span id="tkSubtitle">10개국 · 긴급번호 기본 제공 · Pro 보너스</span></div>' +
+          '<span class="free-chip" id="tkChip">긴급번호 기본 제공</span>' +
         '</header>' +
         '<div class="ctabs" id="tkTabs" role="tablist" aria-label="여행 국가(언어) 선택"></div>' +
         '<div class="pack-scroll" id="tkScroll"></div>' +
@@ -206,7 +206,7 @@
     tabs.innerHTML = html;
   }
 
-  /* ── 긴급번호 카드 (무료 · tel: 링크) ── */
+  /* ── 긴급번호 카드 (기본 제공 · tel: 링크) ── */
   function emgCard(o, kind) {
     var tel = safeUrl(o.tel);
     var el = document.createElement(tel ? 'a' : 'div');
@@ -346,7 +346,7 @@
     sc.appendChild(row);
   }
 
-  /* ── 🎟️ 클룩(Klook) 제휴 예약 카드 — 무료 미리보기·Pro 양쪽 모두 표시 (공식 앱 6개에는 포함하지 않음) ── */
+  /* ── 🎟️ 클룩(Klook) 제휴 예약 카드 — 맛보기 미리보기·Pro 양쪽 모두 표시 (공식 앱 6개에는 포함하지 않음) ── */
   function klookCard() {
     var el = document.createElement('aside');
     el.className = 'tk-klook';
@@ -376,7 +376,7 @@
     var pro = isPro();
     var frag = document.createDocumentFragment();
 
-    /* 1) 히어로 — 무료 (훅 · 요약 · 규모) */
+    /* 1) 히어로 — 기본 제공 (훅 · 요약 · 규모) */
     var hero = document.createElement('div');
     hero.className = 'pack-intro tk-hero';
     hero.innerHTML =
@@ -393,10 +393,10 @@
       '<p class="tk-stats">' + esc(statsLine(c)) + '</p>';
     frag.appendChild(hero);
 
-    /* 2) 🚨 긴급번호 · 영사콜센터 — 무료 · tel: 링크 */
+    /* 2) 🚨 긴급번호 · 영사콜센터 — 기본 제공 · tel: 링크 */
     var emgHead = document.createElement('h3');
     emgHead.className = 'tk-sec-title';
-    emgHead.innerHTML = esc(UI.sectionEmergency || '🚨 긴급번호 · 영사콜센터') + ' <small>무료 · 탭하면 바로 전화</small>';
+    emgHead.innerHTML = esc(UI.sectionEmergency || '🚨 긴급번호 · 영사콜센터') + ' <small>기본 제공 · 탭하면 바로 전화</small>';
     frag.appendChild(emgHead);
 
     var lines = e.lines || [];
@@ -413,10 +413,10 @@
     }
     addOfficialRow(frag, c);
 
-    /* 2-b) 🎟️ 클룩(Klook) 제휴 예약 — 무료·Pro 모두 표시 + 제휴 고지 */
+    /* 2-b) 🎟️ 클룩(Klook) 제휴 예약 — 기본·Pro 모두 표시 + 제휴 고지 */
     frag.appendChild(klookCard());
 
-    /* 3) Pro 보너스 — 무료: 잠금 안내 / Pro: 앱·꿀팁·문장 */
+    /* 3) Pro 보너스 — 기본: 잠금 안내 / Pro: 앱·꿀팁·문장 */
     if (!pro) {
       var lock = document.createElement('div');
       lock.className = 'tk-locked';
@@ -428,7 +428,7 @@
           '<li>' + esc(UI.sectionCulture || '🧭 현지 꿀팁') + ' ' + c.culture_rules.length + '가지</li>' +
           '<li>' + esc(UI.sectionPhrases || '💬 도착 1초 생존 문장') + ' ' + c.one_line_phrases.length + '개</li>' +
         '</ul>' +
-        '<p>공식 앱 다운로드 링크 · 현지 매너·결제·교통 꿀팁 · 도착 직후 바로 쓰는 생존 문장(🔊 듣기)은 Pro 보너스에서 전부 열려요. 긴급번호와 국가 요약은 무료로 계속 볼 수 있어요.</p>' +
+        '<p>공식 앱 다운로드 링크 · 현지 매너·결제·교통 꿀팁 · 도착 직후 바로 쓰는 생존 문장(🔊 듣기)은 Pro 보너스에서 전부 열려요. 긴급번호와 국가 요약은 계속 볼 수 있어요.</p>' +
         '<button type="button" class="tk-pro-btn" id="tkProBtn">👑 Pro 보너스 보기 · 월 ₩9,900</button>';
       frag.appendChild(lock);
       var pb = lock.querySelector('#tkProBtn');
@@ -470,7 +470,7 @@
     var sub = $('tkSubtitle');
     if (sub) sub.textContent = c.flag + ' ' + c.country_ko + ' · 앱 ' + c.apps.length + ' · 꿀팁 ' + c.culture_rules.length + ' · 긴급번호 ' + emgTotal(c) + (pro ? ' · Pro 열림' : ' · Pro 보너스');
     var chip = $('tkChip');
-    if (chip) chip.textContent = pro ? 'Pro 열림' : '긴급번호 무료';
+    if (chip) chip.textContent = pro ? 'Pro 열림' : '긴급번호 기본 제공';
   }
 
   /* ── 화면 열기/닫기 ── */

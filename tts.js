@@ -1,8 +1,8 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 🔊 음성 재생 브리지 (v1.6 web — v1.3 MP3-first + v1.4 10개 언어 + v1.5 32 MP3 + v1.6 무료 샘플 150 MP3)
+   말팝 MalPop — 🔊 음성 재생 브리지 (v1.6 web — v1.3 MP3-first + v1.4 10개 언어 + v1.5 32 MP3 + v1.6 맛보기 샘플 150 MP3)
    재생 우선순위
      1) 내장 MP3 (assets/audio/free/*.mp3, 32개 + audio/sample/*.mp3, 150개) — 10개 언어(EN·中文·日本語·ES·VI·TH·FR·DE·ID·PT)
-        무료 체험 스몰톡 30개 + 💘 플러팅 2개 + v1.6 무료 샘플 150개(패턴·미드·단어장·연결어·콩글리시·비즈니스·유머·눈치·온도·1분 대화 첫 노출).
+        맛보기 체험 스몰톡 30개 + 💘 플러팅 2개 + v1.6 맛보기 샘플 150개(패턴·미드·단어장·연결어·콩글리시·비즈니스·유머·눈치·온도·1분 대화 첫 노출).
         · HTMLAudioElement + playbackRate 로 1.0x / 0.75x (음높이는 그대로)
      2) Capacitor 네이티브 TTS (Android WebView) — @capacitor-community/text-to-speech
      3) Web Speech API speechSynthesis — 데스크톱/브라우저 미리보기
@@ -59,7 +59,7 @@
     "en-US|No pressure, but if you're free this weekend, I'd love a local's tour.": "assets/audio/free/en-flirt-03.mp3"
   };
 
-  /* ── v1.6(2026-12-30): 무료 샘플 150개 원어민급 MP3 (audio/sample/) — 패턴·미드·단어장·연결어·콩글리시·비즈니스·유머·눈치·온도·1분 대화 첫 노출 ── */
+  /* ── v1.6(2026-12-30): 맛보기 샘플 150개 원어민급 MP3 (audio/sample/) — 패턴·미드·단어장·연결어·콩글리시·비즈니스·유머·눈치·온도·1분 대화 첫 노출 ── */
   window.MALPOP_AUDIO_SAMPLE_MAP = {
     "en-US|Hi there! Welcome to Sunny Café What can I get for you today?": "audio/sample/chat-cafe-open.mp3",
     "en-US|Good morning. Welcome to the United States. May I see your passport, please?": "audio/sample/chat-airport-open.mp3",
@@ -215,7 +215,7 @@
   Object.keys(window.MALPOP_AUDIO_SAMPLE_MAP).forEach(function (k) {
     if (!window.MALPOP_AUDIO_MAP[k]) window.MALPOP_AUDIO_MAP[k] = window.MALPOP_AUDIO_SAMPLE_MAP[k];
   });
-  /* ── /v1.6 무료 샘플 맵 ── */
+  /* ── /v1.6 맛보기 샘플 맵 ── */
 
   /* 언어 기본 코드(en·zh·ja…) → { 정리된 문장: 경로 } 인덱스 */
   const AUDIO_INDEX = {};
@@ -409,7 +409,7 @@
 
       const fallback = function () { startEngines(entry, text, lang, rate, pitch); };
 
-      /* 1) 내장 MP3 (무료 체험 카드) */
+      /* 1) 내장 MP3 (맛보기 체험 카드) */
       const url = audioFor(lang, text);
       if (url) {
         playAudio(entry, resolveAudioUrl(url), lang, rate, fallback);

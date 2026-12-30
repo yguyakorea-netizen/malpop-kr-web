@@ -3,8 +3,8 @@
    · 데이터: mistakes-data.js (window.MALPOP_MISTAKES) — 10개 언어 × 20쌍 = 200쌍
    · 화면: index.html 의 #mistakesMount 안에 #viewMistakes(드로어)를 그리고, 홈에 배너를 끼운다
    · 10개 언어 칩(전체 + 10개 언어) + 분류 칩(전체 / 직역 / 뉘앙스 / 예절 / 단어 함정)
-   · 무료 = 언어별 앞 2쌍(총 20쌍) · 나머지 180쌍은 Pro 잠금 → 탭하면 기존 페이월(openPaywall('mistakes'))
-   · 무료 카드의 🔊 = 원어민 표현(right)을 MalPopTTS 로 듣기
+   · 맛보기 = 언어별 앞 2쌍(총 20쌍) · 나머지 180쌍은 Pro 잠금 → 탭하면 기존 페이월(openPaywall('mistakes'))
+   · 맛보기 카드의 🔊 = 원어민 표현(right)을 MalPopTTS 로 듣기
    · 다른 화면이 열리면 MutationObserver로 자동으로 닫힌다 (다른 파일 수정 없이 동작)
    · 로드 순서: index.html(인라인) → tts.js → data-*.js → … → culture-humor-ui.js → mistakes-data.js → 이 파일
    ═════════════════════════════════════════════════════════════ */
@@ -123,7 +123,7 @@
         '<header class="pack-top">' +
           '<button type="button" class="icon-btn" id="mkBackBtn" aria-label="뒤로">←</button>' +
           '<div class="chat-title"><b>❌ 콩글리시·직역 교정 200쌍</b><span id="mkSubtitle">10개 언어 × 20쌍 · ❌ → ✅</span></div>' +
-          '<span class="free-chip" id="mkChip">무료 20쌍</span>' +
+          '<span class="free-chip" id="mkChip">맛보기 20쌍</span>' +
         '</header>' +
         '<div class="ctabs" id="mkLangTabs" role="tablist" aria-label="언어 선택"></div>' +
         '<div class="mtabs" id="mkCatTabs" role="tablist" aria-label="분류 필터"></div>' +
@@ -146,7 +146,7 @@
       '<span class="qb-ico" aria-hidden="true">❌</span>' +
       '<span class="qb-txt">' +
         '<b>콩글리시·직역 교정 200쌍 <span class="qb-badge">10개 언어</span></b>' +
-        '<small>언어별 앞 2쌍 무료 20쌍 · ❌ 내가 하던 말 → ✅ 원어민 표현</small>' +
+        '<small>언어별 앞 2쌍 맛보기 20쌍 · ❌ 내가 하던 말 → ✅ 원어민 표현</small>' +
       '</span>' +
       '<span class="qb-go" aria-hidden="true">›</span>';
     btn.addEventListener('click', openMistakes);
@@ -224,7 +224,7 @@
         '<span class="lc-num">' + String(idx + 1).padStart(2, '0') + '</span>' +
         '<span class="lc-tag">' + esc(L.flag + ' ' + L.name) + '</span>' +
         '<span class="mk-badge ' + cm.cls + '">' + cm.emoji + ' ' + esc(c.name) + '</span>' +
-        (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>') +
+        (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">맛보기 체험</span>') +
       '</div>' +
       '<p class="mk-intent"><span class="mk-lab">하려던 말</span>' + esc(it.ko_intent) + '</p>' +
       '<div class="mk-row mk-wrong">' +
@@ -317,7 +317,7 @@
         '</div>' +
         '<span class="pack-intro-cnt" id="mkCnt">' + count(list.length) + '쌍</span>' +
       '</div>' +
-      '<p class="pack-intro-desc">언어별 앞 2쌍(총 20쌍)은 무료 체험 · 나머지 180쌍은 Pro. 무료 카드의 🔊를 누르면 원어민 표현을 들어요.</p>';
+      '<p class="pack-intro-desc">언어별 앞 2쌍(총 20쌍)은 맛보기 체험 · 나머지 180쌍은 Pro. 맛보기 카드의 🔊를 누르면 원어민 표현을 들어요.</p>';
 
     var frag = document.createDocumentFragment();
     frag.appendChild(intro);
@@ -335,7 +335,7 @@
     cta.innerHTML =
       '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
       '<h3>콩글리시·직역 교정 200쌍, 전부 열어볼까요?</h3>' +
-      '<p>10개 언어 × 20쌍 · 언어별 앞 2쌍 무료 체험 20쌍<br>Pro는 나머지 180쌍 전체 + 한글 발음·이유·꿀팁·🔊 듣기</p>' +
+      '<p>10개 언어 × 20쌍 · 언어별 앞 2쌍 맛보기 체험 20쌍<br>Pro는 나머지 180쌍 전체 + 한글 발음·이유·꿀팁·🔊 듣기</p>' +
       '<button type="button" id="mkCtaBtn">Pro 월 ₩9,900으로 열기</button>';
     frag.appendChild(cta);
 
@@ -352,7 +352,7 @@
         + ' · ' + count(list.length) + '쌍';
     }
     var chip = $('mkChip');
-    if (chip) chip.textContent = (mkLang === 'all' && mkCat === 'all') ? '무료 20쌍' : count(list.length) + '쌍';
+    if (chip) chip.textContent = (mkLang === 'all' && mkCat === 'all') ? '맛보기 20쌍' : count(list.length) + '쌍';
   }
 
   /* ── 화면 열기/닫기 ── */

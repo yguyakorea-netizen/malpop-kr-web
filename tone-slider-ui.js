@@ -5,7 +5,7 @@
    · 10개 언어 칩 + 분류 칩(전체 / 인사 / 감사 / 사과 / 부탁·요청 / 카페 / 식당 / 길 묻기 / 초대·약속 / 거절 / 직장·업무)
    · 카드마다 🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 3단계 슬라이더(input[type=range] + 단계 버튼)
      → 움직이면 원어 문장 · 발음 · 같은 온도의 한국어 대응 표현이 함께 바뀐다 · 🔊 현재 온도로 듣기(MalPopTTS)
-   · 무료 = 언어별 첫 2세트(총 20세트) · 나머지 80세트는 Pro 잠금 → 탭하면 기존 페이월(openPaywall('tone'))
+   · 맛보기 = 언어별 첫 2세트(총 20세트) · 나머지 80세트는 Pro 잠금 → 탭하면 기존 페이월(openPaywall('tone'))
    · 다른 화면이 열리면 MutationObserver로 자동으로 닫힌다 (다른 파일 수정 없이 동작)
    · 로드 순서: index.html(인라인) → tts.js → data-*.js → … → business-pack-ui.js → tone-slider-data.js → 이 파일
    ═════════════════════════════════════════════════════════════ */
@@ -134,7 +134,7 @@
         '<header class="pack-top">' +
           '<button type="button" class="icon-btn" id="tsBackBtn" aria-label="뒤로">←</button>' +
           '<div class="chat-title"><b>🎭 눈치·온도 3단계 슬라이더 100</b><span id="tsSubtitle">10개 언어 × 10세트 · 캐주얼 ↔ 정중 ↔ 격식</span></div>' +
-          '<span class="free-chip" id="tsChip">무료 20세트</span>' +
+          '<span class="free-chip" id="tsChip">맛보기 20세트</span>' +
         '</header>' +
         '<div class="ctabs" id="tsLangTabs" role="tablist" aria-label="언어 선택"></div>' +
         '<div class="mtabs" id="tsCatTabs" role="tablist" aria-label="상황 분류"></div>' +
@@ -157,7 +157,7 @@
       '<span class="qb-ico" aria-hidden="true">🎭</span>' +
       '<span class="qb-txt">' +
         '<b>눈치·온도 3단계 슬라이더 100 <span class="qb-badge">10개 언어</span></b>' +
-        '<small>🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 · 언어별 2세트 무료 · 슬라이더로 눈치 보기</small>' +
+        '<small>🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 · 언어별 2세트 맛보기 · 슬라이더로 눈치 보기</small>' +
       '</span>' +
       '<span class="qb-go" aria-hidden="true">›</span>';
     btn.addEventListener('click', openTone);
@@ -264,7 +264,7 @@
         '<span class="lc-num">' + String(idx + 1).padStart(2, '0') + '</span>' +
         '<span class="lc-tag">' + esc(L.flag + ' ' + L.name) + '</span>' +
         '<span class="ts-badge">' + (c.emoji || '🎭') + ' ' + esc(c.name) + '</span>' +
-        '<span class="lc-free">무료 체험</span>' +
+        '<span class="lc-free">맛보기 체험</span>' +
       '</div>' +
       '<p class="ts-sit"><span class="ts-lab">이럴 때</span>' + esc(it.situation_ko) + '</p>' +
       '<div class="ts-ctl">' +
@@ -400,7 +400,7 @@
         '</div>' +
         '<span class="pack-intro-cnt" id="tsCnt">' + count(list.length) + '세트</span>' +
       '</div>' +
-      '<p class="pack-intro-desc">슬라이더를 움직이면 같은 상황의 말투가 🔥 캐주얼 → 🙂 정중 → 🎩 격식으로 바뀌어요. 언어별 첫 2세트(총 20세트) 무료 · 나머지 80세트 Pro.</p>';
+      '<p class="pack-intro-desc">슬라이더를 움직이면 같은 상황의 말투가 🔥 캐주얼 → 🙂 정중 → 🎩 격식으로 바뀌어요. 언어별 첫 2세트(총 20세트) 맛보기 · 나머지 80세트 Pro.</p>';
 
     var frag = document.createDocumentFragment();
     frag.appendChild(intro);
@@ -418,7 +418,7 @@
     cta.innerHTML =
       '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
       '<h3>눈치·온도 3단계 슬라이더 100세트, 전부 열어볼까요?</h3>' +
-      '<p>10개 언어 × 10세트 · 언어별 첫 2세트 무료 체험 20세트<br>Pro는 나머지 80세트 전체 + 🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 + 👃 눈치 포인트·🔊 듣기</p>' +
+      '<p>10개 언어 × 10세트 · 언어별 첫 2세트 맛보기 체험 20세트<br>Pro는 나머지 80세트 전체 + 🔥 캐주얼 ↔ 🙂 정중 ↔ 🎩 격식 + 👃 눈치 포인트·🔊 듣기</p>' +
       '<button type="button" id="tsCtaBtn">Pro 월 ₩9,900으로 열기</button>';
     frag.appendChild(cta);
 
@@ -437,7 +437,7 @@
       sub.textContent = parts.join(' · ');
     }
     var chip = $('tsChip');
-    if (chip) chip.textContent = (tsLang === 'all' && tsCat === 'all') ? '무료 20세트' : count(list.length) + '세트';
+    if (chip) chip.textContent = (tsLang === 'all' && tsCat === 'all') ? '맛보기 20세트' : count(list.length) + '세트';
   }
 
   /* ── 화면 열기/닫기 ── */

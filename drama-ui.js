@@ -3,7 +3,7 @@
    · 데이터: data-us-drama-600.js (window.MALPOP_KR_DRAMA) — 화면 첫 열기·검색 첫 열기 때 지연 로드(lazy chunk)
    · 6장르 × 100 = 600문장 (일상·시트콤 · 직장·오피스 · 연애·썸 · 갈등·응수 · 스릴러·범죄 · 코미디·리액션)
    · 카드: 영어 원문(en) + 쉬운 한글 발음(pron) + 자연스러운 한국어 뜻(ko) + 뉘앙스/상황 1줄 팁(tip)
-   · 무료 체험 = 장르마다 앞 5개(총 30개) / 나머지 570개 Pro 잠금 → 탭하면 openPaywall('drama')
+   · 맛보기 체험 = 장르마다 앞 5개(총 30개) / 나머지 570개 Pro 잠금 → 탭하면 openPaywall('drama')
    · 장르 필터 · 화면 안 검색(영어·한국어 뜻·발음) · 20장씩 더 보기 · 🔊 1.0x / 🐢 0.8x TTS(en-US)
    · 다른 화면이 열리면 MutationObserver로 자동으로 닫힌다 (다른 파일 수정 없이 동작)
    · 공개 API: window.__malpopDrama { openDrama, hideDrama, render, setFilter, ensureData, getState, items }
@@ -153,7 +153,7 @@
         '<header class="pack-top">' +
           '<button type="button" class="icon-btn" id="drBackBtn" aria-label="뒤로">←</button>' +
           '<div class="chat-title"><b>🎬 미드 실전 표현 600</b><span id="drSubtitle">6장르 × 100문장 · 100% 오리지널 구어체</span></div>' +
-          '<span class="free-chip" id="drChip">무료 30개</span>' +
+          '<span class="free-chip" id="drChip">맛보기 30개</span>' +
         '</header>' +
         '<div class="dr-search">' +
           '<span class="dr-search-ico" aria-hidden="true">🔍</span>' +
@@ -180,7 +180,7 @@
       '<span class="qb-ico" aria-hidden="true">🎬</span>' +
       '<span class="qb-txt">' +
         '<b>미드 실전 표현 600개 <span class="qb-badge">6장르</span></b>' +
-        '<small>일상·직장·연애·갈등·스릴러·코미디 — 쉬운 한글 발음 · 뜻 · 뉘앙스 팁 · 30개 무료</small>' +
+        '<small>일상·직장·연애·갈등·스릴러·코미디 — 쉬운 한글 발음 · 뜻 · 뉘앙스 팁 · 30개 맛보기</small>' +
       '</span>' +
       '<span class="qb-go" aria-hidden="true">›</span>';
     btn.addEventListener('click', openDrama);
@@ -268,7 +268,7 @@
     var head = '<div class="lc-top">' +
         '<span class="lc-num">' + num + '</span>' +
         '<span class="dr-badge dr-c-' + esc(it.cat) + '">' + esc((c.icon || '🎬') + ' ' + (c.name || it.cat)) + '</span>' +
-        (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>') +
+        (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">맛보기 체험</span>') +
       '</div>';
     var body = '<p class="dr-en" lang="' + TTS_LANG + '" translate="no">' + esc(it.en) + '</p>' +
       '<p class="dr-pron" translate="no">🔊 ' + esc(it.pron) + '</p>' +
@@ -323,7 +323,7 @@
           '</div>' +
           '<span class="pack-intro-cnt" id="drCnt">' + count(list.length) + '개</span>' +
         '</div>' +
-        '<p class="pack-intro-desc">미드에서 매일 듣는 진짜 같은 한마디 600개. 장르마다 앞 5개(총 ' + freeN + '개)는 무료 체험 · 나머지 ' + count(total - freeN) + '개는 Pro. 카드마다 쉬운 한글 발음 · 자연스러운 한국어 뜻 · 뉘앙스 팁이 들어 있어요.</p>' +
+        '<p class="pack-intro-desc">미드에서 매일 듣는 진짜 같은 한마디 600개. 장르마다 앞 5개(총 ' + freeN + '개)는 맛보기 체험 · 나머지 ' + count(total - freeN) + '개는 Pro. 카드마다 쉬운 한글 발음 · 자연스러운 한국어 뜻 · 뉘앙스 팁이 들어 있어요.</p>' +
         guide +
       '</div>';
 
@@ -338,7 +338,7 @@
     html += '<div class="pack-cta">' +
         '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
         '<h3>미드 실전 표현 600개, 전부 열어볼까요?</h3>' +
-        '<p>6장르 × 100 = 600문장 (' + freeN + '개 무료 체험 / ' + count(total - freeN) + '개 Pro)<br>쉬운 한글 발음 · 자연스러운 뜻 · 뉘앙스 팁 · 🔊 1.0x / 🐢 0.8x 듣기</p>' +
+        '<p>6장르 × 100 = 600문장 (' + freeN + '개 맛보기 체험 / ' + count(total - freeN) + '개 Pro)<br>쉬운 한글 발음 · 자연스러운 뜻 · 뉘앙스 팁 · 🔊 1.0x / 🐢 0.8x 듣기</p>' +
         '<button type="button" id="drCtaBtn">Pro 월 ₩9,900으로 열기</button>' +
       '</div>';
 
@@ -356,7 +356,7 @@
       sub.textContent = parts.join(' · ');
     }
     var chip = $('drChip');
-    if (chip) chip.textContent = (drCat === 'all' && !norm(drQuery)) ? '무료 ' + freeN + '개' : count(list.length) + '개';
+    if (chip) chip.textContent = (drCat === 'all' && !norm(drQuery)) ? '맛보기 ' + freeN + '개' : count(list.length) + '개';
   }
 
   /* ── 화면 열기/닫기 ── */

@@ -5,7 +5,7 @@
    · 확장 7개 언어(es·vi·th·fr·de·id·pt)는 상황: 인사 / 카페 / 음식 / 쇼핑 / 길 찾기 / 여행 / 감정 표현 / 설렘 멘트(100) / 고백·사과 / 긴급 상황
    · 기존 3개 언어(en·zh·ja)는 그대로: 일상·인사 / 카페·식당 / 쇼핑 / 여행·공항 / 병원·긴급 / 비즈니스 / 스몰톡 / 웃긴 드립 / 설렘 멘트 / 다정·화해
    · 언어별 튜터 전환 칩: 🇺🇸 에밀리·샘 / 🇨🇳 린·하오 / 🇯🇵 유키·렌 / 🇪🇸 루시아 / 🇻🇳 린 / 🇹🇭 나 / 🇫🇷 카미유 / 🇩🇪 막스 / 🇮🇩 디나 / 🇵🇹 소피아
-   · 언어별 앞 3개 무료 체험, 나머지는 Pro
+   · 언어별 앞 3개 맛보기 체험, 나머지는 Pro
    · 듣기 = MalPopTTS 브리지 (Android: 네이티브 TTS · 웹: speechSynthesis) · 0.75x 느리게 듣기 토글
    · 따라 말하기 = SpeechRecognition(웹 미리보기) — 미지원 기기에서는 🔊 듣기로 안내
    · v1.1: 카드 30장씩 '더 보기' 분할 렌더, ☆ 저장(찜) 버튼, 가짜 무음 대기 제거
@@ -267,7 +267,7 @@ function refreshPackLabels() {
   set('smalltalkCount', fmtCount(shown) + '개 멘트');
   set('flirtCount', fmtCount(FLIRT_TOTAL) + '개 멘트');
   set('packSubtitle', 'MalPop · ' + t.langs + '개 언어 센스 한마디 ' + fmtCount(shown) + '개');
-  set('packFreeChip', '무료 ' + t.free + '개');
+  set('packFreeChip', '맛보기 ' + t.free + '개');
   set('packFeatTitle', t.langs + '개 언어 ' + fmtCount(shown) + '문장 전체');
   set('packFeatSub', t.langs + '개 언어 × ' + fmtCount(perLang) + '문장 = ' + fmtCount(shown) + '문장(' + tagCount + '가지 상황, 설렘·플러팅 100개씩 포함) 전부 + 쉬운 한글 발음·팁·따라 말하기');
   document.querySelectorAll('.mode-tab[data-mode="pack"]').forEach((b) => { b.textContent = '🔥 상황 ' + fmtCount(shown); });
@@ -322,7 +322,7 @@ function buildPackCard(c, line, i, num) {
   head.innerHTML = '<span class="lc-num">' + String(showNum + 1).padStart(2, '0') + '</span>' +
     '<span class="lc-tag">' + L.flag + ' ' + escHtml(L.name) + '</span>' +
     '<span class="lc-mood ' + (SITUATION_CLASS[line.tag] || 'm1') + '">' + (SITUATION_EMOJI[line.tag] || '') + ' ' + escHtml(line.tag) + '</span>' +
-    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">무료 체험</span>');
+    (locked ? '<span class="lc-pro">🔒 Pro</span>' : '<span class="lc-free">맛보기 체험</span>');
   if (!locked && typeof makeSaveButton === 'function') {
     head.appendChild(makeSaveButton({
       key: 'line:' + L.id + ':' + srcIdx,
@@ -520,7 +520,7 @@ function renderPack() {
         '<p class="tutor-greet" lang="' + c.tts + '">' + escHtml(tutor.greet || '') + '</p>' +
       '</div>' +
       '<span class="pack-intro-cnt">' + (packSituation === '전체'
-        ? fmtCount(c.lines.length) + '개 중 ' + freeCount + '개 무료'
+        ? fmtCount(c.lines.length) + '개 중 ' + freeCount + '개 맛보기'
         : SITUATION_EMOJI[packSituation] + ' ' + escHtml(packSituation) + ' ' + fmtCount(packFiltered.length) + '개') + '</span>' +
     '</div>' +
     '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(String(c.intro || '').replace('13가지 상황 × 100문장 = 1,300개', '21가지 상황 · 1,379개').replace('13가지 상황별', '21가지 상황별').replace('1,300개', '1,379개')) + '</p>';
@@ -532,7 +532,7 @@ function renderPack() {
   cta.innerHTML =
     '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
     '<h3>' + t.langs + '개 언어 ' + fmtCount(t.lines) + '개 멘트, 전부 열어볼까요?</h3>' +
-    '<p>' + Object.keys(counts).length + '가지 상황 × ' + t.langs + '개 언어 · 무료 체험은 언어별 3개씩 ' + t.free + '개<br>Pro는 스몰톡 ' + fmtCount(t.lines) + '문장과 핵심 패턴 ' + fmtCount(typeof patTotals === 'function' ? patTotals().items : 3000) + '개, 광고 제거까지</p>' +
+    '<p>' + Object.keys(counts).length + '가지 상황 × ' + t.langs + '개 언어 · 맛보기 체험은 언어별 3개씩 ' + t.free + '개<br>Pro는 스몰톡 ' + fmtCount(t.lines) + '문장과 핵심 패턴 ' + fmtCount(typeof patTotals === 'function' ? patTotals().items : 3000) + '개, 광고 제거까지</p>' +
     '<button type="button" id="packCtaBtn">Pro 월 ₩9,900으로 열기</button>';
   sc.appendChild(cta);
   cta.querySelector('#packCtaBtn').addEventListener('click', () => openPaywall('pack'));
