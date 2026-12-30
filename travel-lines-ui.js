@@ -1,8 +1,9 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop (kr.malpop.com) — 🧳 여행 실전 한 줄 400 · travel-lines-ui.js (v1.0 · 2026-12-30)
+   말팝 MalPop (kr.malpop.com) — 🧳 여행 실전 한 줄 400 · travel-lines-ui.js (v1.1 · 2026-12-30)
    · 데이터: data-travel-lines-400.js (window.MALPOP_KR_TRAVEL_LINES) — 화면 첫 열기·검색 첫 열기 때 지연 로드(lazy chunk)
    · 10개 언어 × 40줄 = 400개 (5상황 × 8줄: ✈️ 공항 · 🛂 입국 · 🚕 택시 · 💱 환전 · 🆘 비상)
    · 카드: 현지어 한 줄(text) + 쉬운 한글 발음(pron) + 한국어 뜻(ko) + 상황 팁(tip) + 🔊 1.0x / 🐢 0.8x 듣기
+   · 듣기 v1.1: 내장 MP3 audio/travel/{id}.mp3(400개) 우선 재생(HTMLAudioElement · playbackRate 1.0 / 0.8) → 파일이 없거나 재생 실패일 때만 MalPopTTS(TTS) 폴백
    · 맛보기 체험 = 언어마다 각 상황 첫 1줄(5개) = 50개 / 나머지 350개는 Pro 잠금 → 탭하면 openPaywall('travelLines')
    · 언어 칩 10개 · 상황 칩 5개 · 화면 안 검색 · 다른 화면이 열리면 MutationObserver로 자동으로 닫힌다
    · 공개 API: window.__malpopTravelLines { openTravelLines, hideTravelLines, render, setFilter, ensureData, getState, items, LANGS, CATS }
@@ -39,6 +40,8 @@
   var tlQueue = [];
   var tlPlayingBtn = null;
   var tlSpeakSeq = 0;
+  var tlAudioEl = null;
+  var tlAudioId = null;
   var tlSearchTimer = null;
   var view = null;
 
@@ -258,7 +261,9 @@
     }
   }
 
-  /* ── 🔊 듣기 (MalPopTTS) ── */
+  /* ── 🔊 듣기 — 내장 MP3(audio/travel/tl-001~400.mp3) 우선 재생 · 실패 시에만 MalPopTTS 폴백 ── */
+  var TL_AUDIO_BASE = 'audio/travel/';
+
   function resetListenBtn() {
     if (tlPlayingBtn) {
       tlPlayingBtn.classList.remove('playing');
@@ -266,20 +271,30 @@
       tlPlayingBtn = null;
     }
   }
-  function speakText(text, L, rate, btn) {
+  function tlAudioUrl(id) {
+    var path = TL_AUDIO_BASE + encodeURIComponent(id) + '.mp3';
+    try { return new URL(path, document.baseURI).href; } catch (e) { return path; }
+  }
+  function stopTlAudio() {
+    var el = tlAudioEl;
+    tlAudioEl = null; tlAudioId = null;
+    if (!el) return;
+    try {
+      el.onended = null; el.onerror = null; el.onloadedmetadata = null;
+      el.pause();
+      el.currentTime = 0;
+    } catch (e) {}
+  }
+  /* 기존 TTS(내장 MP3 매핑 → 네이티브 → speechSynthesis) 폴백 — MP3를 못 쓸 때만 호출 */
+  function ttsFallback(it, L, rate, seq) {
+    if (seq !== tlSpeakSeq) return;
     if (!window.MalPopTTS || typeof window.MalPopTTS.speak !== 'function') {
+      resetListenBtn();
       if (typeof toast === 'function') toast('이 기기에서는 소리를 재생할 수 없어요. 직접 소리 내어 읽어 보세요');
       return;
     }
-    resetListenBtn();
-    tlPlayingBtn = btn;
-    var seq = ++tlSpeakSeq;
-    var label = btn.textContent;
-    btn.setAttribute('data-label', label);
-    btn.classList.add('playing');
-    btn.textContent = '🔊…';
     try {
-      Promise.resolve(window.MalPopTTS.speak({ text: text, lang: L.tts, rate: rate || 1.0, pitch: 1.03 })).then(function (res) {
+      Promise.resolve(window.MalPopTTS.speak({ text: it.text, lang: L.tts, rate: rate || 1.0, pitch: 1.03 })).then(function (res) {
         if (seq !== tlSpeakSeq) return;
         resetListenBtn();
         if (res && !res.ok && !res.interrupted && typeof window.MalPopTTS.notifyFailure === 'function') {
@@ -292,6 +307,65 @@
     } catch (e) {
       resetListenBtn();
       if (typeof toast === 'function') toast('소리를 재생하지 못했어요');
+    }
+  }
+  function speakItem(it, L, rate, btn) {
+    if (!it || !btn) return;
+    resetListenBtn();
+    stopTlAudio();
+    if (window.MalPopTTS && typeof window.MalPopTTS.stop === 'function') { try { window.MalPopTTS.stop(); } catch (e) {} }
+    var seq = ++tlSpeakSeq;
+    tlPlayingBtn = btn;
+    var label = btn.textContent;
+    btn.setAttribute('data-label', label);
+    btn.classList.add('playing');
+    btn.textContent = '🔊…';
+    var r = (typeof rate === 'number' && rate > 0.1) ? rate : 1.0;
+
+    /* 1순위: 내장 MP3 — audio/travel/{id}.mp3 · playbackRate 1.0x / 0.8x */
+    var el = null;
+    try { el = new Audio(); } catch (e) { el = null; }
+    if (!el) { ttsFallback(it, L, r, seq); return; }
+    var done = false;
+    var guard = null;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      if (guard) { clearTimeout(guard); guard = null; }
+      el.onended = el.onerror = el.onloadedmetadata = null;
+      if (tlAudioEl === el) { tlAudioEl = null; tlAudioId = null; }
+      if (seq === tlSpeakSeq) resetListenBtn();
+    };
+    var fail = function () {
+      if (done) return;
+      done = true;
+      if (guard) { clearTimeout(guard); guard = null; }
+      el.onended = el.onerror = el.onloadedmetadata = null;
+      try { el.pause(); } catch (e) {}
+      if (tlAudioEl === el) { tlAudioEl = null; tlAudioId = null; }
+      ttsFallback(it, L, r, seq);
+    };
+    el.preload = 'auto';
+    el.src = tlAudioUrl(it.id);
+    try { el.playbackRate = r; } catch (e) {}
+    tlAudioEl = el; tlAudioId = it.id;
+    el.onended = finish;
+    el.onerror = fail;
+    el.onloadedmetadata = function () {
+      var d = (isFinite(el.duration) && el.duration > 0) ? el.duration : 0;
+      if (!d) return;
+      if (guard) clearTimeout(guard);
+      guard = setTimeout(function () { if (!done && seq === tlSpeakSeq && tlAudioEl === el) finish(); }, Math.round(d * 1000 / r) + 4000);
+    };
+    guard = setTimeout(function () { if (!done && el.readyState < 2) fail(); }, 8000);
+    var p;
+    try { p = el.play(); } catch (e) { fail(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () {}).catch(function (err) {
+        var name = err && err.name;
+        if (name === 'AbortError') return; /* 다음 클릭/화면 전환으로 중단됨 */
+        fail();
+      });
     }
   }
 
@@ -415,6 +489,8 @@
     if (typeof stopListening === 'function') stopListening();
     if (typeof stopPackRec === 'function') { try { stopPackRec(); } catch (e) {} }
     if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
+    tlSpeakSeq++;
+    stopTlAudio();
     resetListenBtn();
     if (!view) mountView();
     for (var i = 0; i < OTHER_VIEWS.length; i++) {
@@ -428,6 +504,8 @@
   function hideTravelLines() {
     if (!view) return;
     view.hidden = true;
+    tlSpeakSeq++;
+    stopTlAudio();
     resetListenBtn();
     if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
   }
@@ -442,7 +520,7 @@
       var id = art && art.getAttribute('data-id');
       var it = null, arr = items();
       for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { it = arr[i]; break; }
-      if (it) speakText(it.text, langById(it.lang), parseFloat(play.getAttribute('data-rate')) || 1, play);
+      if (it) speakItem(it, langById(it.lang), parseFloat(play.getAttribute('data-rate')) || 1, play);
       return;
     }
     var unlock = t.closest('[data-tl-unlock]');
@@ -538,7 +616,7 @@
     openTravelLines: openTravelLines,
     hideTravelLines: hideTravelLines,
     render: renderTravelLines,
-    getState: function () { return { lang: tlLang, cat: tlCat, query: tlQuery, filtered: filtered().length, loaded: items().length }; },
+    getState: function () { return { lang: tlLang, cat: tlCat, query: tlQuery, filtered: filtered().length, loaded: items().length, playing: tlAudioId || null }; },
     setFilter: function (lang, cat) {
       if (typeof lang === 'string') tlLang = lang;
       if (typeof cat === 'string') tlCat = cat;
