@@ -1,10 +1,10 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop (kr.malpop.com) — 🔍 통합 단어 찾기 (Global Instant Search) v1.3 · 2026-12-29
+   말팝 MalPop (kr.malpop.com) — 🔍 통합 단어 찾기 (Global Instant Search) v1.4 · 2026-12-30
    · 홈 헤더 `🔍 단어 찾기` 버튼 + 모든 내부 화면 헤더의 🔍 아이콘 버튼으로 열림
    · 검색 대상(한 번에): 상황 13,790(기존 13,000 + 실전 끝판왕 추가팩 790) · 패턴 3,000 · 단어장 5,000(2,000 + 확장 3,000) ·
-     미드 실전 표현 600 · 유머·속뜻 500 · 직역 교정 200 · 비즈니스 140 · 눈치·온도 100 · 연결어 100 · 여행 키트 140 · 리듬 학습곡 30
-     = 총 23,600개 (미드 600 추가!)
-   · 첫 열기 때 지연 청크를 먼저 불러온 뒤 색인: data-situations-ext790.js · data-connectors-100.js · data-us-drama-600.js · vocab-data.js + data-vocab-ext3k.js
+     미드 실전 표현 600 · 여행 실전 한 줄 400 · 유머·속뜻 500 · 직역 교정 200 · 비즈니스 140 · 눈치·온도 100 · 연결어 100 · 여행 키트 140 · 리듬 학습곡 30
+     = 총 24,000개 (여행 실전 한 줄 400 추가!)
+   · 첫 열기 때 지연 청크를 먼저 불러온 뒤 색인: data-situations-ext790.js · data-connectors-100.js · data-us-drama-600.js · data-travel-lines-400.js · vocab-data.js + data-vocab-ext3k.js
    · 한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색
    · 첫 열기 때만 색인 생성(지연) · 입력 150ms 디바운스 · 상위 40개만 DOM 렌더
    · 결과별 🔊 1.0x / 🐢 0.8x 듣기(TTS) + `…에서 보기 ›` (해당 탭 · 언어/분류 필터로 이동)
@@ -25,6 +25,7 @@
     { key: 'biz',  badge: '💼 비즈니스',    run: '비즈니스 보기' },
     { key: 'conn', badge: '🔗 연결어',      run: '연결어에서 보기' },
     { key: 'drm',  badge: '🎬 미드',        run: '미드에서 보기' },
+    { key: 'trl',  badge: '🧳 여행 한 줄',  run: '여행 한 줄에서 보기' },
     { key: 'tone', badge: '🎭 눈치·온도',   run: '온도에서 보기' },
     { key: 'trv',  badge: '✈️ 여행 키트',   run: '여행 키트 보기' },
     { key: 'song', badge: '🎵 리듬 학습곡', run: '학습곡 보기' }
@@ -51,7 +52,8 @@
     s = String(s == null ? '' : s).toLowerCase()
       .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
     if (/[\u00c0-\u024f\u1e00-\u1eff]/.test(s)) {
-      try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); } catch (e) {}
+      /* NFD 분해 뒤 악센트를 떼고 NFC로 되돌린다 — NFD가 함께 풀어 놓은 한글(가 → 가)을 다시 합쳐야 한국어 검색이 걸린다 */
+      try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').normalize('NFC'); } catch (e) {}
     }
     return s.replace(/\s+/g, ' ').trim();
   }
@@ -197,6 +199,22 @@
       }
     }
 
+    /* 🧳 여행 실전 한 줄 400 — MALPOP_KR_TRAVEL_LINES (첫 검색 때 지연 로드 · data-travel-lines-400.js) */
+    var TL = window.MALPOP_KR_TRAVEL_LINES;
+    if (TL && TL.items) {
+      var tlCat = {};
+      (TL.categories || []).forEach(function (c) { tlCat[c.id] = (c.icon ? c.icon + ' ' : '') + (c.name || c.id); });
+      for (var tN = 0; tN < TL.items.length; tN++) {
+        var tli = TL.items[tN];
+        var tlLabel = tlCat[tli.cat] || tli.cat;
+        gsPush('trl', tli.lang, {
+          main: tli.text, sub: tli.pron, mean: tli.ko, note: tli.tip,
+          extra: [tli.tip, tlLabel].join(' '),
+          label: tlLabel, jv: tli.cat, speak: tli.text
+        });
+      }
+    }
+
     /* 🎭 눈치·온도 3단계 슬라이더 100세트 */
     var T = window.MALPOP_KR_TONE;
     if (T && T.items) {
@@ -323,7 +341,7 @@
     gsUpdateTotal();
   }
 
-  /* ── 검색 모달 총량 배지 (#gSearchTotal) — 색인에 실제로 들어간 개수 = 23,600 ── */
+  /* ── 검색 모달 총량 배지 (#gSearchTotal) — 색인에 실제로 들어간 개수 = 24,000 ── */
   function gsUpdateTotal() {
     var el = byId('gSearchTotal');
     if (!el || !gsIndex) return;
@@ -349,7 +367,7 @@
     }
   }
 
-  /* ── 첫 열기: 지연 청크(상황 +790 · 연결어 100 · 미드 600)를 먼저 불러온 뒤 기본 색인 생성 ── */
+  /* ── 첫 열기: 지연 청크(상황 +790 · 연결어 100 · 미드 600 · 여행 한 줄 400)를 먼저 불러온 뒤 기본 색인 생성 ── */
   var gsPrepping = false;
   function gsEnsureIndex() {
     if (gsIndex) { gsStartVocab(); return; }
@@ -364,6 +382,9 @@
     }
     if (!window.MALPOP_KR_DRAMA && window.__malpopDrama && typeof window.__malpopDrama.ensureData === 'function') {
       jobs.push(function (cb) { window.__malpopDrama.ensureData(function () { cb(); }); });
+    }
+    if (!window.MALPOP_KR_TRAVEL_LINES && window.__malpopTravelLines && typeof window.__malpopTravelLines.ensureData === 'function') {
+      jobs.push(function (cb) { window.__malpopTravelLines.ensureData(function () { cb(); }); });
     }
     function finish() {
       gsPrepping = false;
@@ -455,7 +476,7 @@
   }
 
   function gsStartHtml() {
-    var h = '<p class="gs-empty gs-start">한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색하면<br>상황 · 패턴 · 단어장 · 미드 · 유머 · 교정 · 비즈니스 · 연결어 · 온도 · 여행 키트 · 학습곡을 한 번에 찾아요.</p>';
+    var h = '<p class="gs-empty gs-start">한국어 뜻 · 외국어 원문 · 발음(한글 발음·병음·로마지)으로 검색하면<br>상황 · 패턴 · 단어장 · 미드 · 여행 한 줄 · 유머 · 교정 · 비즈니스 · 연결어 · 온도 · 여행 키트 · 학습곡을 한 번에 찾아요.</p>';
     h += '<div class="gs-sugwrap"><span class="gs-suglab">이런 검색어</span>';
     for (var i = 0; i < SUGS.length; i++) {
       h += '<button type="button" class="gs-sug" data-gs-sug="' + gsEsc(SUGS[i]) + '">' + gsEsc(SUGS[i]) + '</button>';
@@ -597,6 +618,11 @@
         if (window.__malpopDrama) {
           try { window.__malpopDrama.setFilter(h.jv || 'all', ''); } catch (e) {}
           if (window.__malpopDrama.openDrama) window.__malpopDrama.openDrama();
+        }
+      } else if (h.key === 'trl') {
+        if (window.__malpopTravelLines) {
+          try { window.__malpopTravelLines.setFilter(h.lang || 'all', h.jv || 'all'); } catch (e) {}
+          if (window.__malpopTravelLines.openTravelLines) window.__malpopTravelLines.openTravelLines();
         }
       } else if (h.key === 'tone') {
         if (window.__malpopTone) {

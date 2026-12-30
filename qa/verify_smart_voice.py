@@ -11,7 +11,7 @@ Checks tts.js pickVoice scoring + once-per-session no-voice notice (MP3 maps unt
   D. empty voices []   — speak() resolves reason 'no-voice'; notifyFailure shows toast once per session; 2nd quiet
   E. wrong language    — only en-US voices, speak ko-KR → toast once (notifyNoVoice), utterance voice = null
   F. voiceschanged     — voices arrive later → next speak picks smart voice
-  G. normal load       — no console/page errors, 23,600 meta intact, MP3 maps intact (150 sample + 32 free), MP3 engine plays
+  G. normal load       — no console/page errors, 24,000 meta intact, MP3 maps intact (150 sample + 32 free), MP3 engine plays
   --live : same D/E against https://kr.malpop.com/ + tts.js ??voiceQuality proof + screenshot
 """
 import argparse, functools, http.server, json, os, re, socketserver, sys, threading, time
@@ -21,7 +21,7 @@ ROOT = os.path.dirname(HERE)
 OUTDIR = os.path.join(HERE, 'out')
 SITE = 'kr'
 LIVE = 'https://kr.malpop.com/'
-HERO_TOTAL = '23,600'
+HERO_TOTAL = '24,000'
 NO_VOICE_MSG = '음성이 없어요'
 LIVE_SHOT = '/workspace/downloads/malpop-smart-voice-kr-live-2026-12-30.png'
 LOCALES = ['en-US', 'zh-CN', 'ja-JP', 'es-ES', 'vi-VN', 'th-TH', 'fr-FR', 'de-DE', 'id-ID', 'pt-BR', 'ko-KR']
