@@ -703,6 +703,7 @@ body.phon-off .pat-phon{display:none !important}
 }
 </style>
 <link rel="stylesheet" href="quiz.css">
+<link rel="stylesheet" href="stamp.css?v=20261231">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -2348,5 +2349,32 @@ window.MALPOP_QUIZ_OPTIONS = {
 <script src="tone-quiz.js?v=1.1.0"></script>
 <script src="handsfree.js?v=1.1.0"></script>
 <script src="emergency-wallpaper-ui.js?v=1.0.1"></script>
+<!-- ✨ 말팝 여권 스탬프 (Daily Passport Stamp) — 하루 1문장 듣기 → 미니멀 오렌지 도장 (localStorage · 0원) -->
+<script>
+window.MALPOP_STAMP_CFG = {
+  anchor: '#superQuestMount',
+  hostMargin: '',
+  storageKey: 'malpop_passport_stamp_v1',
+  brand: 'MALPOP',
+  eyebrow: 'MALPOP · PASSPORT',
+  sealBottom: 'KOREA',
+  title: '말팝 여권 스탬프',
+  totalLabel: '누적',
+  todayDone: '오늘 1분 · 완료',
+  todayPending: '오늘 1분 · 시작 전',
+  hintDone: '여권에 오늘의 도장이 찍혔어요.',
+  hintPending: '문장 하나만 들어도 오늘의 도장이 찍혀요.',
+  weekAria: '최근 7일 스탬프',
+  weekdays: ['일', '월', '화', '수', '목', '금', '토'],
+  dayDoneTitle: '도장 찍힘',
+  dayPendingTitle: '여백',
+  cardAria: '말팝 여권 스탬프',
+  sealAriaDone: '오늘의 스탬프가 찍혔어요',
+  sealAriaPending: '오늘의 스탬프를 기다리는 중',
+  weeklyDropUrl: null,
+  weeklyDropLabel: '이번 주 드롭'
+};
+</script>
+<script src="stamp.js?v=20261231"></script>
 </body>
 </html>

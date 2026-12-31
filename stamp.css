@@ -1,0 +1,84 @@
+/* ═════════════════════════════════════════════════════════════
+   MalPop — 말팝 여권 스탬프 (Daily Passport Stamp) · stamp.css v1.0.0 · 2026-12-31
+   콰이어트 럭셔리: 크림 #FFF6EC + 오렌지 #FF5E1A 계열 한 색만. 느낌표·폭죽·압박 0.
+   12개국 공용 모듈 — 문구는 window.MALPOP_STAMP_CFG, 색은 아래 변수로만 바꾼다.
+   ═════════════════════════════════════════════════════════════ */
+#stampMount{display:block;min-width:0}
+/* 사이트 여백(.home 패딩 밖)에 카드를 끼워 넣을 때: 다른 카드들과 같은 좌우 여백 */
+#stampMount.pst-inset{margin:8px 16px 0}
+@media (min-width:900px){#stampMount.pst-inset{margin:8px 32px 0}}
+@media (max-width:359px){#stampMount.pst-inset{margin:8px 12px 0}}
+.pst-card{
+  --pst-o:#FF5E1A;          /* 오렌지 포인트 (도트·테두리·작은 점) */
+  --pst-o-d:#E85A19;        /* 진한 오렌지 (스탬프 테두리·아이브로) */
+  --pst-ink-o:#B8431A;      /* 오렌지 텍스트 (크림 위 4.5:1 이상) */
+  --pst-cream:#FFF6EC;
+  --pst-soft:#FFF2E7;
+  --pst-soft-line:#F6D3BC;
+  --pst-line:#F3E3D2;
+  --pst-muted:#6B6459;
+  margin-top:10px;padding:12px 14px;
+  background:linear-gradient(135deg,#FFF9F3 0%,#FFFFFF 66%);
+  border:1px solid var(--pst-line);border-radius:22px;
+  box-shadow:0 1px 2px rgba(21,36,63,.04),0 14px 30px -26px rgba(21,36,63,.35);
+  color:#15243F;word-break:keep-all;min-width:0;
+  transition:border-color .35s ease,background .35s ease;
+}
+.pst-card.is-done{border-color:var(--pst-soft-line);background:linear-gradient(135deg,#FFF6EC 0%,#FFFFFF 62%)}
+.pst-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.pst-titles{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pst-eyebrow{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:var(--pst-o-d);line-height:1.1}
+.pst-title{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:#15243F}
+.pst-total{flex:none;display:inline-flex;align-items:baseline;gap:4px;padding:4px 10px;border-radius:999px;
+  background:var(--pst-soft);border:1px solid var(--pst-soft-line);color:var(--pst-ink-o);
+  font-size:10.5px;font-weight:700;line-height:1;white-space:nowrap}
+.pst-total b{font-size:13px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pst-body{display:flex;align-items:center;gap:12px;margin-top:9px;min-width:0}
+.pst-seal{flex:none;width:62px;height:62px;border-radius:50%;position:relative;display:grid;place-items:center;
+  border:1.5px dashed #DCCBB8;color:#B4A693;background:transparent;
+  transition:border-color .35s ease,color .35s ease,background .35s ease,box-shadow .35s ease}
+.pst-seal::before{content:"";position:absolute;inset:4.5px;border-radius:50%;border:1px dashed #E4D6C5;transition:border-color .35s ease,opacity .35s ease}
+.pst-seal-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1}
+.pst-seal-top,.pst-seal-bot{font-size:5.5px;font-weight:800;letter-spacing:.16em}
+.pst-seal-date{font-size:14.5px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pst-card.is-done .pst-seal{border:1.5px solid var(--pst-o-d);color:var(--pst-ink-o);background:#FFF8F1;
+  transform:rotate(-7deg);box-shadow:0 8px 16px -12px rgba(232,90,25,.55)}
+.pst-card.is-done .pst-seal::before{border-color:var(--pst-o);opacity:.6}
+.pst-info{min-width:0;flex:1}
+.pst-status{font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--pst-muted);line-height:1.25}
+.pst-status.is-done{color:var(--pst-ink-o)}
+.pst-hint{margin-top:3px;font-size:11px;font-weight:600;color:var(--pst-muted);line-height:1.4}
+.pst-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:206px;margin-top:8px}
+.pst-day{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.pst-day small{font-size:9px;font-weight:700;color:var(--pst-muted);line-height:1;letter-spacing:.02em}
+.pst-day i{display:block;width:8px;height:8px;border-radius:50%;border:1.25px solid #DCCDBB;background:transparent;box-sizing:border-box}
+.pst-day.is-on i{background:var(--pst-o-d);border-color:var(--pst-o-d)}
+.pst-day.is-today small{color:var(--pst-ink-o);font-weight:800}
+.pst-day.is-today i{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--pst-soft-line)}
+.pst-day.is-today.is-on i{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--pst-o)}
+.pst-drop{margin:9px 0 0;padding-top:9px;border-top:1px solid var(--pst-line);display:flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;color:var(--pst-muted);line-height:1.35}
+.pst-drop::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--pst-o)}
+@keyframes pst-stamp-in{
+  0%{opacity:0;transform:rotate(-2deg) scale(1.32)}
+  55%{opacity:1}
+  100%{opacity:1;transform:rotate(-7deg) scale(1)}
+}
+.pst-seal.is-fresh{animation:pst-stamp-in .48s cubic-bezier(.2,.8,.2,1) both}
+@media (min-width:900px){
+  /* 데스크톱(앱 폭 1040~1080): 왼쪽 스탬프·문구 / 오른쪽 최근 7일 도트 한 줄 */
+  .pst-card{padding:14px 20px}
+  .pst-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:28px}
+  .pst-status{grid-column:1;grid-row:1;align-self:end}
+  .pst-hint{grid-column:1;grid-row:2;align-self:start}
+  .pst-week{grid-column:2;grid-row:1 / span 2;margin-top:0;width:240px;max-width:240px}
+}
+@media (max-width:365px){
+  .pst-card{padding:11px 12px}
+  .pst-seal{width:58px;height:58px}
+  .pst-seal-date{font-size:13.5px}
+  .pst-title{font-size:13.5px}
+  .pst-status{font-size:12.5px}
+  .pst-week{max-width:186px;gap:3px}
+}
+@media (prefers-reduced-motion:reduce){.pst-seal.is-fresh{animation:none}}
