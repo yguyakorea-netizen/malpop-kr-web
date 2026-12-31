@@ -109,11 +109,11 @@ def main():
     js = open(os.path.join(REPO_DIR, 'stamp.js'), encoding='utf-8').read()
     css = open(os.path.join(REPO_DIR, 'stamp.css'), encoding='utf-8').read()
     html = open(os.path.join(REPO_DIR, 'index.html'), encoding='utf-8').read()
-    check('[%s] stamp.js v1.1.0 · CARD 1080×1920 · no external library/CDN' % kind,
-          "VERSION = '1.1.0'" in js and 'CARD_W = 1080, CARD_H = 1920' in js and len(re.findall(r'https?://', js)) == 0,
+    check('[%s] stamp.js v1.2.0 · CARD 1080×1920 · no external library/CDN' % kind,
+          "VERSION = '1.2.0'" in js and 'CARD_W = 1080, CARD_H = 1920' in js and len(re.findall(r'https?://', js)) == 0,
           len(re.findall(r'https?://', js)))
-    check('[%s] index.html: stamp.css/js ?v=20261231b + CFG shareCode=%s' % (kind, tx['code']),
-          'stamp.css?v=20261231b' in html and 'stamp.js?v=20261231b' in html and ("shareCode: '%s'" % tx['code']) in html)
+    check('[%s] index.html: stamp.css/js ?v=20261231c + CFG shareCode=%s + sealImage' % (kind, tx['code']),
+          'stamp.css?v=20261231c' in html and 'stamp.js?v=20261231c' in html and ("shareCode: '%s'" % tx['code']) in html and 'sealImage:' in html)
     check('[%s] stamp.css has quiet .pst-share (cream + orange) and no !/emoji' % kind,
           '.pst-share' in css and '.pst-foot' in css and not re.search(r'[\U0001F300-\U0001FAFF]', css))
 
@@ -137,7 +137,7 @@ def main():
         pg.wait_for_function("() => !!document.querySelector('#pstCard') && !!window.MalPopStamp", timeout=30000)
         pg.wait_for_timeout(500)
         check('[%s] HTTP 200' % kind, r.status == 200, r.status)
-        check('[%s] stamp.js version 1.1.0' % kind, pg.evaluate("() => window.MalPopStamp.version") == '1.1.0', pg.evaluate("() => window.MalPopStamp.version"))
+        check('[%s] stamp.js version 1.2.0' % kind, pg.evaluate("() => window.MalPopStamp.version") == '1.2.0', pg.evaluate("() => window.MalPopStamp.version"))
 
         btn = pg.evaluate("""() => { const b = document.querySelector('#pstShareBtn'); if (!b) return null;
           const r = b.getBoundingClientRect(); const c = document.querySelector('#pstCard').getBoundingClientRect();

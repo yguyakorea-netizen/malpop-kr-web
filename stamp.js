@@ -1,5 +1,5 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 말팝 여권 스탬프 (Daily Passport Stamp) · stamp.js v1.1.0 · 2026-12-31
+   말팝 MalPop — 말팝 여권 스탬프 (Daily Passport Stamp) · stamp.js v1.2.0 · 2026-12-31
    · 하루에 문장/오디오 1개 이상 재생하면(audio.play() 성공 · MalPopTTS.speak ·
      카드 듣기 버튼 클릭) 그날(YYYY-MM-DD, 기기 로컬 시간)의 미니멀 오렌지 여권 스탬프
      1개가 조용히 찍힌다. 로그인·서버 0원 (localStorage 하나).
@@ -22,6 +22,7 @@
          shareLabel: 'Share card',    // 조용한 버튼 문구 (kr: '티켓 저장')
          shareAria: '…', shareSaved: 'Saved',   // 버튼 접근성 이름 · 저장 직후 잠깐 보이는 문구
          shareCode: '',               // 공유 카드 하단 malpop.com/go/<code> — 비우면 호스트 첫 라벨(jp.malpop.com → jp) 자동 · 예: 'kr' · 'korean'
+         sealImage: '',               // 공유 카드 왁스 씰 메달리온 안 3D 말팝이 이미지 (같은 출처 경로) — 예: 'assets/malpop-3d-handglobe-kr-256.webp'
          shareSlogan: '1 min today · Quietly fluent.', shareBy: 'by ONVIA TRADING',
          locales: null                // 선택: { ja: { title: '…', … }, zh: {…} } — html[lang]에 맞춰 자동 적용
        };
@@ -44,7 +45,7 @@
 
   if (window.MalPopStamp && window.MalPopStamp.version) return;
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var USER = (window.MALPOP_STAMP_CFG && typeof window.MALPOP_STAMP_CFG === 'object') ? window.MALPOP_STAMP_CFG : {};
 
   var DEFAULTS = {
@@ -75,6 +76,7 @@
     shareAria: 'Save your passport ticket as an image',
     shareSaved: 'Saved',
     shareCode: '',
+    sealImage: '',
     shareSlogan: '1 min today \u00B7 Quietly fluent.',
     shareBy: 'by ONVIA TRADING',
     listenSelectors: '[data-speak], .speak-big, .pack-play, .say-btn, [data-stamp-listen]',
@@ -377,6 +379,7 @@
       new MutationObserver(function () {
         var next = mergeCfg();
         CFG = next;
+        ensureSealImage();
         if (built) render(false);
       }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     } catch (e) {}
@@ -387,7 +390,7 @@
      · 크림 종이 #FFF6EC + 깊은 차콜 + 오렌지 #FF5E1A 단 1색 · 느낌표·폭죽 0
      · 순수 HTML5 canvas · 외부 라이브러리 0 · 서버 0원 · 저장/공유 모두 기기 안에서 끝.
      · 상단 MALPOP · PASSPORT / NO. 0000(localStorage 누적 4자리) / 날짜 YYYY.MM.DD
-     · 중앙 오렌지 원형 여권 도장(MALPOP / 12·31 / KOREA) + 오늘 완료 문장
+     · 중앙 말팝 왁스 씰 도장(MALPOP / KOREA · 12·31 + 3D 말팝이 메달리온) + 오늘 완료 문장
      · 하단 미니멀 바코드 + 1 min today · Quietly fluent. + malpop.com/go/<shareCode> + by ONVIA TRADING
      ═════════════════════════════════════════════════════════════ */
   var CARD_W = 1080, CARD_H = 1920;
@@ -456,6 +459,132 @@
     if (sub && sub !== 'localhost' && sub !== '127' && sub !== 'www' && sub !== 'malpop' && /^[a-z0-9-]{2,12}$/.test(sub)) return sub;
     return 'kr';
   }
+  /* ── 왁스 씰 도장 (v1.2.0) — 크림 메달리온 안 3D 말팝이 + 아치 텍스트 ── */
+  var sealImg = null, sealImgSrc = '';
+  function ensureSealImage() {
+    var src = (CFG && CFG.sealImage) || '';
+    if (!src || sealImgSrc === src) return;
+    sealImgSrc = src;
+    sealImg = null;
+    try {
+      var im = new Image();
+      im.onload = function () { if (sealImgSrc === src) sealImg = im; };
+      im.onerror = function () { if (sealImgSrc === src) { sealImgSrc = ''; sealImg = null; } };
+      im.src = src;
+    } catch (e) {}
+  }
+  function waxEdge(ctx, R, scale) {
+    var N = 220, i, a, wob, r, x, y;
+    ctx.beginPath();
+    for (i = 0; i <= N; i++) {
+      a = i / N * Math.PI * 2;
+      wob = 1 + 0.014 * Math.sin(7 * a + 0.6) + 0.009 * Math.sin(11 * a + 2.1) + 0.006 * Math.sin(17 * a + 4.0);
+      r = R * scale * wob;
+      x = Math.cos(a) * r; y = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function arcText(ctx, text, radius, mid, tracking, dir) {
+    var chars = String(text == null ? '' : text).split(''), i;
+    var widths = [], total = 0;
+    for (i = 0; i < chars.length; i++) { widths[i] = ctx.measureText(chars[i]).width; total += widths[i] + tracking; }
+    if (chars.length) total -= tracking;
+    var ang = total / radius, step = dir > 0 ? 1 : -1;
+    var pos = mid - step * ang / 2;
+    for (i = 0; i < chars.length; i++) {
+      var ca = pos + step * (widths[i] / 2 + tracking / 2) / radius;
+      ctx.save();
+      ctx.translate(Math.cos(ca) * radius, Math.sin(ca) * radius);
+      ctx.rotate(ca + (dir > 0 ? Math.PI / 2 : -Math.PI / 2));
+      ctx.fillText(chars[i], 0, 0);
+      ctx.restore();
+      pos += step * (widths[i] + tracking) / radius;
+    }
+  }
+  function paintSeal(ctx, R, done, md, img) {
+    var mR = R * 0.48;
+    var topText = CFG.brand || 'MALPOP';
+    var botText = (CFG.sealBottom || 'KOREA') + ' \u00B7 ' + md;
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if (!done) {
+      waxEdge(ctx, R, 0.94);
+      ctx.setLineDash([16, 13]); ctx.strokeStyle = '#D8C7B4'; ctx.lineWidth = 5; ctx.stroke(); ctx.setLineDash([]);
+      waxEdge(ctx, R, 0.86);
+      ctx.setLineDash([3, 10]); ctx.strokeStyle = '#E4D6C5'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(0, 0, mR, 0, Math.PI * 2); ctx.fillStyle = 'rgba(216,199,180,0.26)'; ctx.fill();
+      if (img) {
+        ctx.save(); ctx.beginPath(); ctx.arc(0, 0, mR, 0, Math.PI * 2); ctx.clip();
+        ctx.globalAlpha = 0.24;
+        try { ctx.drawImage(img, -mR, -mR, mR * 2, mR * 2); } catch (e) {}
+        ctx.restore();
+      }
+      ctx.fillStyle = CC.faint;
+      ctx.font = '800 42px ' + F_SANS;
+      arcText(ctx, topText, R * 0.735, -Math.PI / 2, R * 0.06, 1);
+      ctx.font = '800 33px ' + F_SANS;
+      arcText(ctx, botText, R * 0.735, Math.PI / 2, R * 0.05, -1);
+      ctx.restore();
+      return;
+    }
+    /* 1. 왁스 방울 — 그림자 + 방사형 그라데이션 + 물결 가장자리 */
+    ctx.save();
+    ctx.shadowColor = 'rgba(110,38,10,0.30)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 12;
+    waxEdge(ctx, R, 0.985);
+    var g = ctx.createRadialGradient(-R * 0.34, -R * 0.42, R * 0.04, R * 0.06, R * 0.06, R * 1.04);
+    g.addColorStop(0, '#FF9A5C');
+    g.addColorStop(0.32, '#FA6B27');
+    g.addColorStop(0.70, '#E55117');
+    g.addColorStop(1, '#B83A0F');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.restore();
+
+    /* 2. 엠보싱 림 — 좌상단 하이라이트 · 우하단 음영 */
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.905, Math.PI * 1.06, Math.PI * 1.64); ctx.strokeStyle = 'rgba(255,216,184,0.58)'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.905, Math.PI * 0.10, Math.PI * 0.64); ctx.strokeStyle = 'rgba(112,34,6,0.38)'; ctx.stroke();
+
+    /* 3. 눌린 링 */
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.815, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(255,224,198,0.42)'; ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.80, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(120,38,8,0.32)'; ctx.stroke();
+
+    /* 4. 크림 메달리온 + 3D 말팝이 */
+    ctx.beginPath(); ctx.arc(0, 0, mR + 8, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,230,206,0.55)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, mR, 0, Math.PI * 2);
+    var mg = ctx.createRadialGradient(-mR * 0.3, -mR * 0.3, mR * 0.1, 0, 0, mR);
+    mg.addColorStop(0, '#FFF8EE'); mg.addColorStop(1, '#F6E4CC');
+    ctx.fillStyle = mg; ctx.fill();
+    var iR = mR - 11;
+    if (img) {
+      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, iR, 0, Math.PI * 2); ctx.clip();
+      try { ctx.drawImage(img, -iR, -iR, iR * 2, iR * 2); } catch (e) {}
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, iR, 0, Math.PI * 2); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(112,36,10,0.34)'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, mR, 0, Math.PI * 2); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(112,36,10,0.40)'; ctx.stroke();
+
+    /* 5. 아치 텍스트 — MALPOP / KOREA · 12·31 */
+    ctx.fillStyle = '#FFF3E6';
+    ctx.font = '800 42px ' + F_SANS;
+    arcText(ctx, topText, R * 0.735, -Math.PI / 2, R * 0.06, 1);
+    ctx.font = '800 33px ' + F_SANS;
+    arcText(ctx, botText, R * 0.735, Math.PI / 2, R * 0.05, -1);
+
+    /* 6. 좌우 다이아몬드 */
+    ctx.fillStyle = 'rgba(255,240,224,0.85)';
+    var dxx = R * 0.725, ds = 7, k;
+    for (k = -1; k <= 1; k += 2) {
+      ctx.save(); ctx.translate(k * dxx, 0); ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-ds / 2, -ds / 2, ds, ds);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
   function paintShareCard(ctx, s, t) {
     var p = t.split('-');
     var md = (+p[1]) + '\u00B7' + (+p[2]);
@@ -505,36 +634,12 @@
     ctx.strokeStyle = CC.hair; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(128, 320); ctx.lineTo(952, 320); ctx.stroke();
 
-    /* 4. 중앙 — 오렌지 원형 여권 도장 (MALPOP / 12·31 / KOREA) */
+    /* 4. 중앙 — 말팝 왁스 씰 도장 (MALPOP · KOREA · 12·31 + 3D 말팝이 메달리온) */
     var cx = CARD_W / 2, cy = 792, R = 252;
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(-8 * Math.PI / 180);
-    var ink = done ? CC.orangeD : CC.faint;
-    if (done) {
-      ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,94,26,0.05)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(0, 0, R - 8, 0, Math.PI * 2);
-      ctx.strokeStyle = CC.orange; ctx.lineWidth = 13; ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, 0, R - 31, 0, Math.PI * 2);
-      ctx.strokeStyle = CC.orangeD; ctx.lineWidth = 2.5; ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, 0, R - 45, 0, Math.PI * 2);
-      ctx.setLineDash([10, 9]); ctx.strokeStyle = CC.orangeD; ctx.lineWidth = 2.5; ctx.stroke(); ctx.setLineDash([]);
-    } else {
-      ctx.beginPath(); ctx.arc(0, 0, R - 8, 0, Math.PI * 2);
-      ctx.setLineDash([18, 14]); ctx.strokeStyle = '#D8C7B4'; ctx.lineWidth = 5; ctx.stroke(); ctx.setLineDash([]);
-      ctx.beginPath(); ctx.arc(0, 0, R - 31, 0, Math.PI * 2);
-      ctx.setLineDash([3, 10]); ctx.strokeStyle = '#E4D6C5'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.setLineDash([]);
-    }
-    ctx.fillStyle = ink;
-    ctx.font = '800 42px ' + F_SANS;
-    drawSpaced(ctx, CFG.brand || 'MALPOP', 0, -118, 15, 'center');
-    ctx.textAlign = 'center';
-    ctx.font = '700 122px ' + F_SERIF;
-    ctx.fillText(md, 0, 22);
-    ctx.textAlign = 'left';
-    ctx.font = '800 33px ' + F_SANS;
-    drawSpaced(ctx, CFG.sealBottom || 'KOREA', 0, 130, 12, 'center');
+    ctx.rotate(-6 * Math.PI / 180);
+    paintSeal(ctx, R, done, md, sealImg);
     ctx.restore();
 
     /* 5. 오늘 완료 문장 */
@@ -597,6 +702,7 @@
   }
 
   function renderShareCard(canvas) {
+    ensureSealImage();
     var c = canvas || document.createElement('canvas');
     c.width = CARD_W; c.height = CARD_H;
     var ctx = null;
@@ -687,6 +793,7 @@
 
   /* ── 초기화 ── */
   function init() {
+    ensureSealImage();
     if (!build()) return;
     hookMedia();
     hookTts();
