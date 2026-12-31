@@ -1,0 +1,89 @@
+/* ═════════════════════════════════════════════════════════════
+   MalPop kr — 👑 에르메스 대청소 1호 (LOCAL PREVIEW ONLY, 2026-12-31)
+   1) 상단 오늘의 3분 코스(#superQuestMount) + 말팝 여권 스탬프(#stampMount) → 한 줄 슬림 카드(#hxBar)
+      (원본 두 블록은 DOM·JS 호환 유지한 채 display:none — super-quest.js / stamp.js 무수정 · 에러 0)
+   2) 홈 모드 13개(배너) → 핵심 5개 + 더보기 ▾ (나머지 8개는 부드럽게 펼침)
+   3) 잔글씨 덜어내기 — 히어로 중복 스트릭 배지 · 체험 안내 잔글씨 · 배너 반복 안내 줄 제거
+   ═════════════════════════════════════════════════════════════ */
+:root{
+  --hx-o:#FF5E1A; --hx-o-d:#E85A19; --hx-ink-o:#B8431A; --hx-cream:#FFF9F3; --hx-line:#F3E3D2;
+  --hx-dot:#DCCDBB; --hx-muted:#6B6459;
+}
+
+/* ── 1. 원본 두 블록 숨김 (DOM·JS 그대로) ── */
+#superQuestMount, #stampMount { display: none !important; }
+
+/* ── 1. 슬림 에르메스 바 ── */
+.hx-bar{
+  display:flex; align-items:center; gap:9px;
+  margin:8px 0 0; padding:6px 7px 6px 14px;
+  min-height:56px; box-sizing:border-box; min-width:0;
+  background:linear-gradient(135deg,#FFF9F3 0%,#FFFFFF 70%);
+  border:1px solid var(--hx-line); border-radius:20px;
+  box-shadow:0 1px 2px rgba(21,36,63,.04),0 14px 30px -26px rgba(21,36,63,.35);
+  color:var(--ink); position:relative; z-index:1;
+}
+.hx-date{display:inline-flex; align-items:baseline; gap:4px; flex:none; white-space:nowrap}
+.hx-date b{font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums}
+.hx-date i{font-style:normal; font-size:10.5px; font-weight:800; letter-spacing:.02em; color:var(--hx-muted)}
+.hx-rule{flex:none; width:1px; height:16px; background:#EADAC6}
+.hx-streak{flex:none; display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:var(--hx-ink-o); white-space:nowrap; line-height:1}
+.hx-streak.zero{color:var(--hx-muted)}
+.hx-gap{flex:1 1 auto; min-width:0}
+.hx-dots{flex:none; display:inline-flex; align-items:center; gap:4px}
+.hx-dot{display:block; width:8px; height:8px; border-radius:50%; box-sizing:border-box;
+  border:1.4px solid var(--hx-dot); background:transparent; transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.hx-dot.is-on{background:var(--hx-o-d); border-color:var(--hx-o-d); transform:scale(1.12)}
+.hx-count{flex:none; font-size:10.5px; font-weight:800; color:var(--hx-muted); letter-spacing:.02em; font-variant-numeric:tabular-nums; white-space:nowrap; min-width:22px; text-align:right}
+.hx-seal{flex:none; width:44px; height:44px; border-radius:50%; position:relative; display:grid; place-items:center;
+  border:1.5px dashed var(--hx-dot); background:var(--hx-cream); padding:0; cursor:pointer;
+  transition:border-color .3s ease,background .3s ease,box-shadow .3s ease,transform .3s ease}
+.hx-seal img{width:28px; height:28px; border-radius:50%; object-fit:cover; display:block;
+  filter:grayscale(.55) opacity(.6); transition:filter .3s ease,opacity .3s ease}
+.hx-seal::after{content:""; position:absolute; inset:4px; border-radius:50%; border:1px dashed #E4D6C5; pointer-events:none; transition:border-color .3s ease,opacity .3s ease}
+.hx-bar.is-done .hx-seal{border:1.5px solid var(--hx-o-d); background:radial-gradient(circle at 35% 30%,#FFE7D6 0%,#FFF4E8 72%);
+  transform:rotate(-7deg); box-shadow:0 8px 16px -12px rgba(232,90,25,.55)}
+.hx-bar.is-done .hx-seal::after{border-color:var(--hx-o); opacity:.65}
+.hx-bar.is-done .hx-seal img{filter:none; opacity:1}
+.hx-seal.is-fresh{animation:hxStampIn .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hxStampIn{0%{opacity:0;transform:rotate(-2deg) scale(1.32)}55%{opacity:1}100%{opacity:1;transform:rotate(-7deg) scale(1)}}
+.hx-seal:focus-visible{outline:2px solid var(--hx-o-d); outline-offset:2px}
+.hx-seal:active{transform:scale(.96)}
+@media (max-width:359px){ .hx-bar{padding:6px 6px 6px 11px; gap:7px} .hx-date b{font-size:15px} }
+
+/* ── 1·3. 상단 높이 극소화 ── */
+.hero{padding:10px 14px; gap:12px}
+.avatar-big{width:64px; height:64px; padding:3px}
+.hero .streak{display:none}
+.hero h1{font-size:20px}
+.hero p{margin-top:3px; font-size:12px}
+.meter{margin-top:8px; padding:10px 14px}
+.meter small{display:none}
+
+/* 핵심 모드 5개: 한 줄 슬림 배너 */
+.hx-slim .qb-txt small{display:none}
+.hx-slim .qb-ico{width:30px; height:30px; border-radius:10px; font-size:16px}
+.hx-slim .qb-txt b{font-size:13.5px}
+.hx-slim.quiz-banner, .hx-slim .quiz-banner{padding:6px 12px 6px 8px; border-radius:16px; margin-top:8px}
+.hx-slim .quiz-banner .qb-txt b{font-size:13.5px}
+.hx-slim .quiz-banner .qb-ico{width:30px; height:30px; border-radius:10px; font-size:16px}
+
+/* ── 2. 홈 모드 13 → 핵심 5 + 더보기 8 ── */
+.hx-more{display:grid; grid-template-rows:0fr; transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1); min-width:0}
+.hx-more > .hx-more-in{overflow:hidden; min-height:0; display:flex; flex-direction:column; min-width:0}
+.hx-more.is-open{grid-template-rows:1fr}
+.hx-more > .hx-more-in > *:first-child{margin-top:8px}
+.hx-more-btn{display:flex; align-items:center; justify-content:center; gap:6px;
+  width:100%; min-height:36px; margin:6px 0 0; padding:6px 10px; border-radius:999px;
+  color:var(--hx-muted); font-size:11.5px; font-weight:800; letter-spacing:.06em;
+  background:transparent; cursor:pointer; transition:color .2s ease,background .2s ease}
+.hx-more-btn:hover,.hx-more-btn:focus-visible{color:var(--ink); background:rgba(255,255,255,.6); outline:none}
+.hx-more-btn .hx-more-c{display:inline-block; font-size:10px; transition:transform .24s ease}
+.hx-more-btn.is-open .hx-more-c{transform:rotate(180deg)}
+.hx-more-btn .hx-more-n{min-width:16px; padding:1px 6px; border-radius:999px; background:#F0E7D6; color:var(--ink-2);
+  font-size:10px; font-weight:800; letter-spacing:0; line-height:1.35}
+
+@media (prefers-reduced-motion:reduce){
+  .hx-seal.is-fresh{animation:none}
+  .hx-more{transition:none}
+}
