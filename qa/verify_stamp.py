@@ -126,7 +126,7 @@ def main():
         pg.wait_for_function("() => !!document.querySelector('#pstCard') && !!window.MalPopStamp", timeout=20000)
         pg.wait_for_timeout(500)
         check('[%s] HTTP 200' % kind, r.status == 200, r.status)
-        check('[%s] stamp module loaded (window.MalPopStamp v1.0.0)' % kind, pg.evaluate("() => window.MalPopStamp.version") == '1.0.0', pg.evaluate("() => window.MalPopStamp.version"))
+        check('[%s] stamp module loaded (window.MalPopStamp v1.1.0)' % kind, pg.evaluate("() => window.MalPopStamp.version") == '1.1.0', pg.evaluate("() => window.MalPopStamp.version"))
         check('[%s] css wired with cache buster' % kind,
               pg.evaluate("() => Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(l => /stamp\\.css\\?v=/.test(l.getAttribute('href')||''))"),
               pg.evaluate("() => Array.from(document.querySelectorAll('link[rel=stylesheet]')).map(l => l.getAttribute('href'))"))
@@ -286,7 +286,7 @@ def main():
         s = card_state(pg)
         check('[%s] 360×800 no horizontal overflow' % kind, s['sw'] <= 360, (s['sw'], s['iw']))
         check('[%s] 360×800 card fits (no clip/overflow)' % kind,
-              s['cardW'] <= s['cardCW'] and s['rect']['r'] <= 360 and s['rect']['l'] >= 0 and s['rect']['h'] <= 150,
+              s['cardW'] <= s['cardCW'] and s['rect']['r'] <= 360 and s['rect']['l'] >= 0 and s['rect']['h'] <= 190,
               (s['cardW'], s['cardCW'], s['rect']))
         # text truncation check: week dots inside card
         clip = pg.evaluate("""() => {

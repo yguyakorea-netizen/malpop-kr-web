@@ -1,7 +1,8 @@
 /* ═════════════════════════════════════════════════════════════
-   MalPop — 말팝 여권 스탬프 (Daily Passport Stamp) · stamp.css v1.0.0 · 2026-12-31
+   MalPop — 말팝 여권 스탬프 (Daily Passport Stamp) · stamp.css v1.1.0 · 2026-12-31
    콰이어트 럭셔리: 크림 #FFF6EC + 오렌지 #FF5E1A 계열 한 색만. 느낌표·폭죽·압박 0.
    12개국 공용 모듈 — 문구는 window.MALPOP_STAMP_CFG, 색은 아래 변수로만 바꾼다.
+   v1.1.0: 조용한 공유 버튼 1개(.pst-share — 티켓 저장 / Share card) 추가.
    ═════════════════════════════════════════════════════════════ */
 #stampMount{display:block;min-width:0}
 /* 사이트 여백(.home 패딩 밖)에 카드를 끼워 넣을 때: 다른 카드들과 같은 좌우 여백 */
@@ -59,6 +60,16 @@
 .pst-drop{margin:9px 0 0;padding-top:9px;border-top:1px solid var(--pst-line);display:flex;align-items:center;gap:6px;
   font-size:11px;font-weight:700;color:var(--pst-muted);line-height:1.35}
 .pst-drop::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--pst-o)}
+/* 조용한 공유 버튼 1개 — 티켓 저장 / Share card (크림 + 오렌지 1색 · 느낌표 0) */
+.pst-foot{display:flex;align-items:center;justify-content:flex-end;margin-top:9px}
+.pst-share{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:7px 14px;border-radius:999px;
+  background:#FFF8F1;border:1px solid var(--pst-soft-line);color:var(--pst-ink-o);
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;line-height:1;white-space:nowrap;cursor:pointer;
+  transition:border-color .2s ease,background .2s ease,transform .12s ease}
+.pst-share::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--pst-o)}
+.pst-share:hover,.pst-share:focus-visible{border-color:var(--pst-o);background:#FFF2E7;outline:none}
+.pst-share:active{transform:translateY(1px)}
+.pst-share:disabled{opacity:.55;cursor:default}
 @keyframes pst-stamp-in{
   0%{opacity:0;transform:rotate(-2deg) scale(1.32)}
   55%{opacity:1}
@@ -72,6 +83,7 @@
   .pst-status{grid-column:1;grid-row:1;align-self:end}
   .pst-hint{grid-column:1;grid-row:2;align-self:start}
   .pst-week{grid-column:2;grid-row:1 / span 2;margin-top:0;width:240px;max-width:240px}
+  .pst-foot{margin-top:11px}
 }
 @media (max-width:365px){
   .pst-card{padding:11px 12px}
