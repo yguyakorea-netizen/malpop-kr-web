@@ -686,6 +686,21 @@ body.phon-off .pat-phon{display:none !important}
   .gs-item{grid-template-columns:1fr auto;align-items:center}
   .gs-go{flex:0 0 auto}
 }
+
+/* ───────── 2026-12-31 mobile UX polish — chip bar swipe fade (screens · patterns · vocab) ───────── */
+@media (max-width: 899px) {
+  #ctabs, #tutorTabs, #moodTabs,
+  .vocab-view.flash-mode #vocabLangTabs, .vocab-view.flash-mode #vocabCatTabs {
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-inline: 14px;
+    padding-right: 38px;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), rgba(0,0,0,0) 100%);
+  }
+  #ctabs > *, #tutorTabs > *, #moodTabs > *,
+  .vocab-view.flash-mode #vocabLangTabs > *, .vocab-view.flash-mode #vocabCatTabs > * { scroll-snap-align: start; }
+}
 </style>
 <link rel="stylesheet" href="quiz.css">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
