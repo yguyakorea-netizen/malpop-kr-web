@@ -6,7 +6,7 @@
    · 비Pro: 3문장 맛보기 재생 후 openPaywall('handsfree') 유도 / Pro: 무제한 연속 반복
    · 하단 미니 플로팅 플레이어 바(#hfBar, 오버플로 0):
        ◀ 이전 · ▶/⏸ 재생·일시정지 · 다음 ▶ · 속도(1.0x/0.8x) · 현재 문장 · ✕ 닫기 · ⚙ 목록(언어·탭 선택)
-   · 듣기 목록: 🔥 상황 13,790(10개 언어 × 1,379 + 💘 플러팅 1,000) · 🎯 핵심 패턴 3,000(예문 6,000) · 📚 단어장 5,000(10개 언어 × 500 · 25주제, v1.1)
+   · 듣기 목록: 🔥 상황 14,000(10개 언어 × 1,400 + 💘 플러팅 1,000) · 🎯 핵심 패턴 3,000(예문 6,000) · 📚 단어장 5,000(10개 언어 × 500 · 25주제, v1.1)
    · 유지비 0원 — Web Speech API / Capacitor 네이티브 TTS(MalPopTTS 브리지) 그대로 사용
    · 저장: localStorage.malpop_kr_handsfree_v1 {lang, mode, sit, cat, rate}
    · 공개 API: window.__malpopHandsfree {open, openVocab, close, toggle, pause, resume, next, prev, setRate, openSheet, closeSheet, refresh, getState}

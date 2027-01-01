@@ -1,9 +1,9 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 💼 직장·비즈니스 팩 140 · business-pack-ui.js (v1.0 · 2026-12-27)
-   · 데이터: business-pack-data.js (window.MALPOP_BUSINESS_PACK) — en 30 + ja 20 + zh 20 + 7개 언어×10 = 140
+   말팝 MalPop — 💼 직장·비즈니스 팩 200 · business-pack-ui.js (v1.2 · 2027-01-02)
+   · 데이터: business-pack-data.js (window.MALPOP_BUSINESS_PACK) — en 30 + ja 20 + zh 20 + es·th·de·pt 각 19 + vi·fr·id 각 18 = 200
    · 화면: index.html 의 #businessPackMount 안에 #viewBusinessPack(드로어)를 그리고, 홈에 배너를 끼운다
    · 10개 언어 칩 + 분류 칩(전체 / ✉️ 이메일 / 🎥 화상회의 / ☕ 스몰토크 / 🙅 정중한 거절·협상)
-   · 맛보기 = 언어별 첫 2개(총 20개) · 나머지 120개는 Pro 잠금 → 탭하면 기존 페이월(openPaywall('business'))
+   · 맛보기 = 언어별 첫 2개(총 20개) · 나머지 180개는 Pro 잠금 → 탭하면 기존 페이월(openPaywall('business'))
    · 맛보기 카드의 🔊 = 원어 문장(text)을 MalPopTTS 로 듣기
    · 다른 화면이 열리면 MutationObserver로 자동으로 닫힌다 (다른 파일 수정 없이 동작)
    · 로드 순서: index.html(인라인) → tts.js → data-*.js → … → mistakes-ui.js → business-pack-data.js → 이 파일
@@ -126,10 +126,10 @@
       app.appendChild(host);
     }
     host.innerHTML =
-      '<section id="viewBusinessPack" class="pack culture-view bp-view" hidden aria-label="직장·비즈니스 팩 140">' +
+      '<section id="viewBusinessPack" class="pack culture-view bp-view" hidden aria-label="직장·비즈니스 팩 200">' +
         '<header class="pack-top">' +
           '<button type="button" class="icon-btn" id="bpBackBtn" aria-label="뒤로">←</button>' +
-          '<div class="chat-title"><b>💼 직장·비즈니스 팩 140</b><span id="bpSubtitle">10개 언어 · 이메일·화상회의·스몰토크·거절</span></div>' +
+          '<div class="chat-title"><b>💼 직장·비즈니스 팩 200</b><span id="bpSubtitle">10개 언어 · 이메일·화상회의·스몰토크·거절</span></div>' +
           '<span class="free-chip" id="bpChip">맛보기 20개</span>' +
         '</header>' +
         '<div class="ctabs" id="bpLangTabs" role="tablist" aria-label="언어 선택"></div>' +
@@ -148,11 +148,11 @@
     btn.type = 'button';
     btn.className = 'quiz-banner bp-banner';
     btn.id = 'businessPackBanner';
-    btn.setAttribute('aria-label', '직장·비즈니스 팩 140 열기');
+    btn.setAttribute('aria-label', '직장·비즈니스 팩 200 열기');
     btn.innerHTML =
       '<span class="qb-ico" aria-hidden="true">💼</span>' +
       '<span class="qb-txt">' +
-        '<b>직장·비즈니스 팩 140 <span class="qb-badge">10개 언어</span></b>' +
+        '<b>직장·비즈니스 팩 200 <span class="qb-badge">10개 언어</span></b>' +
         '<small>이메일·화상회의·스몰토크·정중한 거절 · 20개 맛보기 · 🔊 듣기</small>' +
       '</span>' +
       '<span class="qb-go" aria-hidden="true">›</span>';
@@ -314,12 +314,12 @@
       '<div class="pack-intro-top">' +
         '<span class="pack-intro-ico pat-intro-ico bp-intro-ico">💼</span>' +
         '<div class="pack-intro-txt">' +
-          '<b>직장·비즈니스 팩 140 — 이메일·화상회의·스몰토크·정중한 거절</b>' +
-          '<span class="tutor-tag">🇺🇸 영어 30 · 🇯🇵🇨🇳 각 20 · 나머지 7개 언어 각 10 = 140개</span>' +
+          '<b>직장·비즈니스 팩 200 — 이메일·화상회의·스몰토크·정중한 거절</b>' +
+          '<span class="tutor-tag">🇺🇸 영어 30 · 🇯🇵🇨🇳 각 20 · es·th·de·pt 각 19 · vi·fr·id 각 18 = 200개</span>' +
         '</div>' +
         '<span class="pack-intro-cnt" id="bpCnt">' + count(list.length) + '개</span>' +
       '</div>' +
-      '<p class="pack-intro-desc">각 언어 첫 2개(총 20개)는 맛보기 체험 · 나머지 120개는 Pro. 맛보기 카드의 🔊를 누르면 원어 문장을 들어요.</p>';
+      '<p class="pack-intro-desc">각 언어 첫 2개(총 20개)는 맛보기 체험 · 나머지 180개는 Pro. 맛보기 카드의 🔊를 누르면 원어 문장을 들어요.</p>';
 
     var frag = document.createDocumentFragment();
     frag.appendChild(intro);
@@ -336,8 +336,8 @@
     cta.className = 'pack-cta';
     cta.innerHTML =
       '<img class="cta-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="52" height="52">' +
-      '<h3>직장·비즈니스 팩 140, 전부 열어볼까요?</h3>' +
-      '<p>영어 30 · 일본어·중국어 각 20 · 7개 언어 각 10 = 140개 (20개 맛보기 / 120개 Pro)<br>이메일·화상회의·스몰토크·정중한 거절 + 한글 발음·팁·🔊 듣기</p>' +
+      '<h3>직장·비즈니스 팩 200, 전부 열어볼까요?</h3>' +
+      '<p>영어 30 · 일본어·중국어 각 20 · es·th·de·pt 각 19 · vi·fr·id 각 18 = 200개 (20개 맛보기 / 180개 Pro)<br>이메일·화상회의·스몰토크·정중한 거절 + 한글 발음·팁·🔊 듣기</p>' +
       '<button type="button" id="bpCtaBtn">Pro 월 ₩9,900으로 열기</button>';
     frag.appendChild(cta);
 

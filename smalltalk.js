@@ -1,5 +1,5 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 🔥 해외 스몰톡·상황멘트 팩 (13,000개) · v2.3
+   말팝 MalPop — 🔥 해외 스몰톡·상황멘트 팩 (14,000개) · v3.2
    10개 언어 × 13개 상황 = 13,000문장 (10개 언어 각 1,300 = 13상황 × 100 · 설렘 멘트 100 포함)
    · 데이터: data-{en,zh,ja,es,vi,th,fr,de,id,pt}.js (window.MALPOP_DATA) — 이 파일보다 먼저 로드
    · 확장 7개 언어(es·vi·th·fr·de·id·pt)는 상황: 인사 / 카페 / 음식 / 쇼핑 / 길 찾기 / 여행 / 감정 표현 / 설렘 멘트(100) / 고백·사과 / 긴급 상황
@@ -16,6 +16,7 @@
    · v1.9: 확장 7개 언어(es·vi·th·fr·de·id·pt) 190 → 1,000문장 → 10개 언어 각 1,000 = 10,000문장 · 💘 플러팅 1,000개 그대로
    · v2.3(2026-12-27): 숙박 · 전화 · 관광·촬영 3개 단독 상황 추가 (+300/언어) → 10개 언어 각 1,300 = 13,000문장
    · v3.0(2026-12-28): 💬 실전 끝판왕 회화 추가팩 +790 (data-situations-ext790.js 지연 로드) → 10개 언어 각 1,379 = 13,790문장
+   · v3.2(2027-01-02): 💬 실전 끝판왕 회화 추가팩 790 → 1,000 (+210 = 10개 언어 × 21 · v2.0 데이터) → 10개 언어 각 1,400 = 14,000문장
      · 신규 8상황: 🛒 직구·환불 · 🤖 AI·업무 · 📱 SNS·댓글 · 🚗 운전·렌트카 · 🐾 반려·육아 · 🏠 집·부동산 · 🎫 팝업·공연 · 🚨 응급·분실
      · 기존 13,000문장은 한 줄도 바꾸지 않고 뒤에 붙이기만 한다 (중복 0 · free 플래그 없음 = Pro 라인)
    ═════════════════════════════════════════════════════════════ */
@@ -44,7 +45,7 @@ const PACK_SITUATIONS = [
   { name: '고백·사과', emoji: '🤗', cls: 'm1' },
   { name: '긴급 상황', emoji: '🚨', cls: 'm2' },
   { name: '다정·화해', emoji: '🤗', cls: 'm2' },
-  /* ── v3.0 신규 8상황 (data-situations-ext790.js · +790) ── */
+  /* ── v3.0 신규 8상황 (data-situations-ext790.js · v3.0 +790 → v3.2 +1,000) ── */
   { name: '직구·환불', emoji: '🛒', cls: 'm3' },
   { name: 'AI·업무', emoji: '🤖', cls: 'm2' },
   { name: 'SNS·댓글', emoji: '📱', cls: 'm4' },
@@ -184,11 +185,11 @@ function startPackRepeat(c, line, btn, card) {
   try { packRec.start(); } catch (e) { stopPackRec(); }
 }
 
-/* ───────── 💬 실전 끝판왕 회화 추가팩 +790 (data-situations-ext790.js · 지연 로드) ─────────
-   기존 13,000 상황(10개 언어 × 1,300)은 그대로 두고, 최신 초실전 8카테고리 790문장을 lines 뒤에 붙인다.
+/* ───────── 💬 실전 끝판왕 회화 추가팩 +1,000 (data-situations-ext790.js · 지연 로드) ─────────
+   기존 13,000 상황(10개 언어 × 1,300)은 그대로 두고, 최신 초실전 8카테고리 1,000문장을 lines 뒤에 붙인다.
    첫 상황 화면 열기(openPack) 또는 통합 검색 첫 열기(global-search.js) 때 한 번만 불러온다. */
-const SIT_EXT_SRC = 'data-situations-ext790.js?v=1.0.0';
-const SIT_EXT_COUNT = 790;
+const SIT_EXT_SRC = 'data-situations-ext790.js?v=2.0.0';
+const SIT_EXT_COUNT = 1000;
 const SIT_EXT_TAGS = ['직구·환불', 'AI·업무', 'SNS·댓글', '운전·렌트카', '반려·육아', '집·부동산', '팝업·공연', '응급·분실'];
 let sitExtState = 'idle';   // idle | loading | ready | error
 let sitExtApplied = false;
@@ -253,7 +254,7 @@ function fmtCount(n) { return Number(n).toLocaleString('ko-KR'); }
 
 function refreshPackLabels() {
   const t = packTotals();
-  /* 아직 지연 로드 전이라도 홈·헤더 숫자는 최종 합계(13,790)로 일관되게 보여 준다 */
+  /* 아직 지연 로드 전이라도 홈·헤더 숫자는 최종 합계(14,000)로 일관되게 보여 준다 */
   const shown = t.lines + (sitExtState === 'ready' ? 0 : SIT_EXT_COUNT);
   const perLang = Math.round(shown / Math.max(1, t.langs));
   const tagCount = (function () {
@@ -523,7 +524,7 @@ function renderPack() {
         ? fmtCount(c.lines.length) + '개 중 ' + freeCount + '개 맛보기'
         : SITUATION_EMOJI[packSituation] + ' ' + escHtml(packSituation) + ' ' + fmtCount(packFiltered.length) + '개') + '</span>' +
     '</div>' +
-    '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(String(c.intro || '').replace('13가지 상황 × 100문장 = 1,300개', '21가지 상황 · 1,379개').replace('13가지 상황별', '21가지 상황별').replace('1,300개', '1,379개')) + '</p>';
+    '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(String(c.intro || '').replace('13가지 상황 × 100문장 = 1,300개', '21가지 상황 · 1,400개').replace('13가지 상황별', '21가지 상황별').replace('1,300개', '1,400개')) + '</p>';
   sc.appendChild(intro);
 
   const t = packTotals();

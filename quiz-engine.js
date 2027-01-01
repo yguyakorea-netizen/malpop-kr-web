@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   MalPop — 🎮 오늘의 1분 퀴즈 모듈 (quiz-engine.js) · v1.0.0
+   MalPop — 🎮 오늘의 1분 퀴즈 모듈 (quiz-engine.js) · v1.1.0
    말팝(MalPop, 한국인용) + MalPop Korean (외국인용 Dialect & Slang 퀴즈) 공용 엔진.
 
    · 5-question daily round (날짜 시드 → 모두에게 같은 문제)
@@ -8,6 +8,7 @@
        + CustomEvent  malpop:quiz-complete · malpop:quiz-need-pro · malpop:quiz-pro-retry
    · TTS: window.MalPopTTS.speak({text,lang,rate}) 우선 → Web Speech API 폴백
    · 외부 의존성 0. 데이터: quiz-data.json (fetch) 또는 window.MALPOP_QUIZ_DATA / options.data
+   · 데이터 규모(2027-01-02 v1.1): ko.questions 100문제(7개 언어 en·zh·ja·es·vi·th·fr × 10 + 보강 30 · dailyCount 5) + global.questions 120문제(외국인용 한국어 퀴즈)
    · 날짜 시드 셔플(fnv1a + mulberry32)은 push/send_daily_phrase.py 와 같은 알고리즘.
 
    사용:
@@ -21,7 +22,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var WEEKDAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
   var OPT_KEYS = ['A', 'B', 'C', 'D'];
   var LANG_TAG = {
