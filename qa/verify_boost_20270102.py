@@ -163,7 +163,7 @@ def main():
     check('static.index.cachebust', VER in idx and 'smalltalk.js?v=3.2' in idx and 'business-pack-data.js?v=2.0.0' in idx
           and 'business-pack-ui.js?v=1.2.0' in idx and 'global-search.js?v=1.5.0' in idx and 'quiz-engine.js?v=1.1.0' in idx
           and 'quiz-data.json?v=20270102' in idx)
-    check('static.index.strings', all(s in idx for s in ('비즈니스 팩 200', '100문제', '14,000', '24,270', '비즈니스 200'))
+    check('static.index.strings', all(s in idx for s in ('비즈니스 팩 200', '100문제', '100문제 중 오늘의 5문제, 1분이면 끝', '14,000', '24,270', '비즈니스 200'))
           and not any(s in idx for s in ('13,790', '24,000', '70문제', '비즈니스 140', '1,379', '13790')))
     check('static.index.no_무료', '무료' not in idx)
     check('static.onvia', 'ONVIA Co., Ltd.' in idx and 'TRADING' not in idx)
