@@ -14,7 +14,7 @@
        상황멘트 PRO 12,970 + 추가팩 1,000 · 패턴 예문 6,000
      legacy local MP3 612 sha256 identical · privacy.html/hermes.css/hermes.js · vipPass · 무료 0 · no MP3 added to the repo
   B. Backblaze B2 via S3 ListObjectsV2 (Class C only): prefix kr/audio/b2/ vocab objects = exactly 31,531 · sizes match ·
-     341,570,448 B (335,748,528 + 5,610,288) · foreign tab-kr-*.mp3 (another task) separated (skip with --skip-b2)
+     341,358,816 B (335,748,528 + 5,610,288; prefix 전체 + tab-kr 20 = 341,570,448) · foreign tab-kr-*.mp3 (another task) separated (skip with --skip-b2)
   C. Playwright LOCAL (B2 audio bytes served from work out/ via route fulfil — zero B2 downloads):
      guest locked · VIP: wave-24 anchor b2 · wave-25: vocab en voc-en-476 «letter» word→ex «He wrote a long letter to her.» ·
      zh voc-zh-480 「联系方式」 word→ex «当您到达时请与我联系。» · fr voc-fr-489 «exprès» · pt voc-pt-494 «até agora» ·
@@ -96,7 +96,7 @@ C4 = json.load(open(os.path.join(WORK4, 'clips.json'), encoding='utf-8'))['clips
 C3 = json.load(open(os.path.join(WORK3, 'clips.json'), encoding='utf-8'))['clips']       # wave 3 · 2,000
 C2 = json.load(open(os.path.join(WORK2, 'clips.json'), encoding='utf-8'))['clips']       # wave 2 · 1,000
 C1 = json.load(open(os.path.join(WORK1, 'clips.json'), encoding='utf-8'))['clips']       # wave 1 · 500
-B2_TOTAL_BYTES = 341570448
+B2_TOTAL_BYTES = 341358816
 HOOK = """
 (() => {
   window.__audioPlayCalls = [];
