@@ -23,7 +23,7 @@
          shareAria: '…', shareSaved: 'Saved',   // 버튼 접근성 이름 · 저장 직후 잠깐 보이는 문구
          shareCode: '',               // 공유 카드 하단 malpop.com/go/<code> — 비우면 호스트 첫 라벨(jp.malpop.com → jp) 자동 · 예: 'kr' · 'korean'
          sealImage: '',               // 공유 카드 왁스 씰 메달리온 안 3D 말팝이 이미지 (같은 출처 경로) — 예: 'assets/malpop-3d-handglobe-kr-256.webp'
-         shareSlogan: '1 min today · Quietly fluent.', shareBy: 'by ONVIA TRADING',
+         shareSlogan: '1 min today · Quietly fluent.', shareBy: 'by ONVIA',
          locales: null                // 선택: { ja: { title: '…', … }, zh: {…} } — html[lang]에 맞춰 자동 적용
        };
    · 확장 hook:
@@ -78,7 +78,7 @@
     shareCode: '',
     sealImage: '',
     shareSlogan: '1 min today \u00B7 Quietly fluent.',
-    shareBy: 'by ONVIA TRADING',
+    shareBy: 'by ONVIA',
     listenSelectors: '[data-speak], .speak-big, .pack-play, .say-btn, [data-stamp-listen]',
     locales: null
   };
@@ -391,7 +391,7 @@
      · 순수 HTML5 canvas · 외부 라이브러리 0 · 서버 0원 · 저장/공유 모두 기기 안에서 끝.
      · 상단 MALPOP · PASSPORT / NO. 0000(localStorage 누적 4자리) / 날짜 YYYY.MM.DD
      · 중앙 말팝 왁스 씰 도장(MALPOP / KOREA · 12·31 + 3D 말팝이 메달리온) + 오늘 완료 문장
-     · 하단 미니멀 바코드 + 1 min today · Quietly fluent. + malpop.com/go/<shareCode> + by ONVIA TRADING
+     · 하단 미니멀 바코드 + 1 min today · Quietly fluent. + malpop.com/go/<shareCode> + by ONVIA
      ═════════════════════════════════════════════════════════════ */
   var CARD_W = 1080, CARD_H = 1920;
   var CC = {

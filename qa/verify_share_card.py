@@ -113,7 +113,7 @@ def main():
           "VERSION = '1.2.0'" in js and 'CARD_W = 1080, CARD_H = 1920' in js and len(re.findall(r'https?://', js)) == 0,
           len(re.findall(r'https?://', js)))
     check('[%s] index.html: stamp.css/js ?v=20261231c + CFG shareCode=%s + sealImage' % (kind, tx['code']),
-          'stamp.css?v=20261231c' in html and 'stamp.js?v=20261231c' in html and ("shareCode: '%s'" % tx['code']) in html and 'sealImage:' in html)
+          'stamp.css?v=20261231c' in html and 'stamp.js?v=20270101onvia1' in html and ("shareCode: '%s'" % tx['code']) in html and 'sealImage:' in html)
     check('[%s] stamp.css has quiet .pst-share (cream + orange) and no !/emoji' % kind,
           '.pst-share' in css and '.pst-foot' in css and not re.search(r'[\U0001F300-\U0001FAFF]', css))
 
@@ -244,8 +244,8 @@ def main():
         check('[%s] weekly drop hook still intact (hidden by default · renders when data arrives)' % kind, drop_ok)
         check('[%s] 390 no horizontal overflow' % kind, pg.evaluate("() => document.documentElement.scrollWidth") <= 390,
               pg.evaluate("() => [document.documentElement.scrollWidth, window.innerWidth]"))
-        check('[%s] privacy link + ONVIA TRADING footer intact' % kind,
-              pg.evaluate("() => !!document.querySelector('a[href=\"privacy.html\"]') && (document.body.textContent.indexOf('ONVIA TRADING') >= 0)"))
+        check('[%s] privacy link + ONVIA Co., Ltd. footer intact' % kind,
+              pg.evaluate("() => !!document.querySelector('a[href=\"privacy.html\"]') && (document.body.textContent.indexOf('ONVIA Co., Ltd.') >= 0)"))
         ads = open(os.path.join(REPO_DIR, 'app-ads.txt')).read()
         check('[%s] app-ads.txt (pub-3216660362012473) · privacy.html intact' % kind,
               'pub-3216660362012473' in ads and os.path.exists(os.path.join(REPO_DIR, 'privacy.html')))

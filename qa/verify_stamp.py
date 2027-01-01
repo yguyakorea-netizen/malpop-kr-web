@@ -213,8 +213,8 @@ def main():
             check('[%s] header/hero/quest/quiz/vocab/nav intact' % kind,
                   intact['brand'] and intact['pro'] and intact['quest'] and intact['quiz'] and intact['vocab'] and intact['nav'] == 5 and intact['hasH1'],
                   {k: intact[k] for k in ('brand','pro','quest','quiz','vocab','nav','hasH1')})
-            check('[%s] privacy link + ONVIA TRADING footer intact' % kind,
-                  intact['privacy'] and 'ONVIA TRADING' in intact['footer'], intact['footer'][:80])
+            check('[%s] privacy link + ONVIA Co., Ltd. footer intact' % kind,
+                  intact['privacy'] and 'ONVIA Co., Ltd.' in intact['footer'], intact['footer'][:80])
             check('[%s] MalPopTTS + super-quest intact' % kind, intact['tts'] and intact['questState'], (intact['tts'], intact['questState']))
         else:
             intact = pg.evaluate("""() => ({
@@ -236,8 +236,8 @@ def main():
                   {k: intact[k] for k in ('brand','pro','quest','quiz','vocab','kit','langBtns')})
             check('[%s] 17 tabs · tab-polish spans intact (tab-polish.js)' % kind,
                   intact['tabs'] == 17 and intact['polished'] >= 16, (intact['tabs'], intact['polished']))
-            check('[%s] privacy link + ONVIA TRADING footer intact' % kind,
-                  intact['privacy'] and 'ONVIA TRADING' in intact['footer'], intact['footer'][:80])
+            check('[%s] privacy link + ONVIA Co., Ltd. footer intact' % kind,
+                  intact['privacy'] and 'ONVIA Co., Ltd.' in intact['footer'], intact['footer'][:80])
         check('[%s] app-ads.txt present (ONVIA TRADING) & privacy.html reachable' % kind,
               os.path.exists(os.path.join(repo, 'app-ads.txt')) and 'ONVIA TRADING' in open(os.path.join(repo, 'app-ads.txt')).read().upper().replace('  ', ' ')
               or ('pub-3216660362012473' in open(os.path.join(repo, 'app-ads.txt')).read()),
