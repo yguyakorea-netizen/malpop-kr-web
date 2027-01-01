@@ -70,16 +70,36 @@ img{max-width:100%}
 .pro-pill{display:inline-flex;align-items:center;gap:5px;background:var(--ink);color:#FFF4E8;font-weight:700;font-size:12.5px;padding:8px 12px;border-radius:999px;white-space:nowrap}
 .pro-pill i{font-style:normal;color:#FFB4A5}
 
-.hero{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:14px 16px 14px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero{display:flex;flex-direction:column;align-items:stretch;gap:0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:14px 16px 14px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#FFE8E0 0%,rgba(255,232,224,0) 70%)}
+.hero-head{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
 .avatar-big{width:92px;height:92px;border-radius:50%;flex:none;padding:4px;background:linear-gradient(140deg,var(--coral) 0%,#FFB199 100%);position:relative;z-index:1}
 .avatar-big img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 22%;display:block;border:3px solid #FFF8EE;background:#FAF4E8}
 .avatar-big .live{position:absolute;right:6px;bottom:6px;width:16px;height:16px;border-radius:50%;background:#22B573;border:3px solid #fff}
 .hero-txt{min-width:0;position:relative;z-index:1}
 .streak{display:inline-flex;align-items:center;gap:4px;background:var(--coral-soft);color:var(--coral-d);font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;margin-bottom:6px}
-.hero h1{font-size:21px;line-height:1.28;letter-spacing:-.03em;font-weight:800}
-.hero p{margin-top:4px;font-size:13px;color:var(--ink-2)}
-.hero p b{color:var(--ink)}
+.hero h1{margin-top:11px;font-size:21px;line-height:1.3;letter-spacing:-.03em;font-weight:800;position:relative;z-index:1}
+.hero-lead{margin-top:4px;font-size:13px;color:var(--ink-2)}
+.hero-lead b{color:var(--ink)}
+/* ───────── ✨ WHY → 듣기: 3-second scene chips + slim sample card (existing local/B2 native MP3 only) ───────── */
+.why-try{margin-top:11px;position:relative;z-index:1}
+.why-chips{display:flex;flex-wrap:wrap;gap:6px}
+.why-chip{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid #F3EADB;color:var(--ink-2);font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+.why-chip:hover{border-color:var(--coral-line);background:var(--coral-soft);color:var(--coral-d)}
+.why-chip.is-active{background:var(--ink);border-color:var(--ink);color:#FFF4E8;box-shadow:0 8px 18px -14px rgba(21,36,63,.8)}
+.why-chip-ico{font-size:13px;line-height:1}
+.why-card{margin-top:8px;padding:11px 12px 11px 14px;border-radius:16px;background:#FFF9F3;border:1px solid var(--line);box-shadow:0 1px 2px rgba(21,36,63,.04)}
+.why-card-txt{min-width:0}
+.why-lang{display:inline-block;font-size:10.5px;font-weight:800;color:var(--ink-3);background:var(--bg-2);border-radius:999px;padding:2px 8px;line-height:1.3}
+.why-text{margin-top:5px;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.32;color:var(--ink);word-break:normal;overflow-wrap:anywhere}
+.why-pron{margin-top:3px;font-size:12.5px;font-weight:800;color:var(--coral-d);line-height:1.4;word-break:normal;overflow-wrap:anywhere}
+.why-ko{margin-top:2px;font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.42}
+.why-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:9px}
+.why-play{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.why-play:hover{border-color:var(--coral-line);background:var(--coral-soft);color:var(--coral-d)}
+.why-play.is-playing{background:var(--ink);border-color:var(--ink);color:#FFF4E8}
+.why-play-ico{font-size:12px;line-height:1}
+.hero-trust{margin-top:9px;text-align:center;font-size:11.5px;font-weight:700;color:var(--ink-3);line-height:1.35;position:relative;z-index:1}
 
 .meter{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px 12px;box-shadow:var(--shadow)}
 .meter-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -511,18 +531,28 @@ body.phon-off .pat-phon{display:none !important}
   .top{padding:12px 0 10px}
   .brand{font-size:20px}
   .brand .logo-img{width:38px;height:38px;border-radius:12px}
-  .home-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  .home-top{display:flex;flex-direction:column;gap:12px}
   .hero{padding:18px 22px;border-radius:28px}
   .avatar-big{width:104px;height:104px}
-  .hero h1{font-size:24px}
-  .hero p{font-size:14px;margin-top:6px}
+  .hero h1{font-size:26px;margin-top:14px;line-height:1.28}
+  .hero-lead{font-size:14px;margin-top:6px}
   .streak{font-size:12.5px;margin-bottom:8px}
-  .meter{margin-top:0;padding:16px 20px;border-radius:24px;display:flex;flex-direction:column;justify-content:center}
+  .why-try{margin-top:13px}
+  .why-chip{font-size:13px;padding:8px 14px}
+  .why-card{padding:12px 14px 12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .why-card-txt{flex:1 1 auto;min-width:0}
+  .why-text{font-size:17px}
+  .why-pron{font-size:13px}
+  .why-ko{font-size:13.5px}
+  .why-actions{margin-top:0;flex:none}
+  .hero-trust{margin-top:10px;font-size:12px}
+  .meter{margin-top:0;padding:12px 22px;border-radius:24px;display:flex;flex-direction:row;align-items:center;gap:16px}
+  .meter-top{flex:none;gap:14px}
   .meter-top span{font-size:14px}
   .meter-top b{font-size:15px}
-  .segs{margin-top:11px;gap:8px}
+  .segs{flex:1;margin-top:0;gap:8px}
   .segs i{height:9px}
-  .meter small{font-size:12px;margin-top:9px}
+  .meter small{display:none}
   .sec-head{margin:22px 2px 12px}
   .sec-head h2{font-size:18px}
   .sec-head span{font-size:12.5px}
@@ -709,7 +739,7 @@ body.phon-off .pat-phon{display:none !important}
 </style>
 <link rel="stylesheet" href="quiz.css">
 <link rel="stylesheet" href="stamp.css?v=20261231c">
-<link rel="stylesheet" href="hermes.css?v=20261231hermes1">
+<link rel="stylesheet" href="hermes.css?v=20270102why1">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -846,12 +876,36 @@ body.phon-off .pat-phon{display:none !important}
 
     <div class="home-top">
     <div class="hero">
-      <div class="avatar-big"><img src="assets/malpop-tutor-emily.webp" alt="1분 회화 파트너 에밀리" width="92" height="92"><span class="live"></span></div>
-      <div class="hero-txt">
-        <span class="streak">🔥 <span id="streakTxt">0일 연속</span></span>
-        <h1>오늘 딱 1분만 말해요!</h1>
-        <p>1분 회화 파트너 <b>에밀리</b>와 하루 1분 영어회화</p>
+      <div class="hero-head">
+        <div class="avatar-big"><img src="assets/malpop-tutor-emily.webp" alt="1분 회화 파트너 에밀리" width="92" height="92"><span class="live"></span></div>
+        <div class="hero-txt">
+          <span class="streak">🔥 <span id="streakTxt">0일 연속</span></span>
+          <p class="hero-lead">1분 회화 파트너 <b>에밀리</b>와 하루 1분 영어회화</p>
+        </div>
       </div>
+      <h1 id="heroTitle">해외 가서도 주눅 들지 않고,<br>딱 현지인처럼 한 마디.</h1>
+      <!-- ✨ WHY → 듣기: 3-second scene chips + slim sample card (existing local/B2 native MP3 only · no new audio) -->
+      <div class="why-try" id="whyTry">
+        <div class="why-chips" role="tablist" aria-label="장면 고르기">
+          <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="travel" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">✈️</span><span>여행</span></button>
+          <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="love" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💕</span><span>연애·일상</span></button>
+          <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="work" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💼</span><span>직장·기회</span></button>
+        </div>
+        <div class="why-card" id="whyCard" role="tabpanel" aria-live="polite" hidden>
+          <div class="why-card-txt">
+            <span class="why-lang" id="whyLang">영어</span>
+            <p class="why-text notranslate" id="whyText" lang="en-US" translate="no"></p>
+            <p class="why-pron notranslate" id="whyPron" translate="no"></p>
+            <p class="why-ko" id="whyKo"></p>
+          </div>
+          <div class="why-actions">
+            <button class="why-play" type="button" id="whyPlay1x" data-rate="1" aria-label="1.0배속으로 듣기"><span class="why-play-ico" aria-hidden="true">🔊</span><span>1.0x</span></button>
+            <button class="why-play" type="button" id="whyPlaySlow" data-rate="0.8" aria-label="0.8배속으로 천천히 듣기"><span class="why-play-ico" aria-hidden="true">🐢</span><span>0.8x</span></button>
+          </div>
+          <audio id="whyAudio" preload="none"></audio>
+        </div>
+      </div>
+      <p class="hero-trust" id="heroTrust">24,270개 검색 · 원어민 AI MP3 25,014개 · by ONVIA</p>
     </div>
 
     <div class="meter">
@@ -1804,6 +1858,7 @@ let speakSeq = 0;
 function stopSpeech() {
   speakSeq++;
   if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
+  if (window.__malpopWhyStop) { try { window.__malpopWhyStop(); } catch (e) {} }
   el.ring.classList.remove('speaking');
 }
 function setStage(text) { el.stageTxt.textContent = text; }
@@ -2387,6 +2442,7 @@ window.MALPOP_STAMP_CFG = {
 };
 </script>
 <script src="stamp.js?v=20270101onvia1"></script>
+<script src="why-hero.js?v=20270102why1"></script>
 <script src="hermes.js?v=20261231hermes1"></script>
 </body>
 </html>
