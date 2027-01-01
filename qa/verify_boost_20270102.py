@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🇰🇷 kr 보강 QA — 비즈니스 200 · 퀴즈 100 · 상황 14,000 · 통합 검색 24,270 · B2 27,014 (2027-01-02)
+"""🇰🇷 kr 보강 QA — 비즈니스 200 · 퀴즈 100 · 상황 14,000 · 통합 검색 24,270 · B2 28,014 (2027-01-02)
 
   A. static: business-pack-data.js 200 (en 30·ja 20·zh 20·es·th·de·pt 19·vi·fr·id 18 · 20 맛보기 / 180 Pro)
      quiz-data.json ko.questions 100 (7개 언어 en 15·zh 15·ja 14·es/vi/th/fr 14)
      data-situations-ext790.js 1,000 (10개 언어 × 100 · 태그 13/13/12/13/12/12/12/12)
-     tts.js MALPOP_AUDIO_B2_MAP 27,014 (situation 13,857 + business 190 + … + vocab 5,292) · MALPOP_AUDIO_MAP 27,196
-     audio/b2_map.json 27,014 · index.html 비즈니스 200·퀴즈 100·상황 14,000·검색 24,270 + cache-bust
+     tts.js MALPOP_AUDIO_B2_MAP 28,014 (situation 13,857 + business 190 + … + vocab 6,292) · MALPOP_AUDIO_MAP 28,196
+     audio/b2_map.json 28,014 · index.html 비즈니스 200·퀴즈 100·상황 14,000·검색 24,270 + cache-bust
      coverage: 비즈니스 200/200 · 상황(기본 13,000 + 추가팩 1,000) 100% · 패턴 예문 6,000 · 눈치·온도 300 · 연결어 220 · 교정 200
      legacy local MP3 612 sha256 identical · meta untouched · no MP3 in repo · vipPass · 무료 0
   B. Playwright LOCAL (B2 audio served from work out/ via route fulfil) or --live (https://kr.malpop.com/):
@@ -35,7 +35,7 @@ for i, a in enumerate(sys.argv):
     if a == '--out' and i + 1 < len(sys.argv): OUT = sys.argv[i + 1]
     if a == '--head-sample' and i + 1 < len(sys.argv): HEAD_SAMPLE = int(sys.argv[i + 1])
 
-VER = 'tts.js?v=20270102b2pro27014'
+VER = 'tts.js?v=20270102b2pro28014'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/kr/'
 LANGS10 = ('en', 'zh', 'ja', 'es', 'vi', 'th', 'fr', 'de', 'id', 'pt')
 CLIPS = json.load(open(os.path.join(WORK, 'clips.json'), encoding='utf-8'))['clips']
@@ -153,14 +153,14 @@ def main():
     smp = json.loads(m3.group(1)) if m3 else {}
     loc = {}
     loc.update(loc0); loc.update(smp); loc.update(b2t)
-    check('static.local_layers.32+150+27014', len(loc0) == 32 and len(smp) == 150, (len(loc0), len(smp)))
-    check('static.tts.b2map.27014', len(b2t) == 27014 and len(b2map['map']) == 27014 and b2t == b2map['map'],
+    check('static.local_layers.32+150+28014', len(loc0) == 32 and len(smp) == 150, (len(loc0), len(smp)))
+    check('static.tts.b2map.28014', len(b2t) == 28014 and len(b2map['map']) == 28014 and b2t == b2map['map'],
           (len(b2t), len(b2map['map'])))
-    check('static.b2map.meta', b2map['count'] == 27014 and b2map.get('kinds') == {'situation': 13857, 'pattern': 5930, 'drama': 570, 'humor': 486,
-          'tone': 287, 'connectors': 196, 'mistakes': 182, 'business': 190, 'travelkit': 24, 'vocab': 5292}
-          and b2map.get('perLang') == {'en': 3214, 'zh': 2647, 'ja': 2643, 'es': 2638, 'vi': 2651, 'th': 2646, 'fr': 2641, 'de': 2638, 'id': 2654, 'pt': 2642},
+    check('static.b2map.meta', b2map['count'] == 28014 and b2map.get('kinds') == {'situation': 13857, 'pattern': 5930, 'drama': 570, 'humor': 486,
+          'tone': 287, 'connectors': 196, 'mistakes': 182, 'business': 190, 'travelkit': 24, 'vocab': 6292}
+          and b2map.get('perLang') == {'en': 3314, 'zh': 2747, 'ja': 2743, 'es': 2738, 'vi': 2751, 'th': 2746, 'fr': 2741, 'de': 2738, 'id': 2754, 'pt': 2742},
           b2map.get('kinds'))
-    check('static.local_map.27196', len(loc) == 27196, len(loc))
+    check('static.local_map.28196', len(loc) == 28196, len(loc))
     check('static.index.cachebust', VER in idx and 'smalltalk.js?v=3.2' in idx and 'business-pack-data.js?v=2.0.0' in idx
           and 'business-pack-ui.js?v=1.2.0' in idx and 'global-search.js?v=1.5.0' in idx and 'quiz-engine.js?v=1.1.0' in idx
           and 'quiz-data.json?v=20270102' in idx)
@@ -168,7 +168,7 @@ def main():
           and not any(s in idx for s in ('13,790', '24,000', '70문제', '비즈니스 140', '1,379', '13790')))
     check('static.index.no_무료', '무료' not in idx)
     check('static.onvia', 'ONVIA Co., Ltd.' in idx and 'TRADING' not in idx)
-    check('static.index.heroTrust.27014', '원어민 AI MP3 27,014개 · by ONVIA' in idx)
+    check('static.index.heroTrust.28014', '원어민 AI MP3 28,014개 · by ONVIA' in idx)
     check('static.vipPass', 'id="vipPass"' in idx)
     check('static.smalltalk.ext.1000', 'const SIT_EXT_COUNT = 1000;' in open(os.path.join(REPO, 'smalltalk.js'), encoding='utf-8').read())
 
@@ -220,7 +220,7 @@ def main():
         if not os.path.exists(p) or gh(p) != h: bad_hash.append(rel)
     check('static.legacy_local_mp3.612.same', not bad_hash, bad_hash[:5])
     bad_meta = []
-    for line in open('/workspace/work-kr-b2-wave20/legacy_meta_sha256_before.txt', encoding='utf-8'):
+    for line in open('/workspace/work-kr-b2-wave21/legacy_meta_sha256_before.txt', encoding='utf-8'):
         h, rel = line.strip().split(None, 1)
         if not os.path.exists(os.path.join(REPO, rel)) or gh(os.path.join(REPO, rel)) != h: bad_meta.append(rel)
     check('static.meta.same', not bad_meta, bad_meta[:5])
@@ -305,7 +305,7 @@ def main():
               and 'business-pack-ui.js?v=1.2.0' in sv and 'global-search.js?v=1.5.0' in sv and 'quiz-engine.js?v=1.1.0' in sv,
               [s for s in sv][:6])
         maps = pg.evaluate("() => ({b2: Object.keys(MalPopTTS.b2Map||{}).length, all: Object.keys(MalPopTTS.audioMap||{}).length})")
-        check('pw.tts.maps', maps['b2'] == 27014 and maps['all'] == 27196, maps)
+        check('pw.tts.maps', maps['b2'] == 28014 and maps['all'] == 28196, maps)
         ov_home_d = overflow(pg)
         check('pw.overflow.home.1280', ov_home_d == 0, ov_home_d)
 
