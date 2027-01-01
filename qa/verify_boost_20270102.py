@@ -127,6 +127,7 @@ def main():
            and len({q['ko'] for q in qs[70:]}) == 30
            and all(len(q['options']) == 4 and len(set(q['options'])) == 4 and 0 <= q['answer'] < 4 and q['options'][q['answer']] == q['ko'] for q in qs)
            and all(q['flag'] and q['langName'] and q['tts'] and q['tag'] and q['tip'] for q in qs))
+    check('static.quiz.hero_100', '100문제 중 오늘의 5문제' in (quiz['ko'].get('ui') or {}).get('sub', ''), (quiz['ko'].get('ui') or {}).get('sub'))
     check('static.quiz.100', qok, dict(qlang))
 
     tagc = Counter(x['tag'] for x in ext['lines']['en'])
