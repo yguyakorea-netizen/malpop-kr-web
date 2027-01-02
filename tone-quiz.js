@@ -188,27 +188,27 @@
       '#toneQuizMount{display:block}',
       '.tq-view .pack-top{padding-bottom:6px}',
       '.tq-scroll>*{grid-column:1 / -1}',
-      '.tq-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:600;color:var(--ink-3);margin:2px 2px 0}',
+      '.tq-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:var(--ink-3);margin:2px 2px 0}',
       '.tq-bar{height:6px;border-radius:99px;background:#EFE7D8;overflow:hidden;margin-top:6px}',
       '.tq-bar i{display:block;height:100%;background:linear-gradient(90deg,#A9B8E8,#6A3FA0);border-radius:99px;transition:width .2s ease}',
       '.tq-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:13px 14px 13px;box-shadow:var(--shadow)}',
       '.tq-chip-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
-      '.tq-chip{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#EFE3FA;color:#6A3FA0;white-space:nowrap}',
+      '.tq-chip{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#EFE3FA;color:#6A3FA0;white-space:nowrap}',
       '.tq-chip.lang{background:var(--bg-2);color:var(--ink-2)}',
-      '.tq-sit{margin-top:9px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}',
-      '.tq-sit .ts-lab{display:inline-block;font-size:10.5px;font-weight:600;color:var(--ink-3);background:var(--bg-2);padding:1px 7px;border-radius:999px;margin-right:5px;vertical-align:1px}',
-      '.tq-prompt{margin-top:10px;font-size:13px;font-weight:600;color:var(--coral-d);line-height:1.4}',
+      '.tq-sit{margin-top:9px;font-size:14px;font-weight:800;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}',
+      '.tq-sit .ts-lab{display:inline-block;font-size:10.5px;font-weight:800;color:var(--ink-3);background:var(--bg-2);padding:1px 7px;border-radius:999px;margin-right:5px;vertical-align:1px}',
+      '.tq-prompt{margin-top:10px;font-size:13px;font-weight:800;color:var(--coral-d);line-height:1.4}',
       '.tq-prompt-sub{display:block;font-size:11px;font-weight:600;color:var(--ink-3);margin-top:2px}',
       '.tq-sentence-box{margin-top:8px;background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:11px 12px}',
-      '.tq-sentence{font-size:18px;font-weight:600;color:var(--ink);line-height:1.38;letter-spacing:-.01em;overflow-wrap:anywhere}',
+      '.tq-sentence{font-size:18px;font-weight:800;color:var(--ink);line-height:1.38;letter-spacing:-.01em;overflow-wrap:anywhere}',
       '.tq-options{display:flex;flex-direction:column;gap:7px;margin-top:11px}',
-      '.tq-opt{display:flex;align-items:center;gap:9px;width:100%;min-height:52px;padding:8px 11px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left;transition:transform .1s ease}',
+      '.tq-opt{display:flex;align-items:center;gap:9px;width:100%;min-height:52px;padding:8px 11px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);text-align:left;transition:transform .1s ease}',
       '.tq-opt:active{transform:scale(.99)}',
       '.tq-opt .tq-opt-em{font-size:20px;flex:none;line-height:1}',
       '.tq-opt .tq-opt-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}',
-      '.tq-opt .tq-opt-tx b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3}',
+      '.tq-opt .tq-opt-tx b{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.3}',
       '.tq-opt .tq-opt-tx small{font-size:10.5px;font-weight:600;color:var(--ink-3);line-height:1.3}',
-      '.tq-opt .tq-opt-mark{flex:none;font-size:16px;font-weight:600;width:18px;text-align:center}',
+      '.tq-opt .tq-opt-mark{flex:none;font-size:16px;font-weight:800;width:18px;text-align:center}',
       '.tq-opt.is-sentence .tq-opt-tx b{font-size:15px;line-height:1.35;overflow-wrap:anywhere}',
       '.tq-opt.is-correct{border-color:var(--green);background:var(--mint)}',
       '.tq-opt.is-correct .tq-opt-tx b{color:var(--mint-ink)}',
@@ -217,10 +217,10 @@
       '.tq-opt.is-dim{opacity:.55}',
       '.tq-result{margin-top:11px;border-radius:18px;padding:11px 12px 12px;border:1px solid var(--coral-line);background:var(--coral-soft)}',
       '.tq-result.is-ok{border-color:#BFE3D2;background:var(--mint)}',
-      '.tq-res-head{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;line-height:1.3}',
+      '.tq-res-head{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;line-height:1.3}',
       '.tq-result.is-ok .tq-res-head{color:var(--mint-ink)}',
       '.tq-result.is-no .tq-res-head{color:var(--coral-d)}',
-      '.tq-why{font-size:12px;font-weight:500;color:var(--ink);margin-top:5px;line-height:1.5}',
+      '.tq-why{font-size:12px;font-weight:700;color:var(--ink);margin-top:5px;line-height:1.5}',
       '.tq-why b{color:var(--coral-d)}',
       '.tq-result.is-ok .tq-why b{color:var(--mint-ink)}',
       '.tq-compare{display:flex;flex-direction:column;gap:6px;margin-top:10px}',
@@ -229,39 +229,39 @@
       '.tq-comp.is-picked-wrong{border-color:var(--coral);background:#FFF6F3}',
       '.tq-comp.is-dim{opacity:.62}',
       '.tq-comp-head{display:flex;align-items:center;gap:5px}',
-      '.tq-comp-tag{font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap}',
+      '.tq-comp-tag{font-size:11px;font-weight:800;color:var(--ink);white-space:nowrap}',
       '.tq-comp-desc{flex:1;min-width:0;font-size:10px;font-weight:600;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.tq-say{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);font-size:13px;display:grid;place-items:center}',
       '.tq-say.playing{background:var(--ink);color:#FFF4E8}',
-      '.tq-comp-text{font-size:14px;font-weight:600;color:var(--ink);line-height:1.38;margin-top:5px;overflow-wrap:anywhere}',
-      '.tq-comp-rom{font-size:11px;font-weight:500;color:var(--coral-d);line-height:1.4;margin-top:2px;overflow-wrap:anywhere}',
+      '.tq-comp-text{font-size:14px;font-weight:800;color:var(--ink);line-height:1.38;margin-top:5px;overflow-wrap:anywhere}',
+      '.tq-comp-rom{font-size:11.5px;font-weight:700;color:var(--coral-d);line-height:1.4;margin-top:2px;overflow-wrap:anywhere}',
       '.tq-comp-ko{font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.4;margin-top:2px;overflow-wrap:anywhere}',
       '.tq-note{margin-top:9px;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.55;background:rgba(255,255,255,.7);border:1px dashed var(--sand-line);border-radius:14px;padding:8px 10px}',
       '.tq-note b{color:var(--sand-ink)}',
-      '.tq-srs-note{margin-top:8px;font-size:11px;font-weight:600;color:var(--coral-d);line-height:1.45}',
+      '.tq-srs-note{margin-top:8px;font-size:11.5px;font-weight:800;color:var(--coral-d);line-height:1.45}',
       '.tq-actions{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px;margin-top:10px}',
-      '.tq-actions button{min-height:44px;border-radius:14px;font-weight:600;font-size:12.5px;padding:6px 8px}',
+      '.tq-actions button{min-height:44px;border-radius:14px;font-weight:800;font-size:12.5px;padding:6px 8px}',
       '.tq-srs-add{background:#FFF1D4;border:1px solid #F2D79E;color:#94570B}',
       '.tq-next{background:var(--ink);color:#FFF4E8}',
       '.tq-srs-add[disabled]{opacity:.7}',
-      '.tq-sum{background:var(--card);border:1px dashed var(--coral-line);border-radius:24px;padding:18px 14px 15px;text-align:center;box-shadow:var(--shadow)}',
+      '.tq-sum{background:var(--card);border:1.5px dashed var(--coral-line);border-radius:24px;padding:18px 14px 15px;text-align:center;box-shadow:var(--shadow)}',
       '.tq-sum .tq-mascot{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 42%;background:#FDF2EC;border:2px solid #fff;box-shadow:0 8px 18px -12px rgba(21,36,63,.5)}',
-      '.tq-sum h3{font-size:17px;font-weight:600;margin-top:8px;letter-spacing:-.02em}',
-      '.tq-sum .tq-score{font-size:30px;font-weight:600;color:var(--coral-d);line-height:1.15;margin-top:4px}',
-      '.tq-sum .tq-score small{font-size:14px;color:var(--ink-3);font-weight:600}',
+      '.tq-sum h3{font-size:17px;font-weight:800;margin-top:8px;letter-spacing:-.02em}',
+      '.tq-sum .tq-score{font-size:30px;font-weight:800;color:var(--coral-d);line-height:1.15;margin-top:4px}',
+      '.tq-sum .tq-score small{font-size:14px;color:var(--ink-3);font-weight:800}',
       '.tq-sum p{font-size:12.5px;color:var(--ink-2);font-weight:600;margin-top:5px;line-height:1.5}',
       '.tq-sum-actions{display:flex;flex-direction:column;gap:7px;margin-top:12px}',
-      '.tq-sum-actions button{min-height:44px;border-radius:14px;font-weight:600;font-size:13px}',
+      '.tq-sum-actions button{min-height:44px;border-radius:14px;font-weight:800;font-size:13px}',
       '.tq-btn-ink{background:var(--ink);color:#FFF4E8}',
       '.tq-btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--ink-2)}',
       '.tq-btn-sand{background:#FFF1D4;border:1px solid #F2D79E;color:#94570B}',
       '.tq-locked{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:10px 12px}',
-      '.tq-locked h4{font-size:12px;font-weight:600;color:var(--ink-2);margin:0 0 6px}',
-      '.tq-locked-row{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;padding:5px 4px;border-top:1px dashed var(--line);text-align:left;font-size:11px;font-weight:500;color:var(--ink-2)}',
+      '.tq-locked h4{font-size:12px;font-weight:800;color:var(--ink-2);margin:0 0 6px}',
+      '.tq-locked-row{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;padding:5px 4px;border-top:1px dashed var(--line);text-align:left;font-size:11.5px;font-weight:700;color:var(--ink-2)}',
       '.tq-locked-row:first-of-type{border-top:0}',
       '.tq-locked-sit{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.tq-locked-pro{flex:none;font-size:10px;font-weight:600;color:#6A3FA0;background:#EFE3FA;padding:2px 6px;border-radius:999px}',
-      '.tq-pro-btn{margin-top:8px;width:100%;min-height:42px;border-radius:13px;background:var(--ink);color:#FFF4E8;font-weight:600;font-size:12.5px}',
+      '.tq-locked-pro{flex:none;font-size:10px;font-weight:800;color:#6A3FA0;background:#EFE3FA;padding:2px 6px;border-radius:999px}',
+      '.tq-pro-btn{margin-top:8px;width:100%;min-height:42px;border-radius:13px;background:var(--ink);color:#FFF4E8;font-weight:800;font-size:12.5px}',
       '.quiz-banner.tq-banner{background:linear-gradient(120deg,#F3ECFF 0%,#FFFFFF 62%);border-color:#DDD0F5}',
       '.quiz-banner.tq-banner .qb-ico{background:#EFE3FA;color:#6A3FA0}',
       '.quiz-banner.tq-banner .qb-badge{background:#6A3FA0}',
@@ -409,10 +409,10 @@
     var langCode = String(L.tts || '').split('-')[0] || it.lang;
     var html = '';
     html += '<div class="tq-result ' + (isOk ? 'is-ok' : 'is-no') + '" id="tqResult">';
-    html +=   '<div class="tq-res-head">' + (isOk ? '정답 · ' + esc(lb.label) + '이에요' : '아쉬워요 — 정답은 ' + esc(lb.label)) + '</div>';
+    html +=   '<div class="tq-res-head">' + (isOk ? '✅ 정답! ' + esc(lb.emoji + ' ' + lb.label) + '이에요' : '💡 아쉬워요 — 정답은 ' + esc(lb.emoji + ' ' + lb.label)) + '</div>';
     if (!isOk && chosen) {
       var clb = labelOf(chosen);
-      html += '<p class="tq-why" style="font-weight:500">고른 답은 ' + esc(clb.emoji + ' ' + clb.label) + '(' + esc(clb.desc) + ')이었어요.</p>';
+      html += '<p class="tq-why" style="font-weight:700">고른 답은 ' + esc(clb.emoji + ' ' + clb.label) + '(' + esc(clb.desc) + ')이었어요.</p>';
     }
     html +=   '<p class="tq-why"><b>왜?</b> ' + esc(whyOf(it, stage)) + '</p>';
 
@@ -457,9 +457,9 @@
     var html = '';
     html += '<div class="tq-sum" id="tqSummary">' +
       '<img class="tq-mascot" src="assets/malpop-mascot.webp" alt="말팝 마스코트" width="64" height="64">' +
-      '<h3>오늘의 온도 퀴즈 완료</h3>' +
+      '<h3>🎉 오늘의 온도 퀴즈 완료!</h3>' +
       '<div class="tq-score">' + score + '<small> / ' + total + '</small></div>' +
-      '<p>' + (wrong > 0 ? '틀린 문장 ' + wrong + '개는 다시 만날 날에 담아 뒀어요 · 1 → 3 → 7 → 14일 뒤 복습' : '전부 맞혔어요. 다른 언어에도 도전해 보세요') + '</p>' +
+      '<p>' + (wrong > 0 ? '틀린 문장 ' + wrong + '개는 🔁 다시 만날 날에 담아 뒀어요 · 1 → 3 → 7 → 14일 뒤 복습' : '전부 맞혔어요! 👏 다른 언어에도 도전해 보세요') + '</p>' +
       '<div class="tq-sum-actions">' +
         '<button type="button" class="tq-btn-ink" id="tqRestartBtn">🔄 한 번 더 풀기</button>' +
         '<button type="button" class="tq-btn-sand" id="tqOpenSrsBtn">🔁 다시 만날 날 열기' + (wrong > 0 ? ' (오늘 복습 0개 · 1일 뒤)' : '') + '</button>' +

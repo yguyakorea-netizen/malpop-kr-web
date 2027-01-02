@@ -28,13 +28,13 @@ body.quiz-open .tb-banner, body.vocab-open .tb-banner, body.kit-open .tb-banner 
   background: linear-gradient(140deg, #14213A 0%, #243650 58%, #6E5836 145%);
   color: #F9F2E4; border-radius: 22px; padding: 16px 16px 14px; box-shadow: var(--shadow);
 }
-.tb-hero-kicker { display: inline-block; font-size: 10.5px; font-weight:600; letter-spacing: .1em; color: #E3C98E; }
-.tb-hero-title { margin-top: 5px; font-size: 20px; font-weight:600; line-height: 1.22; letter-spacing: -.02em; }
+.tb-hero-kicker { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: #E3C98E; }
+.tb-hero-title { margin-top: 5px; font-size: 20px; font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
 .tb-hero-sub { margin-top: 5px; font-size: 12.5px; line-height: 1.45; color: rgba(249,242,228,.9); font-weight: 600; }
-.tb-hero-stats { display: inline-block; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.13); font-size: 11px; font-weight:600; color: #F9F2E4; line-height: 1.2; }
+.tb-hero-stats { display: inline-block; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.13); font-size: 11px; font-weight: 800; color: #F9F2E4; line-height: 1.2; }
 
-.tb-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight:500; color: var(--ink-3); padding: 0 3px; }
-.tb-meta .count { font-size: 15px; font-weight:600; color: var(--ink); }
+.tb-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: var(--ink-3); padding: 0 3px; }
+.tb-meta .count { font-size: 15px; font-weight: 800; color: var(--ink); }
 .tb-meta-flagline { color: var(--ink-2); font-weight: 600; }
 
 /* pro note */
@@ -46,9 +46,9 @@ body.quiz-open .tb-banner, body.vocab-open .tb-banner, body.kit-open .tb-banner 
 }
 .tb-pro-btn .tb-pro-ico { flex: none; width: 30px; height: 30px; border-radius: 10px; background: #fff; display: grid; place-items: center; font-size: 16px; }
 .tb-pro-btn .tb-pro-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.tb-pro-btn b { font-size: 12.5px; font-weight:600; line-height: 1.25; }
-.tb-pro-btn small { font-size: 11px; font-weight: 600; line-height: 1.3; color: #8A5A12; }
-.tb-pro-btn .lock-arrow { margin-left: auto; font-size: 18px; font-weight:600; flex: none; }
+.tb-pro-btn b { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+.tb-pro-btn small { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: #8A5A12; }
+.tb-pro-btn .lock-arrow { margin-left: auto; font-size: 18px; font-weight: 800; flex: none; }
 
 /* ── 3. cards ── */
 .taboo-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -57,28 +57,28 @@ body.quiz-open .tb-banner, body.vocab-open .tb-banner, body.kit-open .tb-banner 
   box-shadow: var(--shadow); position: relative; min-width: 0;
 }
 .taboo-card .tb-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; row-gap: 4px; }
-.tb-num { font-family: Georgia, "Times New Roman", serif; font-size: 13px; font-weight:500; letter-spacing: .06em; color: #8B7A5E; font-variant-numeric: tabular-nums; line-height: 1; }
-.tb-country { font-size: 12.5px; font-weight:600; color: var(--ink); letter-spacing: -.01em; line-height: 1.2; }
+.tb-num { font-family: Georgia, "Times New Roman", serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #8B7A5E; font-variant-numeric: tabular-nums; line-height: 1; }
+.tb-country { font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.2; }
 .tb-flag { font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Noto Sans CJK KR", sans-serif; font-weight: 400; letter-spacing: 0; }
 .tb-tier {
-  margin-left: auto; font-size: 10px; font-weight:600; letter-spacing: .08em; padding: 3px 8px; border-radius: 999px;
+  margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 3px 8px; border-radius: 999px;
   background: #F4EEE2; color: #7C6A50; line-height: 1.1; white-space: nowrap;
 }
 .tb-tier.is-pro { background: linear-gradient(135deg, #F6E7BF, #EAD198); color: #6E4B0C; }
-.tb-title { margin-top: 8px; font-size: 15.5px; font-weight:600; line-height: 1.32; letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere; }
+.tb-title { margin-top: 8px; font-size: 15.5px; font-weight: 800; line-height: 1.32; letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere; }
 .taboo-card .tb-block { margin-top: 10px; }
-.taboo-card .tb-tag { display: block; font-size: 10.5px; font-weight:600; letter-spacing: .06em; color: #8B7A5E; line-height: 1.2; }
-.taboo-card .tb-tag .tb-lang { font-style: normal; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: #F4EEE2; color: #7C6A50; font-weight:600; letter-spacing: 0; }
-.tb-dont-text { margin: 3px 0 0; font-size: 16.5px; font-weight:600; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere; }
+.taboo-card .tb-tag { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #8B7A5E; line-height: 1.2; }
+.taboo-card .tb-tag .tb-lang { font-style: normal; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: #F4EEE2; color: #7C6A50; font-weight: 800; letter-spacing: 0; }
+.tb-dont-text { margin: 3px 0 0; font-size: 16.5px; font-weight: 800; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere; }
 .tb-why-text { margin: 3px 0 0; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
 .taboo-card .tb-say { border-top: 1px solid #F1E9DA; padding-top: 11px; }
-.tb-say-line { margin: 4px 0 0; font-size: 18px; font-weight:600; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
-.tb-phon { margin: 2px 0 0; font-size: 12.5px; font-weight:500; color: #8B7A5E; line-height: 1.4; overflow-wrap: anywhere; }
+.tb-say-line { margin: 4px 0 0; font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
+.tb-phon { margin: 2px 0 0; font-size: 12.5px; font-weight: 700; color: #8B7A5E; line-height: 1.4; overflow-wrap: anywhere; }
 .tb-mean { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.4; overflow-wrap: anywhere; }
 .tb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .tb-play {
   display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 7px 13px; border-radius: 999px;
-  background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 12px; font-weight:600;
+  background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 12px; font-weight: 800;
   font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; cursor: pointer;
   transition: background .18s, border-color .18s, color .18s, transform .12s;
 }
