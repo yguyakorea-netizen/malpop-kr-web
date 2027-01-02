@@ -1,0 +1,184 @@
+/* ═════════════════════════════════════════════════════════════
+   MalPop (kr.malpop.com) — 🚇 Commute 10 (2027-01-02 · server cost ₩0)
+   ① 10-minute hands-free commute playlist — 10 learner languages (en·zh·ja·es·vi·th·fr·de·id·pt),
+       existing B2 / local native MP3 only, loop until the 10-minute timer ends
+   ② Offline pack — Cache API 'malpop-kr-offline-v1' (audio files only · no Service Worker)
+   ③ 1080×1920 story card (canvas, local render) — share icon on every unlocked card
+   Palette: Hermes cream #FAF7F2 · deep navy #15243F · coral #C9412B
+   ═════════════════════════════════════════════════════════════ */
+
+/* ───────── Home entry (one slim navy row) ───────── */
+.cm-entry { margin: 8px 0 0; }
+.cm-entry-btn {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+  padding: 7px 8px 7px 7px; min-height: 54px; border-radius: 18px;
+  background: linear-gradient(135deg, #1B2E4F 0%, #15243F 100%); color: #FAF7F2;
+  box-shadow: 0 1px 2px rgba(21,36,63,.08), 0 16px 30px -22px rgba(21,36,63,.85);
+  transition: transform .12s ease;
+}
+.cm-entry-btn:active { transform: scale(.985); }
+.cm-entry-ico {
+  flex: none; width: 38px; height: 38px; border-radius: 12px;
+  background: rgba(250,247,242,.1); border: 1px solid rgba(250,247,242,.14);
+  display: grid; place-items: center; font-size: 18px; line-height: 1;
+}
+.cm-entry-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cm-entry-txt b { font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; color: #FAF7F2; }
+.cm-entry-txt small {
+  font-size: 11px; font-weight: 600; color: rgba(250,247,242,.72); line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cm-entry-go {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; background: #C9412B; color: #FFF7EE;
+  display: grid; place-items: center; font-size: 15px; font-weight: 800; line-height: 1;
+}
+@media (max-width: 359px) { .cm-entry-txt b { font-size: 13px; } }
+
+/* ───────── Sheet (language tabs + themes + offline pack) ───────── */
+.cm-sheet { padding-top: 10px; }
+.cm-kicker {
+  display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: #C9412B; line-height: 1.2;
+}
+.cm-title {
+  margin-top: 4px; font-size: 22px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2;
+  color: #15243F; padding-right: 44px;
+}
+.cm-sub { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: #4E5B73; line-height: 1.45; }
+.cm-langs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.cm-lang {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid #E7DCC8; background: #FFFFFF;
+  font-size: 12px; font-weight: 800; color: #4E5B73; white-space: nowrap; line-height: 1.1;
+  transition: transform .12s ease;
+}
+.cm-lang:active { transform: scale(.97); }
+.cm-lang.on { background: #15243F; border-color: #15243F; color: #FAF7F2; }
+.cm-langs-head { margin-top: 12px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #5F6879; }
+.cm-themes { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.cm-theme {
+  border: 1px solid #ECE1CE; background: #FFFDF8; border-radius: 18px; padding: 11px 12px 12px;
+  box-shadow: 0 1px 2px rgba(21,36,63,.03);
+}
+.cm-theme-head { display: flex; align-items: center; gap: 9px; }
+.cm-theme-ico {
+  flex: none; width: 36px; height: 36px; border-radius: 12px; background: #F6EFE3;
+  display: grid; place-items: center; font-size: 17px; line-height: 1;
+}
+.cm-theme-txt { flex: 1 1 auto; min-width: 0; }
+.cm-theme-txt b { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; color: #15243F; }
+.cm-theme-txt small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 600; color: #5F6879; line-height: 1.3; }
+.cm-theme-n {
+  flex: none; font-size: 11px; font-weight: 800; color: #5F6879; background: #F6EFE3;
+  border-radius: 999px; padding: 3px 8px; white-space: nowrap; line-height: 1.3;
+}
+.cm-theme-acts { display: flex; gap: 6px; margin-top: 9px; }
+.cm-btn {
+  flex: 1 1 0; min-width: 0; min-height: 42px; border-radius: 13px; padding: 8px 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; line-height: 1.15;
+  transition: transform .12s ease, opacity .15s ease;
+}
+.cm-btn:active { transform: scale(.97); }
+.cm-btn[disabled] { opacity: .45; pointer-events: none; }
+.cm-btn-play { background: #15243F; color: #FAF7F2; box-shadow: 0 8px 16px -12px rgba(21,36,63,.9); }
+.cm-btn-save { background: #F6EFE3; color: #15243F; border: 1px solid #E7DCC8; }
+.cm-save { margin-top: 9px; }
+.cm-save[hidden] { display: none !important; }
+.cm-save-bar { height: 5px; border-radius: 999px; background: #EFE5D3; overflow: hidden; }
+.cm-save-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #E0653F, #C9412B); transition: width .2s ease; }
+.cm-save-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cm-save-txt { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 700; color: #4E5B73; line-height: 1.3; }
+.cm-save-txt.is-ok { color: #0F7A57; }
+.cm-save-del {
+  flex: none; font-size: 11.5px; font-weight: 800; color: #B83620; background: #FFE8E2;
+  border-radius: 999px; padding: 6px 10px; min-height: 30px; line-height: 1.2;
+}
+.cm-offline-note { margin-top: 12px; font-size: 11px; font-weight: 600; color: #5F6879; text-align: center; line-height: 1.4; }
+.cm-fav-empty { margin-top: 8px; font-size: 12px; font-weight: 600; color: #5F6879; line-height: 1.45; }
+@media (max-width: 340px) { .cm-btn { font-size: 11.5px; } }
+
+/* ───────── Mini player — cream / deep navy, docked right above the bottom nav ───────── */
+.cm-bar {
+  position: fixed; left: 0; right: 0; z-index: 45; pointer-events: none;
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+}
+.cm-bar[hidden] { display: none !important; }
+.cm-inner {
+  pointer-events: auto; max-width: 480px; margin: 0 auto;
+  background: #FAF7F2; color: #15243F;
+  border: 1px solid #E4D8C3; border-bottom: 0; border-radius: 22px 22px 0 0;
+  padding: 9px 14px 11px;
+  box-shadow: 0 -18px 40px -22px rgba(21,36,63,.6);
+}
+.cm-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cm-bar-kicker {
+  flex: 1 1 auto; min-width: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+  color: #C9412B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cm-off {
+  flex: none; font-size: 10px; font-weight: 800; letter-spacing: .04em;
+  color: #0F7A57; background: #E4F3EC; border-radius: 999px; padding: 2px 7px; line-height: 1.35;
+}
+.cm-count {
+  flex: none; font-size: 11px; font-weight: 800; color: #15243F; background: #F1E9DA;
+  border-radius: 999px; padding: 2px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.35;
+}
+.cm-x { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #F1E9DA; color: #4E5B73; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.cm-now { margin-top: 5px; min-height: 44px; }
+.cm-say {
+  font-size: 17px; font-weight: 800; letter-spacing: -.01em; line-height: 1.28; color: #15243F;
+  overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cm-mean {
+  margin-top: 2px; font-size: 12px; font-weight: 600; color: #4E5B73; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cm-progress { height: 4px; border-radius: 999px; background: #EADFCB; overflow: hidden; margin-top: 7px; }
+.cm-progress i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #E0653F, #C9412B); transition: width .3s linear; }
+.cm-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; }
+.cm-phase { font-size: 11px; font-weight: 800; color: #4E5B73; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-phase.is-live { color: #C9412B; }
+.cm-time { flex: none; font-size: 12px; font-weight: 800; color: #15243F; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.cm-ctrls { display: flex; align-items: stretch; gap: 6px; margin-top: 8px; }
+.cm-btn2 {
+  flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 13px; background: #F1E9DA; color: #15243F;
+  font-size: 12px; font-weight: 800; padding: 6px 4px; white-space: nowrap; line-height: 1.1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px; transition: transform .12s ease;
+}
+.cm-btn2:active { transform: scale(.97); }
+.cm-play { flex: 1.5 1 0; background: #15243F; color: #FAF7F2; box-shadow: 0 10px 18px -12px rgba(21,36,63,.9); }
+.cm-share-cur { flex: .95 1 0; background: #FAF7F2; border: 1px solid #E4D8C3; color: #15243F; }
+.cm-share-cur svg { width: 14px; height: 14px; display: block; }
+body.cm-open .app { padding-bottom: 196px; }
+body.cm-open .toast { bottom: calc(var(--nav-h) + 190px + env(safe-area-inset-bottom)); }
+body.admob-on .cm-bar { bottom: calc(var(--nav-h) + 52px + env(safe-area-inset-bottom)); }
+body.admob-on.cm-open .app { padding-bottom: 248px; }
+body.admob-on.cm-open .toast { bottom: calc(var(--nav-h) + 242px + env(safe-area-inset-bottom)); }
+/* the 🎧 Hands-Free bar shares the bottom edge — it wins while it is open (Commute 10 is paused by then) */
+body.hf-on .cm-bar { display: none !important; }
+@media (min-width: 900px) { .cm-inner { max-width: 560px; } }
+@media (max-width: 340px) { .cm-say { font-size: 15.5px; } .cm-btn2 { font-size: 11px; } }
+
+/* ───────── Story card modal ───────── */
+.cm-share-prev { display: flex; justify-content: center; margin-top: 10px; }
+#cmShareCanvas {
+  width: 216px; max-width: 62vw; height: auto; aspect-ratio: 9 / 16; display: block;
+  border-radius: 16px; border: 1px solid #E7DCC8; background: #FAF7F2;
+  box-shadow: 0 16px 34px -20px rgba(21,36,63,.65);
+}
+.cm-share-acts { display: flex; gap: 8px; margin-top: 12px; }
+.cm-share-status { margin-top: 8px; font-size: 12px; font-weight: 700; color: #4E5B73; text-align: center; min-height: 16px; line-height: 1.35; }
+
+/* ───────── Share icon injected on cards ───────── */
+.cm-sh-ico {
+  flex: none; width: 28px; height: 28px; margin-left: auto; border-radius: 50%;
+  background: var(--card, #FFFFFF); color: var(--ink, #15243F); border: 1px solid var(--line, #EFE5D3);
+  display: grid; place-items: center; transition: transform .12s ease, background .15s ease;
+}
+.cm-sh-ico:active { transform: scale(.93); background: #FAF7F2; }
+.cm-sh-ico svg { width: 14px; height: 14px; display: block; }
+.lc-top .save-btn + .cm-sh-ico { margin-left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .cm-entry-btn, .cm-btn, .cm-btn2, .cm-sh-ico, .cm-lang { transition: none; }
+}

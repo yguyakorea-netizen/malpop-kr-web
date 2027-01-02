@@ -794,6 +794,7 @@ body.admob-on .pack-to-top{bottom:calc(var(--nav-h) + 52px + env(safe-area-inset
 <link rel="stylesheet" href="taboos.css?v=20270102taboos">
 <link rel="stylesheet" href="roleplay.css?v=20270102roleplay">
 <link rel="stylesheet" href="vibe-slider.css?v=20270102vibe1">
+<link rel="stylesheet" href="commute.css?v=20270102cm1">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -968,6 +969,9 @@ body.admob-on .pack-to-top{bottom:calc(var(--nav-h) + 52px + env(safe-area-inset
       <small>하루 3회 체험 · 매일 자정에 새로 채워져요</small>
     </div>
     </div>
+
+    <!-- ════════ 🚇 Commute 10 — 10분 출퇴근 연속 오디오 · 오프라인 팩 · 스토리 카드 (마운트: commute.js · 서버비 ₩0) ════════ -->
+    <div class="cm-entry" id="cmEntryMount"></div>
 
     <!-- ════════ 🔥 오늘의 3분 코스 + 불꽃 달력 (마운트: super-quest.js) ════════ -->
     <div id="superQuestMount"></div>
@@ -2294,6 +2298,10 @@ function openPaywall(reason) {
     $('#pwTitle').textContent = '🌡️ 말투 슬라이더 300문장, 전부 열어볼까요?';
     sub.textContent = '10개 언어 × 10세트 × 3단계(1 친구/캐주얼 ↔ 2 공손/일상 ↔ 3 격식/비즈니스) = 100세트 · 300문장 · 언어별 첫 3세트(30세트 · 90문장) 맛보기 / 나머지 70세트 Pro + 원어민 AI MP3 1.0x/0.8x · 한글 발음(중·베 성조 화살표)·뜻·뉘앙스 팁';
     $('#pwCta').textContent = 'Pro로 시작하기';
+  } else if (pwReason === 'commute') {
+    $('#pwTitle').textContent = '🚇 Commute 10, Pro로 무제한!';
+    sub.textContent = '10분 출퇴근 연속 오디오 — 10개 언어 상황 표현을 원어민 1.0x → 따라 말하기 → 0.8x로 반복 · 오프라인 저장 · 1080×1920 스토리 카드 · Pro 무제한';
+    $('#pwCta').textContent = 'Pro로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
     sub.textContent = '무제한 대화 · 10개 언어 14,000문장 · 핵심 패턴 3,000개 · 필수 단어 5,000개 · 오늘의 1분 퀴즈 · 광고 제거';
@@ -2357,6 +2365,7 @@ function wireBackButton() {
   if (!App || typeof App.addListener !== 'function') return;
   try {
     Promise.resolve(App.addListener('backButton', () => {
+      if (window.MalPopCommute && typeof window.MalPopCommute.onBack === 'function' && window.MalPopCommute.onBack()) return;
       if (window.__malpopSearch && window.__malpopSearch.isOpen()) { window.__malpopSearch.close(); return; }
       const rep = document.getElementById('repeatModal');
       if (rep && !rep.hidden && window.__malpopPatterns) { window.__malpopPatterns.closeRepeat(); return; }
@@ -2524,5 +2533,7 @@ window.MALPOP_STAMP_CFG = {
 <script src="stamp.js?v=20270101onvia1"></script>
 <script src="why-hero.js?v=20270102why1"></script>
 <script src="hermes.js?v=20261231hermes1"></script>
+<!-- 🚇 Commute 10 — 10분 출퇴근 연속 오디오 · 오프라인 팩(Cache API) · 1080×1920 스토리 카드 -->
+<script src="commute.js?v=20270102cm1" defer></script>
 </body>
 </html>
