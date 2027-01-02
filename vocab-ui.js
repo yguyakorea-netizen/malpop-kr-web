@@ -141,9 +141,9 @@ function vocVisibleIndices(items) {
   st.textContent = [
     '.voc-main.has-illus{display:flex;align-items:center;gap:12px}',
     '.voc-main-txt{flex:1;min-width:0}',
-    '.voc-illus{flex:none;width:78px;height:78px;border-radius:18px;object-fit:cover;background:#FFF8EE;border:1.5px solid #F3E2CC;box-shadow:0 2px 6px rgba(150,110,70,.08)}',
+    '.voc-illus{flex:none;width:78px;height:78px;border-radius:18px;object-fit:cover;background:#FFF8EE;border:1px solid #F3E2CC;box-shadow:0 2px 6px rgba(150,110,70,.08)}',
     '.voc-main.has-illus .voc-word{font-size:22px}',
-    '.voc-flash-illus{width:124px;height:124px;border-radius:24px;object-fit:cover;background:#FFF8EE;border:1.5px solid #F3E2CC;box-shadow:0 3px 10px rgba(150,110,70,.10);margin:2px 0 2px}',
+    '.voc-flash-illus{width:124px;height:124px;border-radius:24px;object-fit:cover;background:#FFF8EE;border:1px solid #F3E2CC;box-shadow:0 3px 10px rgba(150,110,70,.10);margin:2px 0 2px}',
     '.voc-flash-illus-locked{opacity:.9}',
     '@media (min-width:900px){.voc-illus{width:96px;height:96px;border-radius:20px}.voc-main.has-illus .voc-word{font-size:24px}.voc-flash-illus{width:148px;height:148px}}',
     '@media (max-width:359px){.voc-illus{width:64px;height:64px;border-radius:14px}.voc-main.has-illus .voc-word{font-size:19px}.voc-flash-illus{width:108px;height:108px;border-radius:20px}}'
@@ -508,7 +508,7 @@ function renderVocabCards() {
         ? items.length + '개 중 ' + freeCount + '개 맛보기'
         : (VOCAB_CAT_EMOJI[vocCat] || '') + ' ' + vocEsc(vocCat) + ' ' + vocFiltered.length + '개') + '</span>' +
     '</div>' +
-    '<p class="pack-intro-desc">🔊 듣기(단어 → 예문) · 한글 발음 · 뜻 · 예문 · ☆ 저장. 언어별 앞 ' + VOCAB_FREE_N + '개 + 주제마다 첫 단어 1개는 맛보기로 열려요!</p>';
+    '<p class="pack-intro-desc">🔊 듣기(단어 → 예문) · 한글 발음 · 뜻 · 예문 · ☆ 저장. 언어별 앞 ' + VOCAB_FREE_N + '개 + 주제마다 첫 단어 1개는 맛보기로 열려요</p>';
   sc.appendChild(intro);
 
   const cta = document.createElement('div');
@@ -605,7 +605,7 @@ function vocFlashAutoRun(seq) {
   const { L, items, i, it } = cur;
   if (!vocIsFree(i, items) && window.APP_IS_PRO !== true) {
     vocStopFlashAuto();
-    toast('🔒 여기까지는 맛보기 체험! Pro로 5,000개 전체를 자동 재생할 수 있어요');
+    toast('여기까지는 맛보기 체험. Pro로 5,000개 전체를 자동 재생할 수 있어요');
     openPaywall('vocab');
     return;
   }
@@ -650,7 +650,7 @@ function vocFlashToggleAuto() {
 }
 function vocFlashAdvance() {
   if (vocFlashPos < vocFlashList.length - 1) { vocFlashPos++; }
-  else { vocFlashPos = 0; toast('🎉 마지막 카드까지 완료! 처음부터 다시 시작해요'); }
+  else { vocFlashPos = 0; toast('마지막 카드까지 완료. 처음부터 다시 시작해요'); }
   renderVocabFlash();
   if (vocFlashAuto) {
     vocFlashTimer = setTimeout(() => { if (vocFlashAuto) vocFlashAutoRun(vocFlashAutoSeq); }, 420);
@@ -665,10 +665,10 @@ function vocFlashAnswer(kind) {
   if (kind === 'confused') {
     const ok = vocFlashSrsAdd(cur.it, cur.L, cur.i);
     vocFlashConfused++;
-    toast(ok ? '📌 아직 헷갈려 — 다시 만날 날(SRS)에 자동 등록!' : '📌 아직 헷갈려 — 복습 노트에 담았어요');
+    toast(ok ? '아직 헷갈려 — 다시 만날 날(SRS)에 자동 등록' : '아직 헷갈려 — 복습 노트에 담았어요');
   } else {
     vocFlashKnown++;
-    toast('👍 외웠어! 다음 카드로 넘어가요');
+    toast('외웠어. 다음 카드로 넘어가요');
   }
   vocFlashAdvance();
 }
@@ -689,7 +689,7 @@ function vocWireFlashSwipe(card) {
       card.classList.toggle('swipe-right', d > 30);
       card.classList.toggle('swipe-left', d < -30);
       const tag = card.querySelector('.voc-flash-swipe-tag');
-      if (tag) tag.textContent = d < -30 ? '📌 아직 헷갈려' : (d > 30 ? '👍 외웠어!' : '');
+      if (tag) tag.textContent = d < -30 ? '아직 헷갈려' : (d > 30 ? '외웠어' : '');
     }
   };
   const end = (x, y) => {
@@ -835,7 +835,7 @@ function renderVocabFlash() {
       '<span class="voc-flash-swipe-tag" aria-hidden="true"></span>' +
       '<div class="voc-flash-inner">' +
         '<div class="voc-flash-face voc-flash-front">' +
-          '<span class="voc-flash-hint" aria-hidden="true">👆 탭=뒤집기 · ← 아직 헷갈려 · → 외웠어!</span>' +
+          '<span class="voc-flash-hint" aria-hidden="true">탭=뒤집기 · ← 아직 헷갈려 · → 외웠어</span>' +
           '<span class="voc-flash-side">앞면 · 원문</span>' +
           (illus ? '<img class="voc-flash-illus" src="' + vocEsc(illus) + '" alt="" width="320" height="320" loading="lazy" decoding="async">' : '') +
           '<p class="voc-word voc-flash-word" lang="' + L.tts + '" translate="no">' + vocEsc(it.text) + '</p>' +
@@ -877,7 +877,7 @@ function renderVocabFlash() {
   nav.innerHTML =
     '<button type="button" class="voc-flip-confused" id="vocFlashConfused">← 아직 헷갈려</button>' +
     (locked ? '' : '<button type="button" class="voc-flip-main" id="vocFlashFlip">🔄 뒤집기</button>') +
-    '<button type="button" class="voc-flip-known" id="vocFlashKnown">외웠어! →</button>';
+    '<button type="button" class="voc-flip-known" id="vocFlashKnown">외웠어 →</button>';
   sc.appendChild(nav);
 
   const skip = document.createElement('div');
@@ -890,7 +890,7 @@ function renderVocabFlash() {
 
   const tip = document.createElement('p');
   tip.className = 'voc-flash-tip';
-  tip.textContent = '🃏 탭 = 3D 뒤집기 · 좌 스와이프/← = 아직 헷갈려(다시 만날 날 SRS 자동 등록) · 우 스와이프/→ = 외웠어! · Space = 뒤집기 · 지금 ' + (vocFlashKnown + vocFlashConfused) + '장 응답';
+  tip.textContent = '탭 = 3D 뒤집기 · 좌 스와이프/← = 아직 헷갈려(다시 만날 날 SRS 자동 등록) · 우 스와이프/→ = 외웠어 · Space = 뒤집기 · 지금 ' + (vocFlashKnown + vocFlashConfused) + '장 응답';
   sc.appendChild(tip);
 
   const bConf = nav.querySelector('#vocFlashConfused');

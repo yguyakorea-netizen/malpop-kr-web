@@ -42,7 +42,7 @@ const PATTERN_CATS = [
 const PAT_CAT_EMOJI = {};
 PATTERN_CATS.forEach(c => { PAT_CAT_EMOJI[c.name] = c.emoji; });
 const PAT_FREE_N = 3;
-const PAT_STEPS = ['1.0x 듣기', '0.75x 느리게', '따라 말하기!'];
+const PAT_STEPS = ['1.0x 듣기', '0.75x 느리게', '따라 말하기'];
 const PAT_PHON_KEY = 'malpop_phon_v1';
 const PAT_PAGE = 20;
 
@@ -284,7 +284,7 @@ function renderPatterns() {
         ? items.length + '개 중 ' + freeCount + '개 맛보기'
         : (PAT_CAT_EMOJI[patCat] || '') + ' ' + escHtml(patCat) + ' ' + patFiltered.length + '개') + '</span>' +
     '</div>' +
-    '<p class="pack-intro-desc">🔊 1.0x 듣기 → 🐢 0.75x 느리게 → 🎤 따라 말하기. 3번 반복하면 입에 붙어요!</p>';
+    '<p class="pack-intro-desc">1.0x 듣기 → 0.75x 느리게 → 따라 말하기. 3번 반복하면 입에 붙어요</p>';
   sc.appendChild(intro);
 
   const t = patTotals();
@@ -434,7 +434,7 @@ function renderRepeatStep(autoPlay) {
   mainBtn.classList.remove('playing', 'on');
 
   if (repCtx.done) {
-    stepLabel.textContent = '3 / 3 (' + PAT_STEPS[2] + ' 완주!)';
+    stepLabel.textContent = '3 / 3 (' + PAT_STEPS[2] + ' 완주)';
     mainBtn.textContent = '🔁 다시 하기';
     nextBtn.textContent = '닫기';
     say.hidden = true;
@@ -452,7 +452,7 @@ function renderRepeatStep(autoPlay) {
     say.textContent = '1회차 · 보통 속도(1.0x)로 예문 두 개를 들으며 리듬을 익혀요.';
   } else if (st === 2) {
     mainBtn.textContent = '🐢 0.75x로 듣기';
-    nextBtn.textContent = '다음 단계 → 따라 말하기!';
+    nextBtn.textContent = '다음 단계 → 따라 말하기';
     say.className = 'rep-say';
     say.hidden = false;
     say.textContent = '2회차 · 0.75x 느린 속도로 한 소리씩 따라가요.';
@@ -507,7 +507,7 @@ function startRepeatListen() {
 
   if (!SR) {
     say.className = 'rep-say rec';
-    say.innerHTML = '🎤 이 기기에서는 음성 인식이 안 돼요 — 직접 말하고 <b>“말했어요! 다음”</b>을 눌러요.';
+    say.innerHTML = '이 기기에서는 음성 인식이 안 돼요 — 직접 말하고 <b>“말했어요! 다음”</b>을 눌러요.';
     toast('음성 인식이 안 돼요 — “말했어요! 다음”을 누르면 돼요');
     return;
   }
@@ -532,8 +532,8 @@ function startRepeatListen() {
     (it.examples || []).forEach(ex => { score = Math.max(score, similarity(said, ex.text)); });
     const q = ' · “' + escHtml(said) + '”';
     say.className = 'rep-say rec' + (score < 55 ? ' bad' : '');
-    if (score >= 80) say.innerHTML = '🎉 <b>' + score + '% 일치!</b> 원어민처럼 자연스러워요' + q;
-    else if (score >= 55) say.innerHTML = '👍 <b>' + score + '% 일치</b> — 거의 다 왔어요!' + q;
+    if (score >= 80) say.innerHTML = '<b>' + score + '% 일치</b> 원어민처럼 자연스러워요' + q;
+    else if (score >= 55) say.innerHTML = '<b>' + score + '% 일치</b> — 거의 다 왔어요' + q;
     else say.innerHTML = '🔁 <b>' + score + '% 일치</b> — 다시 듣고 천천히 따라 해봐요' + q;
     if (score >= 55) {
       setTimeout(() => { if (repCtx && repCtx.step === 3 && !repCtx.done) completeRepeat(); }, 650);
@@ -580,7 +580,7 @@ function completeRepeat() {
   });
   document.getElementById('repDone').hidden = false;
   renderRepeatStep(false);
-  toast('🎉 패턴 3회 완주!');
+  toast('패턴 3회 완주');
   fireConfetti();
 }
 

@@ -86,7 +86,7 @@ const FLIRT_PACK = (function () {
   return {
     id: 'flirt', flag: '💘', name: '세계 작업·플러팅 멘트', tts: 'en-US',
     intro: '10개 언어 설렘·칭찬·DM 한마디 ' + lines.length.toLocaleString('ko-KR') + '개 — ' + breakdown,
-    tutors: [{ id: 'malpop', name: '말팝', img: 'assets/malpop-mascot.webp', tag: '10개 언어 설렘·플러팅', greet: '세계 어디서나 통하는 설렘 한마디 — 10개 언어 1,000개예요. 언어를 골라 들어보세요!' }],
+    tutors: [{ id: 'malpop', name: '말팝', img: 'assets/malpop-mascot.webp', tag: '10개 언어 설렘·플러팅', greet: '세계 어디서나 통하는 설렘 한마디 — 10개 언어 1,000개예요. 언어를 골라 들어보세요' }],
     lines: lines,
     per: per
   };
@@ -151,13 +151,13 @@ function scrollBottomPack() {
 }
 
 function startPackRepeat(c, line, btn, card) {
-  if (!SR) { toast('이 기기에서는 음성 인식을 쓸 수 없어요. 🔊 듣기로 따라 말해보세요!'); return; }
+  if (!SR) { toast('이 기기에서는 음성 인식을 쓸 수 없어요. 듣기로 따라 말해보세요'); return; }
   stopPackRec();
   if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
   packRec = new SR();
   packRec.lang = c.tts; packRec.interimResults = false; packRec.maxAlternatives = 1;
   packBtn = btn; btn.classList.add('on'); btn.textContent = '● 듣는 중…';
-  toast('이제 따라 말해보세요!');
+  toast('이제 따라 말해보세요');
   clearTimeout(packRecGuard);
   packRecGuard = setTimeout(() => {
     if (packRec) { stopPackRec(); toast('잘 안 들렸어요. 다시 말하거나 🔊 듣기로 따라 해보세요.'); }
@@ -171,15 +171,15 @@ function startPackRepeat(c, line, btn, card) {
     if (!res) { res = document.createElement('div'); res.className = 'lc-result'; card.appendChild(res); }
     res.classList.toggle('bad', score < 55);
     const q = ' · “' + escHtml(said) + '”';
-    if (score >= 80) res.innerHTML = '🎉 <b>' + score + '% 일치!</b> 원어민처럼 자연스러워요' + q;
-    else if (score >= 55) res.innerHTML = '👍 <b>' + score + '% 일치</b> — 거의 다 왔어요! 다시 듣고 한 번 더' + q;
+    if (score >= 80) res.innerHTML = '<b>' + score + '% 일치</b> 원어민처럼 자연스러워요' + q;
+    else if (score >= 55) res.innerHTML = '<b>' + score + '% 일치</b> — 거의 다 왔어요. 다시 듣고 한 번 더' + q;
     else res.innerHTML = '🔁 <b>' + score + '% 일치</b> — 🔊 듣기를 다시 듣고 천천히 따라 해봐요' + q;
     scrollBottomPack();
   };
   packRec.onerror = (ev) => {
     stopPackRec();
     if (ev && ev.error === 'not-allowed') toast('마이크 권한이 필요해요. 🔊 듣기로도 충분히 연습돼요.');
-    else if (ev && ev.error !== 'aborted') toast('잘 안 들렸어요. 다시 한 번 말해봐요!');
+    else if (ev && ev.error !== 'aborted') toast('잘 안 들렸어요. 다시 한 번 말해봐요');
   };
   packRec.onend = () => { if (packRec) stopPackRec(); };
   try { packRec.start(); } catch (e) { stopPackRec(); }

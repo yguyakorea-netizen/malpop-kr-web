@@ -24,24 +24,24 @@
   color:var(--ink); position:relative; z-index:1;
 }
 .hx-date{display:inline-flex; align-items:baseline; gap:4px; flex:none; white-space:nowrap}
-.hx-date b{font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums}
-.hx-date i{font-style:normal; font-size:10.5px; font-weight:800; letter-spacing:.02em; color:var(--hx-muted)}
+.hx-date b{font-size:16px; font-weight:600; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums}
+.hx-date i{font-style:normal; font-size:10.5px; font-weight:600; letter-spacing:.02em; color:var(--hx-muted)}
 .hx-rule{flex:none; width:1px; height:16px; background:#EADAC6}
-.hx-streak{flex:none; display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:var(--hx-ink-o); white-space:nowrap; line-height:1}
+.hx-streak{flex:none; display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:600; letter-spacing:-.01em; color:var(--hx-ink-o); white-space:nowrap; line-height:1}
 .hx-streak.zero{color:var(--hx-muted)}
 .hx-gap{flex:1 1 auto; min-width:0}
 .hx-dots{flex:none; display:inline-flex; align-items:center; gap:4px}
 .hx-dot{display:block; width:8px; height:8px; border-radius:50%; box-sizing:border-box;
-  border:1.4px solid var(--hx-dot); background:transparent; transition:background .25s ease,border-color .25s ease,transform .25s ease}
+  border:1px solid var(--hx-dot); background:transparent; transition:background .25s ease,border-color .25s ease,transform .25s ease}
 .hx-dot.is-on{background:var(--hx-o-d); border-color:var(--hx-o-d); transform:scale(1.12)}
-.hx-count{flex:none; font-size:10.5px; font-weight:800; color:var(--hx-muted); letter-spacing:.02em; font-variant-numeric:tabular-nums; white-space:nowrap; min-width:22px; text-align:right}
+.hx-count{flex:none; font-size:10.5px; font-weight:600; color:var(--hx-muted); letter-spacing:.02em; font-variant-numeric:tabular-nums; white-space:nowrap; min-width:22px; text-align:right}
 .hx-seal{flex:none; width:44px; height:44px; border-radius:50%; position:relative; display:grid; place-items:center;
-  border:1.5px dashed var(--hx-dot); background:var(--hx-cream); padding:0; cursor:pointer;
+  border:1px dashed var(--hx-dot); background:var(--hx-cream); padding:0; cursor:pointer;
   transition:border-color .3s ease,background .3s ease,box-shadow .3s ease,transform .3s ease}
 .hx-seal img{width:28px; height:28px; border-radius:50%; object-fit:cover; display:block;
   filter:grayscale(.55) opacity(.6); transition:filter .3s ease,opacity .3s ease}
 .hx-seal::after{content:""; position:absolute; inset:4px; border-radius:50%; border:1px dashed #E4D6C5; pointer-events:none; transition:border-color .3s ease,opacity .3s ease}
-.hx-bar.is-done .hx-seal{border:1.5px solid var(--hx-o-d); background:radial-gradient(circle at 35% 30%,#FFE7D6 0%,#FFF4E8 72%);
+.hx-bar.is-done .hx-seal{border:1px solid var(--hx-o-d); background:radial-gradient(circle at 35% 30%,#FFE7D6 0%,#FFF4E8 72%);
   transform:rotate(-7deg); box-shadow:0 8px 16px -12px rgba(232,90,25,.55)}
 .hx-bar.is-done .hx-seal::after{border-color:var(--hx-o); opacity:.65}
 .hx-bar.is-done .hx-seal img{filter:none; opacity:1}
@@ -81,13 +81,13 @@
 .hx-more > .hx-more-in > *:first-child{margin-top:8px}
 .hx-more-btn{display:flex; align-items:center; justify-content:center; gap:6px;
   width:100%; min-height:36px; margin:6px 0 0; padding:6px 10px; border-radius:999px;
-  color:var(--hx-muted); font-size:11.5px; font-weight:800; letter-spacing:.06em;
+  color:var(--hx-muted); font-size:11px; font-weight:600; letter-spacing:.06em;
   background:transparent; cursor:pointer; transition:color .2s ease,background .2s ease}
 .hx-more-btn:hover,.hx-more-btn:focus-visible{color:var(--ink); background:rgba(255,255,255,.6); outline:none}
 .hx-more-btn .hx-more-c{display:inline-block; font-size:10px; transition:transform .24s ease}
 .hx-more-btn.is-open .hx-more-c{transform:rotate(180deg)}
 .hx-more-btn .hx-more-n{min-width:16px; padding:1px 6px; border-radius:999px; background:#F0E7D6; color:var(--ink-2);
-  font-size:10px; font-weight:800; letter-spacing:0; line-height:1.35}
+  font-size:10px; font-weight:600; letter-spacing:0; line-height:1.35}
 
 /* ── PC 와이드(≥900px): WHY 히어로는 전체 폭 · 오늘 체험 미터는 슬림 가로 바 ── */
 @media (min-width:900px){

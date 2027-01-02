@@ -405,7 +405,7 @@
       body =
         '<div class="rp-stage">' +
           '<div class="rp-result ' + (ok ? 'is-ok' : 'is-no') + '">' +
-            '<div class="rp-result-head">' + (ok ? '✅ 완벽해요 — 자연스러운 답이에요!' : '❌ 아쉬워요 — 이 상황에선 어색해요') + '</div>' +
+            '<div class="rp-result-head">' + (ok ? '완벽해요 — 자연스러운 답이에요' : '아쉬워요 — 이 상황에선 어색해요') + '</div>' +
             '<p class="rp-result-react notranslate" translate="no">' + esc(ok ? s.react.ok : s.react.no) + '</p>' +
             (ok ? '' : '<p class="rp-result-why"><b>💡 왜?</b> ' + esc(badOpt && badOpt.why ? badOpt.why : '') + '</p>') +
           '</div>' +
@@ -420,7 +420,7 @@
               '</div>' +
             '</div>') +
           '<div class="rp-tip"><span class="rp-tip-tag">🎭 1줄 뉘앙스 팁</span><p class="rp-tip-text">' + esc(s.tip) + '</p></div>' +
-          '<div class="rp-badge"><div class="rp-badge-ico" aria-hidden="true">🎭</div><div class="rp-badge-title">3턴 완주!</div><div class="rp-badge-sub">좋아요 — 이 상황은 이제 내 것이에요.</div></div>' +
+          '<div class="rp-badge"><div class="rp-badge-ico" aria-hidden="true">🎭</div><div class="rp-badge-title">3턴 완주</div><div class="rp-badge-sub">좋아요 — 이 상황은 이제 내 것이에요.</div></div>' +
           '<div class="rp-foot-row">' +
             (nextId ? '<button type="button" class="rp-btn-ink" data-rp-open="' + esc(nextId) + '">다음 세트 ▶</button>' : '') +
             '<button type="button" class="rp-btn-line" data-rp-again="' + esc(s.id) + '">다시 하기</button>' +
