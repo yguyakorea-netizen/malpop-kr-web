@@ -741,6 +741,7 @@ body.phon-off .pat-phon{display:none !important}
 <link rel="stylesheet" href="stamp.css?v=20261231c">
 <link rel="stylesheet" href="hermes.css?v=20270102why1">
 <link rel="stylesheet" href="taboos.css?v=20270102taboos">
+<link rel="stylesheet" href="roleplay.css?v=20270102roleplay">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -1274,6 +1275,9 @@ body.phon-off .pat-phon{display:none !important}
 
   <!-- ════════ 🚫 문화·금기 20 — 한국인이 해외에서 꼭 알아야 할 것 (마운트: taboos-ui.js 가 #viewTaboos 를 그린다 · data-taboos-20.js 지연 로드 · 5 맛보기 / 15 Pro) ════════ -->
   <div id="taboosMount"></div>
+
+  <!-- ════════ 🎭 3턴 미니 롤플레이 10 — English 3턴 상황 회화 (마운트: roleplay-ui.js 가 #viewRoleplay 를 그린다 · data-roleplay-10.js 지연 로드 · 3 맛보기 / 7 Pro) ════════ -->
+  <div id="roleplayMount"></div>
 </div>
 
 <!-- ════════ PAYWALL ════════ -->
@@ -2227,6 +2231,10 @@ function openPaywall(reason) {
     $('#pwTitle').textContent = '문화·금기 20가지, 전부 열어볼까요?';
     sub.textContent = '10개국 × 2 = 20가지 (5가지 맛보기 / 15가지 Pro) · ❌ 하면 안 되는 것 · 💡 이유 · ✅ 대신 이렇게 말하세요(현지어 + 한글 발음 + 한국어 뜻) · 🔊 1.0x/🐢 0.8x 원어민 AI MP3';
     $('#pwCta').textContent = 'Pro로 시작하기';
+  } else if (pwReason === 'roleplay') {
+    $('#pwTitle').textContent = '🎭 3턴 미니 롤플레이 10세트, 전부 열어볼까요?';
+    sub.textContent = '10세트 (3세트 맛보기 / 7세트 Pro) · ① 상대방 질문 🔊1.0x/🐢0.8x 원어민 AI MP3 → ② 2지선다(어색한 답 vs 현지인 실제 답) → ③ 즉시 반응 + 1줄 뉘앙스 팁 + 🎭 3턴 완주 배지';
+    $('#pwCta').textContent = 'Pro로 시작하기';
   } else {
     $('#pwTitle').textContent = '오늘 1분이, 매일의 회화 습관이 돼요';
     sub.textContent = '무제한 대화 · 10개 언어 14,000문장 · 핵심 패턴 3,000개 · 필수 단어 5,000개 · 오늘의 1분 퀴즈 · 광고 제거';
@@ -2412,6 +2420,7 @@ window.MALPOP_QUIZ_OPTIONS = {
 <script src="drama-ui.js?v=1.1.0"></script>
 <script src="travel-lines-ui.js?v=1.1.0"></script>
 <script src="taboos-ui.js?v=20270102taboos"></script>
+<script src="roleplay-ui.js?v=20270102roleplay"></script>
 <script src="global-search.js?v=1.5.0"></script>
 <script src="tone-quiz-data.js?v=1.0.0"></script>
 <script src="srs-review.js?v=1.1.0"></script>
