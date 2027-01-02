@@ -7,7 +7,7 @@
      · patterns-*.js 10개 예문 6,000개 전수 → B2 맵 누락 0 · examples[0] 3,000개 누락 0
      · 런타임 MALPOP_AUDIO_MAP 31,713 (로컬 182 + B2 비중복 31,531) · 6,000 예문 모두 오디오 소스 확인
        (sample 36 + b2 5,964) · pat-001~003(en·zh·ja·es)·pat-001(6개국) 로컬 sample 1순위 유지
-     · index.html: tts.js?v=20270102b2pro31567 · smalltalk.js?v=20270102scroll1 · patterns-ui.js?v=20270102patfix1 ·
+     · index.html: tts.js?v=20270102b2pro31867 · smalltalk.js?v=20270102scroll1 · patterns-ui.js?v=20270102patfix1 ·
        #heroTrust 31,567개 · #packSticky · #packToTop · CSS 단일 스크롤·sticky 숨김·to-top
      · patterns-ui.js: patSpeakFirst / patPlayOne / pat-say / pat-ex-say (제목 🔊 → examples[0] 즉시 재생)
      · smalltalk.js: initPackScrollUX / centerPackChip / keepScroll
@@ -41,15 +41,15 @@ for i, a in enumerate(sys.argv):
     if a == '--shots' and i + 1 < len(sys.argv): SHOTS = sys.argv[i + 1]
 os.makedirs(SHOTS, exist_ok=True)
 
-VER_TTS = 'tts.js?v=20270102b2pro31567'
-VER_ST = 'smalltalk.js?v=20270102scroll1'
+VER_TTS = 'tts.js?v=20270102b2pro31867'
+VER_ST = 'smalltalk.js?v=20270102vibe1'
 VER_PAT = 'patterns-ui.js?v=20270102patfix1'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/kr/audio/b2/'
 LANGS10 = ('en', 'zh', 'ja', 'es', 'vi', 'th', 'fr', 'de', 'id', 'pt')
 TTS = {'en': 'en-US', 'zh': 'zh-CN', 'ja': 'ja-JP', 'es': 'es-ES', 'vi': 'vi-VN',
        'th': 'th-TH', 'fr': 'fr-FR', 'de': 'de-DE', 'id': 'id-ID', 'pt': 'pt-BR'}
 CLIPS = {c['file_id']: c for c in json.load(open(os.path.join(WORK, 'clips.json'), encoding='utf-8'))['clips']}
-EXPECTED_PERLANG = {'en': 3678, 'zh': 3104, 'ja': 3101, 'es': 3092, 'vi': 3110, 'th': 3095, 'fr': 3092, 'de': 3087, 'id': 3112, 'pt': 3096}
+EXPECTED_PERLANG = {'en': 3708, 'zh': 3134, 'ja': 3131, 'es': 3122, 'vi': 3140, 'th': 3125, 'fr': 3122, 'de': 3117, 'id': 3142, 'pt': 3126}
 # 전/후 실측(2027-01-02 라이브 BEFORE = probe_scroll, AFTER = 이번 QA 실측)
 BEFORE = {
     '1280x800': {'chrome_px': 413, 'sticky_bar_px': 377, 'banner_px': 36, 'cards_visible_px': 423, 'doc_overflow_px': 36},
@@ -104,12 +104,12 @@ def static_checks():
         assert m, name
         return json.loads(re.sub(r'/\*.*?\*/', '', m.group(1), flags=re.S))
     A = getmap('MALPOP_AUDIO_MAP'); S = getmap('MALPOP_AUDIO_SAMPLE_MAP'); B = getmap('MALPOP_AUDIO_B2_MAP')
-    check('static.tts.v4.2.header', 'v4.2 web' in tts and 'B2 PRO 31,567 MP3' in tts)
-    check('static.tts.b2map.31567', len(B) == 31567 and len(b2map['map']) == 31567 and B == b2map['map'], (len(B), len(b2map['map'])))
-    check('static.b2map.meta', b2map['count'] == 31567 and b2map.get('perLang') == EXPECTED_PERLANG
+    check('static.tts.v4.2.header', 'v4.3 web' in tts and 'B2 PRO 31,867 MP3' in tts)
+    check('static.tts.b2map.31867', len(B) == 31867 and len(b2map['map']) == 31867 and B == b2map['map'], (len(B), len(b2map['map'])))
+    check('static.b2map.meta', b2map['count'] == 31867 and b2map.get('perLang') == EXPECTED_PERLANG
           and b2map.get('kinds', {}).get('pattern') == 5966
           and b2map.get('waves', {}).get('wave26', {}).get('count') == 36
-          and len([k for k in b2map['waves'] if k.startswith('wave')]) == 26, b2map.get('kinds'))
+          and len([k for k in b2map['waves'] if k.startswith('wave')]) == 27 and b2map.get('waves', {}).get('wave27', {}).get('count') == 300 and b2map.get('kinds', {}).get('vibe') == 300, b2map.get('kinds'))
     # 36 new clips mapped to their id + ids free of dupes
     miss_new = [fid for fid, c in CLIPS.items() if B.get(c['key']) != fid]
     check('static.new36.ids', not miss_new and len(CLIPS) == 36, miss_new[:5])
@@ -138,11 +138,11 @@ def static_checks():
                     if key not in B: ex1_miss.append(key)
     check('static.pattern.examples.6000.b2.missing.0', tot == 6000 and not miss_b2, (tot, len(miss_b2), miss_b2[:3]))
     check('static.pattern.examples0.3000.b2.missing.0', ex1 == 3000 and not ex1_miss, (ex1, len(ex1_miss), ex1_miss[:3]))
-    check('static.runtime.audio_map.31713', len(M) == 31713 and not miss_rt, (len(M), len(miss_rt)))
+    check('static.runtime.audio_map.32013', len(M) == 32013 and not miss_rt, (len(M), len(miss_rt)))
     check('static.pattern.source.sample36+b2_5964', src == {'sample': 36, 'b2': 5964}, src)
 
     check('static.index.cachebust', VER_TTS in idx and VER_ST in idx and VER_PAT in idx)
-    check('static.index.heroTrust.31567', '원어민 AI MP3 31,567개 · by ONVIA' in idx and '31,531개' not in idx)
+    check('static.index.heroTrust.31867', '원어민 AI MP3 31,867개 · by ONVIA' in idx and '31,567개' not in idx)
     check('static.index.packSticky+ToTop', 'id="packSticky"' in idx and 'id="packToTop"' in idx and '#packSticky.is-hidden' in idx)
     check('static.patterns_ui.title_play', all(x in pat_ui for x in ('function patSpeakFirst', 'function patPlayOne', "className = 'pat-say'", 'pat-ex-say', 'is-sounding')))
     check('static.patterns_ui.no_blank_speak', 'speakPack(it.pattern' not in pat_ui and "speakPack(q[k], L.tts" in pat_ui)
@@ -178,7 +178,7 @@ def b2_checks():
         for page in s3.get_paginator('list_objects_v2').paginate(Bucket='malpop-audio', Prefix='kr/audio/b2/'):
             for o in page.get('Contents', []):
                 tot += 1; totb += o['Size']
-        check('b2.prefix.total.31587.341917344', tot == 31587 and totb == 341917344, (tot, totb))
+        check('b2.prefix.total.31887.347961456', tot == 31887 and totb == 347961456, (tot, totb))
         result['facts']['b2'] = {'new36': ok_n, 'etag_md5': etag_ok, 'prefix_objects': tot, 'prefix_bytes': totb}
     except Exception as e:  # noqa
         check('b2.check.exception', False, repr(e)[:200])

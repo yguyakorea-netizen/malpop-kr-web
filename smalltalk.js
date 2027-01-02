@@ -595,6 +595,7 @@ function renderPack(opts) {
   cta.querySelector('#packCtaBtn').addEventListener('click', () => openPaywall('pack'));
 
   try { ['ctabs', 'moodTabs'].forEach((id) => { const r = document.getElementById(id); if (r) r.dispatchEvent(new Event('scroll')); }); } catch (e) {}
+  try { if (window.__malpopVibe && typeof window.__malpopVibe.onPackRender === 'function') window.__malpopVibe.onPackRender(c, packFlirt, packSituation); } catch (e) {}
   appendPackCards();
 }
 
