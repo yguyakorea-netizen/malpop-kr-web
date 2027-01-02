@@ -110,7 +110,7 @@ function escHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/* 🔤 성조 윗첨자 엔진 v1.2 (malpop-phonetic.min.js) — 베트남어 6성조 · 중국어 4성조 */
+/* 🔤 성조 화살표 윗첨자 엔진 v1.3 (malpop-phonetic.min.js) — 베트남어 6성조 · 중국어 4성조 */
 function viHasToneMark(s) {
   try { return /[\u0300\u0301\u0309\u0303\u0323]/.test(String(s == null ? '' : s).toLowerCase().normalize('NFD')); }
   catch (e) { return /[\u00c0-\u00ff]/.test(String(s || '')); }
@@ -140,7 +140,7 @@ function toneLegendFor(langId) {
   try {
     if (window.MalPopPhonetic && window.MalPopPhonetic.toneLegend) return window.MalPopPhonetic.toneLegend(langId, 'ko') || '';
   } catch (e) {}
-  return langId === 'zh' ? '¹높게 ²올림 ³내렸다올림 ⁴내림' : (langId === 'vi' ? '²내림 ³올림 ⁴꺾임 ⁵끊어올림 ⁶무겁게' : '');
+  return langId === 'zh' ? '→높게 ↗올림 ∨내렸다올림 ↘내림' : (langId === 'vi' ? '↘내림 ↗올림 ∨꺾임 ∿끊어올림 ↓무겁게' : '');
 }
 
 /* 듣기 — MalPopTTS 브리지(tts.js). 엔진이 없으면 즉시 안내하고 onDone 호출(가짜 대기 없음) */
