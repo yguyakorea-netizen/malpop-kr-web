@@ -222,7 +222,7 @@
       '<div class="tb-block tb-say' + (unlocked ? '' : ' tb-blur') + '">' +
         '<span class="tb-tag">✅ 대신 이렇게 말하세요 <em class="tb-lang">' + esc(it.langName) + '</em></span>' +
         '<p class="tb-say-line notranslate" lang="' + esc(it.tts) + '" translate="no">' + esc(it.say) + '</p>' +
-        '<p class="tb-phon notranslate" translate="no">' + esc(it.phon) + '</p>' +
+        '<p class="tb-phon notranslate" translate="no">' + esc(it.lang === 'vi' ? window.malpopViTone(it.say, it.phon) : it.phon) + '</p>' +
         '<p class="tb-mean" translate="no">“' + esc(it.sayT) + '”</p>' +
         (unlocked
           ? '<div class="tb-actions">' +

@@ -110,6 +110,39 @@ function escHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/* 🔤 성조 윗첨자 엔진 v1.2 (malpop-phonetic.min.js) — 베트남어 6성조 · 중국어 4성조 */
+function viHasToneMark(s) {
+  try { return /[\u0300\u0301\u0309\u0303\u0323]/.test(String(s == null ? '' : s).toLowerCase().normalize('NFD')); }
+  catch (e) { return /[\u00c0-\u00ff]/.test(String(s || '')); }
+}
+function viTone(text, phon) {
+  var ph = (phon == null) ? '' : String(phon);
+  if (!ph || !window.MalPopPhonetic) return ph;
+  try {
+    var t = window.MalPopPhonetic.toneify('vi', text, ph);
+    if (t && t !== ph) return t;
+    var tx = String(text == null ? '' : text);
+    if (viHasToneMark(tx) && !/[0-9]/.test(tx) && !/[A-Z]{2,}/.test(tx)) {
+      var e = window.MalPopPhonetic.toNative('vi', tx, 'ko', '');
+      if (e) return e;
+    }
+  } catch (e) {}
+  return ph;
+}
+window.malpopViTone = function (text, phon) { return viTone(text, phon); };
+function zhHangTone(text, pinyin) {
+  try {
+    if (window.MalPopPhonetic && window.MalPopPhonetic.toNative) return window.MalPopPhonetic.toNative('zh', String(text == null ? '' : text), 'ko', String(pinyin == null ? '' : pinyin)) || '';
+  } catch (e) {}
+  return '';
+}
+function toneLegendFor(langId) {
+  try {
+    if (window.MalPopPhonetic && window.MalPopPhonetic.toneLegend) return window.MalPopPhonetic.toneLegend(langId, 'ko') || '';
+  } catch (e) {}
+  return langId === 'zh' ? '¹높게 ²올림 ³내렸다올림 ⁴내림' : (langId === 'vi' ? '²내림 ³올림 ⁴꺾임 ⁵끊어올림 ⁶무겁게' : '');
+}
+
 /* 듣기 — MalPopTTS 브리지(tts.js). 엔진이 없으면 즉시 안내하고 onDone 호출(가짜 대기 없음) */
 function speakPack(text, lang, onDone, rate) {
   const r = (typeof rate === 'number' && rate > 0) ? rate : 1.0;
@@ -328,7 +361,7 @@ function buildPackCard(c, line, i, num) {
     head.appendChild(makeSaveButton({
       key: 'line:' + L.id + ':' + srcIdx,
       type: 'line', lang: L.id, flag: L.flag, langName: L.name, i: srcIdx,
-      text: line.text, sub: line.pinyin || line.reading || (line.phonetic_ko ? '🔊 ' + line.phonetic_ko : ''), ko: line.ko, tag: line.tag, tts: L.tts
+      text: line.text, sub: line.pinyin || line.reading || (line.phonetic_ko ? '🔊 ' + (L.id === 'vi' ? viTone(line.text, line.phonetic_ko) : line.phonetic_ko) : ''), ko: line.ko, tag: line.tag, tts: L.tts
     }));
   }
   card.appendChild(head);
@@ -336,6 +369,10 @@ function buildPackCard(c, line, i, num) {
   if (line.pinyin) {
     const zh = document.createElement('p'); zh.className = 'lc-zh'; zh.lang = 'zh-CN'; zh.textContent = line.text; card.appendChild(zh);
     const pin = document.createElement('p'); pin.className = 'lc-pin'; pin.textContent = line.pinyin; card.appendChild(pin);
+    if (L.id === 'zh') {
+      const hgTxt = zhHangTone(line.text, line.pinyin);
+      if (hgTxt) { const hg = document.createElement('p'); hg.className = 'lc-hang'; hg.lang = 'ko'; hg.setAttribute('translate', 'no'); hg.textContent = hgTxt; card.appendChild(hg); }
+    }
   } else if (line.reading) {
     const jp = document.createElement('p'); jp.className = 'lc-jp'; jp.lang = 'ja-JP'; jp.textContent = line.text; card.appendChild(jp);
     const rd = document.createElement('p'); rd.className = 'lc-reading'; rd.textContent = line.reading; card.appendChild(rd);
@@ -343,7 +380,7 @@ function buildPackCard(c, line, i, num) {
   } else if (line.phonetic_ko) {
     /* 확장 7개 언어(es·vi·th·fr·de·id·pt) — 원어 + 쉬운 한글 발음 */
     const tx = document.createElement('p'); tx.className = 'lc-en'; tx.lang = L.tts; tx.textContent = line.text; card.appendChild(tx);
-    const ph = document.createElement('p'); ph.className = 'lc-pin lc-phon'; ph.textContent = '🔊 ' + line.phonetic_ko; card.appendChild(ph);
+    const ph = document.createElement('p'); ph.className = 'lc-pin lc-phon'; ph.textContent = '🔊 ' + (L.id === 'vi' ? viTone(line.text, line.phonetic_ko) : line.phonetic_ko); card.appendChild(ph);
   } else {
     const en = document.createElement('p'); en.className = 'lc-en'; en.lang = L.tts || 'en'; en.textContent = line.text; card.appendChild(en);
   }
@@ -524,7 +561,8 @@ function renderPack() {
         ? fmtCount(c.lines.length) + '개 중 ' + freeCount + '개 맛보기'
         : SITUATION_EMOJI[packSituation] + ' ' + escHtml(packSituation) + ' ' + fmtCount(packFiltered.length) + '개') + '</span>' +
     '</div>' +
-    '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(String(c.intro || '').replace('13가지 상황 × 100문장 = 1,300개', '21가지 상황 · 1,400개').replace('13가지 상황별', '21가지 상황별').replace('1,300개', '1,400개')) + '</p>';
+    '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(String(c.intro || '').replace('13가지 상황 × 100문장 = 1,300개', '21가지 상황 · 1,400개').replace('13가지 상황별', '21가지 상황별').replace('1,300개', '1,400개')) + '</p>' +
+    ((c.id === 'zh' || c.id === 'vi') && toneLegendFor(c.id) ? '<p class="tone-legend" translate="no">' + (c.id === 'zh' ? '중국어 성조 ' : '베트남어 성조 ') + toneLegendFor(c.id) + '</p>' : '');
   sc.appendChild(intro);
 
   const t = packTotals();

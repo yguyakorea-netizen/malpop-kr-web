@@ -103,7 +103,7 @@ function patExInner(ex, L, k) {
   h += '<p class="pat-ex-text" lang="' + L.tts + '">' + escHtml(ex.text) + '</p>';
   if (L.id === 'zh' && ex.pinyin) h += '<p class="pat-ex-pin" translate="no">' + escHtml(ex.pinyin) + '</p>';
   if (L.id === 'ja' && ex.reading) h += '<p class="pat-ex-read" translate="no">' + escHtml(ex.reading) + '</p>';
-  if (ex.phonetic_ko) h += '<p class="pat-ex-phon pat-phon" translate="no">🔊 ' + escHtml(ex.phonetic_ko) + '</p>';
+  if (ex.phonetic_ko) h += '<p class="pat-ex-phon pat-phon" translate="no">🔊 ' + escHtml(L.id === 'vi' ? window.malpopViTone(ex.text, ex.phonetic_ko) : ex.phonetic_ko) + '</p>';
   if (ex.ko) h += '<p class="pat-ex-ko" translate="no">' + escHtml(ex.ko) + '</p>';
   return h;
 }
@@ -126,7 +126,7 @@ function buildPatternCard(L, it, i) {
     head.appendChild(makeSaveButton({
       key: 'pat:' + L.id + ':' + i,
       type: 'pattern', lang: L.id, flag: L.flag, langName: L.name, i: i,
-      text: it.pattern, sub: it.phonetic_ko ? '🔊 ' + it.phonetic_ko : '', ko: it.meaning, tts: L.tts
+      text: it.pattern, sub: it.phonetic_ko ? '🔊 ' + (L.id === 'vi' ? window.malpopViTone(it.pattern, it.phonetic_ko) : it.phonetic_ko) : '', ko: it.meaning, tts: L.tts
     }));
   }
   card.appendChild(head);
@@ -140,7 +140,7 @@ function buildPatternCard(L, it, i) {
   if (it.phonetic_ko) {
     const ph = document.createElement('p');
     ph.className = 'pat-phon'; ph.setAttribute('translate', 'no');
-    ph.textContent = '🔊 ' + it.phonetic_ko;
+    ph.textContent = '🔊 ' + (L.id === 'vi' ? window.malpopViTone(it.pattern, it.phonetic_ko) : it.phonetic_ko);
     card.appendChild(ph);
   }
   const ko = document.createElement('p');
@@ -386,7 +386,7 @@ function openRepeat(langIdx, i) {
   patEl.textContent = it.pattern;
   patEl.setAttribute('lang', L.tts);
   const phonEl = document.getElementById('repPhon');
-  phonEl.textContent = '🔊 ' + (it.phonetic_ko || '');
+  phonEl.textContent = '🔊 ' + (it.phonetic_ko ? (L.id === 'vi' ? window.malpopViTone(it.pattern, it.phonetic_ko) : it.phonetic_ko) : '');
   phonEl.hidden = !it.phonetic_ko;
   document.getElementById('repKo').textContent = '“' + it.meaning + '”';
 

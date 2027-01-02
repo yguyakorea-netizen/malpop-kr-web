@@ -115,7 +115,7 @@
       var lines = D[lang].lines || [];
       for (var i = 0; i < lines.length; i++) {
         var ln = lines[i];
-        var sub = ln.pinyin || ln.romaji || ln.phonetic_ko || '';
+        var sub = ln.pinyin || ln.romaji || (lang === 'vi' ? window.malpopViTone(ln.text, ln.phonetic_ko) : ln.phonetic_ko) || '';
         var extra = [ln.tag, ln.tip, ln.reading, ln.phonetic_ko, ln.pinyin].join(' ');
         gsPush('sit', lang, { main: ln.text, sub: sub, mean: ln.ko, extra: extra, label: ln.tag, jv: ln.tag, speak: ln.text });
       }
@@ -131,7 +131,7 @@
         var ex0 = exs[0] ? exs[0].text : it.pattern;
         var exText = exs.map(function (x) { return [x.text, x.ko, x.phonetic_ko, x.pinyin, x.reading].join(' '); }).join(' ');
         gsPush('pat', lang, {
-          main: it.pattern, sub: it.phonetic_ko, mean: it.meaning,
+          main: it.pattern, sub: (lang === 'vi' && it.phonetic_ko) ? window.malpopViTone(it.pattern, it.phonetic_ko) : it.phonetic_ko, mean: it.meaning,
           extra: [it.category, exText].join(' '), label: it.category, jv: it.category, speak: ex0
         });
       }
@@ -329,7 +329,7 @@
         var sp = [];
         if (it.pinyin) sp.push(it.pinyin);
         if (it.reading && it.reading !== it.text) sp.push(it.reading);
-        if (it.phonetic_ko) sp.push(it.phonetic_ko);
+        if (it.phonetic_ko) sp.push(lang === 'vi' ? window.malpopViTone(it.text, it.phonetic_ko) : it.phonetic_ko);
         gsPush('voc', lang, {
           main: it.text, sub: sp.join(' · '), mean: it.ko,
           note: it.ex ? ('예문 · ' + it.ex + (it.ex_ko ? ' — ' + it.ex_ko : '')) : '',

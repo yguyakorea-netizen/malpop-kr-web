@@ -364,7 +364,7 @@ function buildVocabCard(L, it, i, num) {
     head.appendChild(makeSaveButton({
       key: 'voc:' + L.id + ':' + i,
       type: 'vocab', lang: L.id, flag: L.flag, langName: L.name, i: i, tag: '단어',
-      text: it.text, sub: it.phonetic_ko ? '🔊 ' + it.phonetic_ko : '', ko: it.ko, tts: L.tts
+      text: it.text, sub: it.phonetic_ko ? '🔊 ' + (L.id === 'vi' ? window.malpopViTone(it.text, it.phonetic_ko) : it.phonetic_ko) : '', ko: it.ko, tts: L.tts
     }));
   }
   card.appendChild(head);
@@ -411,7 +411,7 @@ function buildVocabCard(L, it, i, num) {
   const phon = document.createElement('p');
   phon.className = 'voc-phon';
   phon.setAttribute('translate', 'no');
-  phon.textContent = '🔊 ' + it.phonetic_ko;
+  phon.textContent = '🔊 ' + (L.id === 'vi' ? window.malpopViTone(it.text, it.phonetic_ko) : it.phonetic_ko);
   txt.appendChild(phon);
 
   const ko = document.createElement('p');
@@ -557,7 +557,7 @@ function vocFlashSrsAdd(it, L, i) {
     kind: 'vocab',
     front: it.text,
     meaning: it.ko,
-    phon: it.phonetic_ko || '',
+    phon: (L.id === 'vi' && it.phonetic_ko) ? window.malpopViTone(it.text, it.phonetic_ko) : (it.phonetic_ko || ''),
     tts: L.tts,
     flag: L.flag,
     langName: L.name,
@@ -840,13 +840,13 @@ function renderVocabFlash() {
           (illus ? '<img class="voc-flash-illus" src="' + vocEsc(illus) + '" alt="" width="320" height="320" loading="lazy" decoding="async">' : '') +
           '<p class="voc-word voc-flash-word" lang="' + L.tts + '" translate="no">' + vocEsc(it.text) + '</p>' +
           flashWordSub(it) +
-          '<p class="voc-phon voc-flash-phon" translate="no">🔊 ' + vocEsc(it.phonetic_ko) + '</p>' +
+          '<p class="voc-phon voc-flash-phon" translate="no">🔊 ' + vocEsc(L.id === 'vi' ? window.malpopViTone(it.text, it.phonetic_ko) : it.phonetic_ko) + '</p>' +
           '<button type="button" class="voc-flash-listen" id="vocFlashListen" aria-label="' + vocEsc(it.text) + ' 듣기">🔊 듣기</button>' +
         '</div>' +
         '<div class="voc-flash-face voc-flash-back">' +
           '<span class="voc-flash-side">뒷면 · 뜻 · 발음 · 예문</span>' +
           '<p class="voc-flash-ko">“' + vocEsc(it.ko) + '”</p>' +
-          '<p class="voc-phon voc-flash-phon" translate="no">🔊 ' + vocEsc(it.phonetic_ko) + '</p>' +
+          '<p class="voc-phon voc-flash-phon" translate="no">🔊 ' + vocEsc(L.id === 'vi' ? window.malpopViTone(it.text, it.phonetic_ko) : it.phonetic_ko) + '</p>' +
           '<div class="voc-ex voc-flash-ex">' +
             '<span class="pat-ex-n">예문</span>' +
             '<p class="voc-ex-text" lang="' + L.tts + '" translate="no">' + vocEsc(it.ex) + '</p>' +
