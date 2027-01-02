@@ -18,18 +18,18 @@
 "id": "id-ID-GadisNeural",
 "pt": "pt-BR-FranciscaNeural"
 },
-"count": 31531,
+"count": 31567,
 "perLang": {
-"en": 3672,
-"zh": 3098,
-"ja": 3095,
-"es": 3086,
-"vi": 3108,
-"th": 3093,
-"fr": 3090,
-"de": 3085,
-"id": 3110,
-"pt": 3094
+"en": 3678,
+"zh": 3104,
+"ja": 3101,
+"es": 3092,
+"vi": 3110,
+"th": 3095,
+"fr": 3092,
+"de": 3087,
+"id": 3112,
+"pt": 3096
 },
 "url": "https://f004.backblazeb2.com/file/malpop-audio/kr/audio/b2/<id>.mp3",
 "layers": [
@@ -31568,7 +31568,43 @@
 "vi-VN|đừng bận tâm": "voc-vi-500",
 "fr-FR|tant pis": "voc-fr-500",
 "id-ID|sudahlah": "voc-id-500",
-"pt-BR|não importa": "voc-pt-500"
+"pt-BR|não importa": "voc-pt-500",
+"en-US|Could you hold this for a second?": "pat-en-001-ex1",
+"en-US|Could you speak a little slower?": "pat-en-001-ex2",
+"en-US|Can you help me carry these boxes?": "pat-en-002-ex1",
+"en-US|Can you help me set up the Wi-Fi?": "pat-en-002-ex2",
+"en-US|Would you mind closing the window?": "pat-en-003-ex1",
+"en-US|Would you mind waiting a minute?": "pat-en-003-ex2",
+"zh-CN|你可以帮我一下吗？": "pat-zh-001-ex1",
+"zh-CN|你可以慢点说吗？": "pat-zh-001-ex2",
+"zh-CN|请帮我拿一下这个。": "pat-zh-002-ex1",
+"zh-CN|请帮我订一张票。": "pat-zh-002-ex2",
+"zh-CN|能不能便宜一点？": "pat-zh-003-ex1",
+"zh-CN|能不能换一个？": "pat-zh-003-ex2",
+"ja-JP|ちょっと見てもらえますか？": "pat-ja-001-ex1",
+"ja-JP|もう一度言ってもらえますか？": "pat-ja-001-ex2",
+"ja-JP|ここに書いてください。": "pat-ja-002-ex1",
+"ja-JP|少し待ってください。": "pat-ja-002-ex2",
+"ja-JP|窓を閉めていただけますか？": "pat-ja-003-ex1",
+"ja-JP|もう少しゆっくり話していただけますか？": "pat-ja-003-ex2",
+"es-ES|¿Me puedes ayudar con esto?": "pat-es-001-ex1",
+"es-ES|¿Me puedes prestar tu bolígrafo?": "pat-es-001-ex2",
+"es-ES|¿Podría repetirlo, por favor?": "pat-es-002-ex1",
+"es-ES|¿Podría abrir la ventana?": "pat-es-002-ex2",
+"es-ES|¿Me ayudas a llevar esta maleta?": "pat-es-003-ex1",
+"es-ES|¿Me ayudas a preparar la cena?": "pat-es-003-ex2",
+"vi-VN|Làm ơn nói chậm giúp tôi.": "pat-vi-001-ex1",
+"vi-VN|Làm ơn đóng cửa giúp tôi.": "pat-vi-001-ex2",
+"th-TH|ขอความช่วยเหลือหน่อย": "pat-th-001-ex1",
+"th-TH|ขอบัตรประชาชนหน่อย": "pat-th-001-ex2",
+"fr-FR|Est-ce que vous pouvez parler plus lentement ?": "pat-fr-001-ex1",
+"fr-FR|Est-ce que vous pouvez m'aider ?": "pat-fr-001-ex2",
+"de-DE|Kannst du mir helfen?": "pat-de-001-ex1",
+"de-DE|Kannst du das bitte wiederholen?": "pat-de-001-ex2",
+"id-ID|Bisa bantu saya?": "pat-id-001-ex1",
+"id-ID|Bisa ulangi lagi?": "pat-id-001-ex2",
+"pt-BR|Você pode me ajudar?": "pat-pt-001-ex1",
+"pt-BR|Você pode repetir, por favor?": "pat-pt-001-ex2"
 },
 "wave2Built": "2026-12-30-wave2",
 "waves": {
@@ -31737,6 +31773,12 @@
 "ex": 194,
 "vocab": 517,
 "scope": "단어장 5,000 잔여 517 전량 소진 — 단어 323 + 예문 194 (10개 언어 라운드로빈 · vocab-data.js + data-vocab-ext3k.js · voc-<lang>-NNN / -ex). 24차 커서(언어별 첫 미매핑 항목)에서 이어서: en voc-en-468~500 / ex 476~500 … pt voc-pt-467~500 / ex 483~500 · 잔여 0 · 단어장 100% 완주."
+},
+"wave26": {
+"count": 36,
+"pattern": 36,
+"pattern_examples": 36,
+"scope": "핵심 패턴 3,000 맨 앞 예문 누락 36 (patterns-*.js · audio/b2_map.json 대조 전수 스캔 · pat-<lang>-001-ex1~003-ex2): en·zh·ja·es pat-001~003 × 예문 2 = 24 + vi·th·fr·de·id·pt pat-001 × 예문 2 = 12 · 패턴 예문 5,966/5,966 → 예문 6,000/6,000 100% (누락 0) · 로컬 audio/sample 맛보기 36클립과 같은 문장(로컬 1순위 유지·B2 맵 완전성용)."
 }
 },
 "wave3Built": "2026-12-30-wave3",
@@ -31751,7 +31793,7 @@
 "wave12Built": "2027-01-01-wave12",
 "kinds": {
 "situation": 13857,
-"pattern": 5930,
+"pattern": 5966,
 "drama": 570,
 "humor": 486,
 "tone": 287,
@@ -31773,5 +31815,6 @@
 "wave22Built": "2027-01-02-wave22",
 "wave23Built": "2027-01-02-wave23",
 "wave24Built": "2027-01-02-wave24",
-"wave25Built": "2027-01-02-wave25"
+"wave25Built": "2027-01-02-wave25",
+"wave26Built": "2027-01-02-wave26"
 }

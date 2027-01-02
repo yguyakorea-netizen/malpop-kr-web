@@ -179,8 +179,18 @@ function similarity(a, b) {
 }
 
 function scrollBottomPack() {
-  const sc = document.getElementById('packScroll');
-  if (sc) requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; });
+  requestAnimationFrame(() => {
+    try { window.scrollTo(0, document.documentElement.scrollHeight); } catch (e) {}
+  });
+}
+
+/* 필터·언어 칩 레일을 가로로만 부드럽게 가운데 정렬 (문서 세로 스크롤을 건드리지 않는다) */
+function centerPackChip(rail, el) {
+  if (!rail || !el) return;
+  try {
+    const left = el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2;
+    rail.scrollLeft = Math.max(0, left);
+  } catch (e) {}
 }
 
 function startPackRepeat(c, line, btn, card) {
@@ -258,7 +268,11 @@ function ensureSitExt790(cb) {
     sitExtState = ok ? 'ready' : 'error';
     try { refreshPackLabels(); } catch (e) {}
     const pv = document.getElementById('viewPack');
-    if (ok && pv && !pv.hidden) { try { renderPack(); } catch (e) {} }
+    if (ok && pv && !pv.hidden) {
+      const y0 = window.scrollY || window.pageYOffset || 0;
+      try { renderPack({ keepScroll: true }); } catch (e) {}
+      try { window.scrollTo(0, y0); } catch (e) {}
+    }
     try { document.dispatchEvent(new CustomEvent('malpop:sit-ext-ready', { detail: { ok: ok } })); } catch (e) {}
     const q = sitExtQueue.splice(0);
     q.forEach((fn) => { try { fn(ok); } catch (e) {} });
@@ -315,6 +329,10 @@ function openPack(opts) {
   if (typeof hidePatterns === 'function') hidePatterns();
   const vs = document.getElementById('viewSaved'); if (vs) vs.hidden = true;
   packView.hidden = false;
+  try {
+    const stk = document.getElementById('packSticky'); if (stk) stk.classList.remove('is-hidden', 'is-stuck');
+    const tt = document.getElementById('packToTop'); if (tt) tt.classList.remove('show');
+  } catch (e) {}
   packIdx = 0;
   packFlirt = !!(opts && opts.flirt);
   packSituation = (opts && opts.situation) || (packFlirt ? FLIRT_TAG : '전체');
@@ -463,7 +481,7 @@ function appendPackCards() {
   }
 }
 
-function renderPack() {
+function renderPack(opts) {
   const tabs = document.getElementById('ctabs');
   tabs.innerHTML = '';
   const addLangTab = (key, flag, name, n, on, onClick) => {
@@ -489,7 +507,7 @@ function renderPack() {
     });
   });
   const onTab = tabs.querySelector('.on');
-  if (onTab && onTab.scrollIntoView) { try { onTab.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+  centerPackChip(tabs, onTab);
 
   const c = packFlirt ? FLIRT_PACK : SMALLTALK[packIdx];
   const tutor = currentTutor(c);
@@ -534,12 +552,12 @@ function renderPack() {
       moodTabs.appendChild(b);
     });
     const onMood = moodTabs.querySelector('.on');
-    if (onMood && onMood.scrollIntoView) { try { onMood.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+    centerPackChip(moodTabs, onMood);
   }
 
   const sc = document.getElementById('packScroll');
   sc.innerHTML = '';
-  sc.scrollTop = 0;
+  if (!(opts && opts.keepScroll)) { try { window.scrollTo(0, 0); } catch (e) {} }
 
   packCur = c;
   packFiltered = [];
@@ -576,6 +594,7 @@ function renderPack() {
   sc.appendChild(cta);
   cta.querySelector('#packCtaBtn').addEventListener('click', () => openPaywall('pack'));
 
+  try { ['ctabs', 'moodTabs'].forEach((id) => { const r = document.getElementById(id); if (r) r.dispatchEvent(new Event('scroll')); }); } catch (e) {}
   appendPackCards();
 }
 
@@ -583,6 +602,72 @@ document.getElementById('packBackBtn').addEventListener('click', () => {
   stopPackRec();
   showHome();
 });
+
+/* ── 🔥 상황 팩 스크롤 UX (2027-01-02): 단일 문서 스크롤 · 스크롤 내리면 상단 바 숨김 · ↑ 맨 위로 · 필터 레일 가로 스크롤 ── */
+(function initPackScrollUX() {
+  const view = document.getElementById('viewPack');
+  const sticky = document.getElementById('packSticky');
+  const toTop = document.getElementById('packToTop');
+  if (!view || !sticky || !toTop) return;
+
+  let lastY = 0, ticking = false;
+  const reduceMotion = (() => { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
+
+  function applyScroll() {
+    ticking = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    if (view.hidden) return;
+    sticky.classList.toggle('is-stuck', y > 4);
+    if (y <= 4) sticky.classList.remove('is-hidden');
+    else if (y > lastY + 4 && y > 120) sticky.classList.add('is-hidden');
+    else if (y < lastY - 4) sticky.classList.remove('is-hidden');
+    toTop.classList.toggle('show', y > 480);
+    lastY = y;
+  }
+  window.addEventListener('scroll', () => {
+    if (view.hidden) return;
+    if (!ticking) { ticking = true; requestAnimationFrame(applyScroll); }
+  }, { passive: true });
+
+  toTop.addEventListener('click', () => {
+    try { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  });
+
+  /* 필터 칩 레일: 데스크톱에서도 한 줄 유지 — 휠=가로 스크롤 · 마우스 드래그로도 밀기 */
+  ['ctabs', 'moodTabs'].forEach((id) => {
+    const rail = document.getElementById(id);
+    if (!rail) return;
+    /* 오른쪽 끝 페이드 마스크: 더 스크롤할 칩이 있을 때만 */
+    const updateRail = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      rail.classList.toggle('rail-end', max <= 1 || rail.scrollLeft >= max - 2);
+    };
+    rail.addEventListener('scroll', updateRail, { passive: true });
+    window.addEventListener('resize', updateRail);
+    requestAnimationFrame(updateRail);
+    rail.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (max <= 1) return;
+      const next = Math.max(0, Math.min(max, rail.scrollLeft + e.deltaY));
+      if (next !== rail.scrollLeft) { e.preventDefault(); rail.scrollLeft = next; }
+    }, { passive: false });
+    let down = false, sx = 0, sl = 0, dragged = 0;
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; dragged = 0; sx = e.clientX; sl = rail.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 5) { dragged = 1; rail.classList.add('dragging'); rail.scrollLeft = sl - dx; }
+    }, { passive: true });
+    const up = () => { down = false; rail.classList.remove('dragging'); };
+    window.addEventListener('pointerup', up, { passive: true });
+    window.addEventListener('pointercancel', up, { passive: true });
+    rail.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = 0; } }, true);
+  });
+})();
 
 refreshPackLabels();
 window.__malpop = Object.assign({}, window.__malpop || {}, {

@@ -1,5 +1,5 @@
 /* ═════════════════════════════════════════════════════════════
-   말팝 MalPop — 🔊 음성 재생 브리지 (v4.1 web — v1.3 MP3-first + v1.4 10개 언어 + v1.5 32 MP3 + v1.6 맛보기 샘플 150 MP3 + v1.7 Backblaze B2 PRO 500 MP3 + v1.8 B2 PRO 1,500 MP3 확장 + v1.9 B2 PRO 3,500 MP3 확장 + v2.0 B2 PRO 5,500 MP3 확장 + v2.1 B2 PRO 7,500 MP3 확장 + v2.2 B2 PRO 9,500 MP3 확장 + v2.3 B2 PRO 11,500 MP3 확장 + v2.4 B2 PRO 13,500 MP3 확장 + v2.5 B2 PRO 15,500 MP3 확장 + v2.6 B2 PRO 17,500 MP3 확장 + v2.7 B2 PRO 18,744 MP3 확장 + v2.8 B2 PRO 19,744 MP3 확장 + v2.9 B2 PRO 20,744 MP3 확장 + v3.0 B2 PRO 21,744 MP3 확장 + v3.1 B2 PRO 22,744 MP3 확장 + v3.2 B2 PRO 23,744 MP3 확장 + v3.3 B2 PRO 24,744 MP3 확장 + v3.4 B2 PRO 25,014 MP3 확장 + v3.5 B2 PRO 26,014 MP3 확장 + v3.6 B2 PRO 27,014 MP3 확장 + v3.7 B2 PRO 28,014 MP3 확장 + v3.8 B2 PRO 29,014 MP3 확장 + v3.9 B2 PRO 30,014 MP3 확장 + v4.0 B2 PRO 31,014 MP3 확장 + v4.1 B2 PRO 31,531 MP3 확장)
+   말팝 MalPop — 🔊 음성 재생 브리지 (v4.2 web — v1.3 MP3-first + v1.4 10개 언어 + v1.5 32 MP3 + v1.6 맛보기 샘플 150 MP3 + v1.7 Backblaze B2 PRO 500 MP3 + v1.8 B2 PRO 1,500 MP3 확장 + v1.9 B2 PRO 3,500 MP3 확장 + v2.0 B2 PRO 5,500 MP3 확장 + v2.1 B2 PRO 7,500 MP3 확장 + v2.2 B2 PRO 9,500 MP3 확장 + v2.3 B2 PRO 11,500 MP3 확장 + v2.4 B2 PRO 13,500 MP3 확장 + v2.5 B2 PRO 15,500 MP3 확장 + v2.6 B2 PRO 17,500 MP3 확장 + v2.7 B2 PRO 18,744 MP3 확장 + v2.8 B2 PRO 19,744 MP3 확장 + v2.9 B2 PRO 20,744 MP3 확장 + v3.0 B2 PRO 21,744 MP3 확장 + v3.1 B2 PRO 22,744 MP3 확장 + v3.2 B2 PRO 23,744 MP3 확장 + v3.3 B2 PRO 24,744 MP3 확장 + v3.4 B2 PRO 25,014 MP3 확장 + v3.5 B2 PRO 26,014 MP3 확장 + v3.6 B2 PRO 27,014 MP3 확장 + v3.7 B2 PRO 28,014 MP3 확장 + v3.8 B2 PRO 29,014 MP3 확장 + v3.9 B2 PRO 30,014 MP3 확장 + v4.0 B2 PRO 31,014 MP3 확장 + v4.1 B2 PRO 31,531 MP3 확장 + v4.2 B2 PRO 31,567 MP3 확장(패턴 맨 앞 예문 누락 36))
    재생 우선순위
      1) 내장 MP3 (assets/audio/free/*.mp3, 32개 + audio/sample/*.mp3, 150개) — 10개 언어(EN·中文·日本語·ES·VI·TH·FR·DE·ID·PT)
         맛보기 체험 스몰톡 30개 + 💘 플러팅 2개 + v1.6 맛보기 샘플 150개(패턴·미드·단어장·연결어·콩글리시·비즈니스·유머·눈치·온도·1분 대화 첫 노출).
@@ -42,6 +42,7 @@
         v3.9(2027-01-02): B2 스트림 +1,000 → 총 30,014개 — 단어장 5,000 잔여 2,517에서 10개 언어 라운드로빈 1,000(voc-<lang>-NNN/-ex · 단어 500 + 예문 500 · 언어별 단어 50 + 예문 50).
         v4.0(2027-01-02): B2 스트림 +1,000 → 총 31,014개 — 단어장 5,000 잔여 1,517에서 10개 언어 라운드로빈 1,000(voc-<lang>-NNN/-ex · 단어 500 + 예문 500 · 언어별 단어 50 + 예문 50).
         v4.1(2027-01-02): B2 스트림 +517 → 총 31,531개 — 단어장 5,000 잔여 517 전량 소진(단어 323 + 예문 194 · 10개 언어 라운드로빈 · 24차 커서에서 이어서 · 잔여 0 · 단어장 100% 완주).
+        v4.2(2027-01-02): B2 스트림 +36 → 총 31,567개 — 핵심 패턴 3,000 맨 앞 예문 누락 36(en·zh·ja·es pat-001~003 × 예문 2 = 24 + vi·th·fr·de·id·pt pat-001 × 예문 2 = 12 · pat-<lang>-001-ex1~003-ex2) → 10개 언어 예문 6,000/6,000 B2 맵 완전 커버(누락 0). 로컬 audio/sample 맛보기 36클립은 그대로 1순위(중복 키는 B2 맵에는 있고 MALPOP_AUDIO_MAP 은 로컬 경로 유지).
         성공하면 그대로 재생, B2가 403/네트워크 오류면 아래 2)로 넘어간다.
      2) Capacitor 네이티브 TTS (Android WebView) — @capacitor-community/text-to-speech
      3) Web Speech API speechSynthesis — 데스크톱/브라우저 미리보기
@@ -256,7 +257,7 @@
     if (!window.MALPOP_AUDIO_MAP[k]) window.MALPOP_AUDIO_MAP[k] = window.MALPOP_AUDIO_SAMPLE_MAP[k];
   });
   /* ── /v1.6 맛보기 샘플 맵 ── */
-  /* ── v1.7~v4.1(2027-01-02): ☁️ Backblaze B2 PRO MP3 31,531개 — 상황멘트 13,857 + 패턴 예문 5,930 + 미드 570 + 유머 486 + 눈치·온도 287 + 연결어 196 + 교정 182 + 비즈니스 190 + 여행 키트 24 + 단어장 9,809 ──
+  /* ── v1.7~v4.2(2027-01-02): ☁️ Backblaze B2 PRO MP3 31,567개 — 상황멘트 13,857 + 패턴 예문 5,966 + 미드 570 + 유머 486 + 눈치·온도 287 + 연결어 196 + 교정 182 + 비즈니스 190 + 여행 키트 24 + 단어장 9,809 ──
      1차 500(v1.7) = 상황멘트(data-*.js) 각 언어 앞부분 PRO 50문장(sit-<lang>-0003~0052, en은 0053까지)
      2차 +1,000(v1.8) = ① 상황멘트 각 언어 다음 PRO 50문장(sit-<lang>-0053~0102, en 0054~0104 · idx 58 skip) 500
                         ② 핵심 패턴(patterns-*.js) 각 언어 패턴 #4~#28 × 예문 2 = 50예문 (pat-<lang>-004-ex1~pat-<lang>-028-ex2) 500
@@ -289,8 +290,8 @@
                           ⑥ 필수 단어장 5,000 잔여 라운드로빈 292 (vocab-data.js + data-vocab-ext3k.js · voc-<lang>-NNN / -ex · 단어 150 + 예문 142 · 10개 언어 균등)
      15차 +1,000(v3.1) = 필수 단어장 5,000 잔여 9,517에서 10개 언어 라운드로빈 1,000 (vocab-data.js + data-vocab-ext3k.js · voc-<lang>-NNN / -ex) — 단어 500 + 예문 500
                           (언어별 단어 50 + 예문 50 = 100 · 50라운드 × 10개 언어 · en voc-en-018~067 / ex 018~068 … pt voc-pt-017~066 / ex 016~071 · 14차 커서에서 이어서)
-     언어별 31,531키 = en 3672 · zh 3098 · ja 3095 · es 3086 · vi 3108 · th 3093 · fr 3090 · de 3085 · id 3110 · pt 3094
-       (상황멘트 13,857 + 패턴 예문 5,930 + 미드 570 + 유머 486 + 눈치·온도 287 + 연결어 196 + 교정 182 + 비즈니스 190 + 여행 키트 24 + 단어장 9,809)
+     언어별 31,567키 = en 3678 · zh 3104 · ja 3101 · es 3092 · vi 3110 · th 3095 · fr 3092 · de 3087 · id 3112 · pt 3096
+       (상황멘트 13,857 + 패턴 예문 5,966 + 미드 570 + 유머 486 + 눈치·온도 287 + 연결어 196 + 교정 182 + 비즈니스 190 + 여행 키트 24 + 단어장 9,809)
      16차 +1,000(v3.2) = 필수 단어장 5,000 잔여 8,517에서 10개 언어 라운드로빈 1,000 (vocab-data.js + data-vocab-ext3k.js · voc-<lang>-NNN / -ex) — 단어 500 + 예문 500
                           (언어별 단어 50 + 예문 50 = 100 · 50라운드 × 10개 언어 · en voc-en-068~117 / ex 069~121 … pt voc-pt-067~116 / ex 072~124 · 15차 커서에서 이어서)
      17차 +1,000(v3.3) = 필수 단어장 5,000 잔여 7,517에서 10개 언어 라운드로빈 1,000 (vocab-data.js + data-vocab-ext3k.js · voc-<lang>-NNN / -ex) — 단어 500 + 예문 500
@@ -311,9 +312,10 @@
                           (언어별 단어 50 + 예문 50 = 100 · 50라운드 × 10개 언어 · en voc-en-418~467 / ex 426~475 … pt voc-pt-417~466 / ex 433~482 · 23차 커서에서 이어서)
      25차 +517(v4.1 · 피날레) = 필수 단어장 5,000 잔여 517 전량 소진 (vocab-data.js + data-vocab-ext3k.js · voc-<lang>-NNN / -ex) — 단어 323 + 예문 194 · 단어장 100% 완주
                           (10개 언어 라운드로빈 · en voc-en-468~500 / ex 476~500 · zh 471~500 / 480~500 · ja 469~500 / 481~500 · es 468~500 / 486~500 · vi 467~500 / 478~500 · th 473~499 / 480~500 · fr 467~500 / 486~500 · de 468~500 / 487~500 · id 467~500 / 479~500 · pt 467~500 / 483~500 · 24차 커서에서 이어서 · 잔여 0)
+     26차 +36(v4.2 · 패턴 무음 수리) = 핵심 패턴 3,000 맨 앞 예문 36 (patterns-*.js · pat-<lang>-001-ex1~003-ex2 · en·zh·ja·es pat-001~003 × 예문 2 = 24 + vi·th·fr·de·id·pt pat-001 × 예문 2 = 12) → 패턴 예문 6,000/6,000 B2 맵 100% (누락 0)
      로컬 audio/sample·assets/audio/free(182개)에 없는 PRO 카드만 스트림:
      https://f004.backblazeb2.com/file/malpop-audio/kr/ + audio/b2/<id>.mp3 (버킷 malpop-audio · public · CORS·Range · audio/mpeg).
-     재생 순서: 로컬 MP3 → B2 스트림 → 스마트 보이스(speechSynthesis / Capacitor TTS). 미러: audio/b2_map.json (31,531키). ── */
+     재생 순서: 로컬 MP3 → B2 스트림 → 스마트 보이스(speechSynthesis / Capacitor TTS). 미러: audio/b2_map.json (31,567키). ── */
   window.MALPOP_AUDIO_B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/kr/';
   window.MALPOP_AUDIO_B2_DIR = 'audio/b2/';
   window.MALPOP_AUDIO_B2_MAP = {
@@ -31847,7 +31849,44 @@
     "vi-VN|đừng bận tâm": "voc-vi-500",
     "fr-FR|tant pis": "voc-fr-500",
     "id-ID|sudahlah": "voc-id-500",
-    "pt-BR|não importa": "voc-pt-500"
+    "pt-BR|não importa": "voc-pt-500",
+    /* v4.2(2027-01-02): 핵심 패턴 맨 앞 예문 36 — B2 맵 누락 0 (en·zh·ja·es pat-001~003 × 예문 2 = 24 + vi·th·fr·de·id·pt pat-001 × 예문 2 = 12) */
+    "en-US|Could you hold this for a second?": "pat-en-001-ex1",
+    "en-US|Could you speak a little slower?": "pat-en-001-ex2",
+    "en-US|Can you help me carry these boxes?": "pat-en-002-ex1",
+    "en-US|Can you help me set up the Wi-Fi?": "pat-en-002-ex2",
+    "en-US|Would you mind closing the window?": "pat-en-003-ex1",
+    "en-US|Would you mind waiting a minute?": "pat-en-003-ex2",
+    "zh-CN|你可以帮我一下吗？": "pat-zh-001-ex1",
+    "zh-CN|你可以慢点说吗？": "pat-zh-001-ex2",
+    "zh-CN|请帮我拿一下这个。": "pat-zh-002-ex1",
+    "zh-CN|请帮我订一张票。": "pat-zh-002-ex2",
+    "zh-CN|能不能便宜一点？": "pat-zh-003-ex1",
+    "zh-CN|能不能换一个？": "pat-zh-003-ex2",
+    "ja-JP|ちょっと見てもらえますか？": "pat-ja-001-ex1",
+    "ja-JP|もう一度言ってもらえますか？": "pat-ja-001-ex2",
+    "ja-JP|ここに書いてください。": "pat-ja-002-ex1",
+    "ja-JP|少し待ってください。": "pat-ja-002-ex2",
+    "ja-JP|窓を閉めていただけますか？": "pat-ja-003-ex1",
+    "ja-JP|もう少しゆっくり話していただけますか？": "pat-ja-003-ex2",
+    "es-ES|¿Me puedes ayudar con esto?": "pat-es-001-ex1",
+    "es-ES|¿Me puedes prestar tu bolígrafo?": "pat-es-001-ex2",
+    "es-ES|¿Podría repetirlo, por favor?": "pat-es-002-ex1",
+    "es-ES|¿Podría abrir la ventana?": "pat-es-002-ex2",
+    "es-ES|¿Me ayudas a llevar esta maleta?": "pat-es-003-ex1",
+    "es-ES|¿Me ayudas a preparar la cena?": "pat-es-003-ex2",
+    "vi-VN|Làm ơn nói chậm giúp tôi.": "pat-vi-001-ex1",
+    "vi-VN|Làm ơn đóng cửa giúp tôi.": "pat-vi-001-ex2",
+    "th-TH|ขอความช่วยเหลือหน่อย": "pat-th-001-ex1",
+    "th-TH|ขอบัตรประชาชนหน่อย": "pat-th-001-ex2",
+    "fr-FR|Est-ce que vous pouvez parler plus lentement ?": "pat-fr-001-ex1",
+    "fr-FR|Est-ce que vous pouvez m'aider ?": "pat-fr-001-ex2",
+    "de-DE|Kannst du mir helfen?": "pat-de-001-ex1",
+    "de-DE|Kannst du das bitte wiederholen?": "pat-de-001-ex2",
+    "id-ID|Bisa bantu saya?": "pat-id-001-ex1",
+    "id-ID|Bisa ulangi lagi?": "pat-id-001-ex2",
+    "pt-BR|Você pode me ajudar?": "pat-pt-001-ex1",
+    "pt-BR|Você pode repetir, por favor?": "pat-pt-001-ex2"
   };
   Object.keys(window.MALPOP_AUDIO_B2_MAP).forEach(function (k) {
     if (!window.MALPOP_AUDIO_MAP[k]) {

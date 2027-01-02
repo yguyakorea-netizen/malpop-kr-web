@@ -98,12 +98,17 @@ function applyPatPhon() {
 }
 
 /* ── 패턴 카드 HTML 조각 ── */
-function patExInner(ex, L, k) {
+function patExInner(ex, L, k, playable) {
   let h = '<span class="pat-ex-n">예문 ' + (k + 1) + '</span>';
   h += '<p class="pat-ex-text" lang="' + L.tts + '">' + escHtml(ex.text) + '</p>';
   if (L.id === 'zh' && ex.pinyin) h += '<p class="pat-ex-pin" translate="no">' + escHtml(ex.pinyin) + '</p>';
   if (L.id === 'ja' && ex.reading) h += '<p class="pat-ex-read" translate="no">' + escHtml(ex.reading) + '</p>';
-  if (ex.phonetic_ko) h += '<p class="pat-ex-phon pat-phon" translate="no">🔊 ' + escHtml(L.id === 'vi' ? window.malpopViTone(ex.text, ex.phonetic_ko) : ex.phonetic_ko) + '</p>';
+  if (ex.phonetic_ko) {
+    const say = playable
+      ? '<button type="button" class="pat-ex-say" data-ex-idx="' + k + '" aria-label="예문 ' + (k + 1) + ' 듣기" aria-pressed="false" title="예문 ' + (k + 1) + ' 듣기">🔊</button> '
+      : '🔊 ';
+    h += '<p class="pat-ex-phon pat-phon" translate="no">' + say + escHtml(L.id === 'vi' ? window.malpopViTone(ex.text, ex.phonetic_ko) : ex.phonetic_ko) + '</p>';
+  }
   if (ex.ko) h += '<p class="pat-ex-ko" translate="no">' + escHtml(ex.ko) + '</p>';
   return h;
 }
@@ -137,12 +142,30 @@ function buildPatternCard(L, it, i) {
   main.textContent = it.pattern;
   card.appendChild(main);
 
+  /* 🔊 패턴 제목 듣기 (v1.9): 빈칸(___)을 읽지 않고 첫 번째 원어민 예문(examples[0])을 바로 재생 */
+  const sayRow = document.createElement('div');
+  sayRow.className = 'pat-say-row';
+  if (!locked) {
+    const sayBtn = document.createElement('button');
+    sayBtn.type = 'button';
+    sayBtn.className = 'pat-say';
+    sayBtn.setAttribute('aria-label', '패턴 첫 번째 예문으로 듣기');
+    sayBtn.setAttribute('aria-pressed', 'false');
+    sayBtn.title = '첫 번째 예문 듣기';
+    sayBtn.textContent = '🔊';
+    sayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      patSpeakFirst(it, L, sayBtn);
+    });
+    sayRow.appendChild(sayBtn);
+  }
   if (it.phonetic_ko) {
     const ph = document.createElement('p');
     ph.className = 'pat-phon'; ph.setAttribute('translate', 'no');
-    ph.textContent = '🔊 ' + (L.id === 'vi' ? window.malpopViTone(it.pattern, it.phonetic_ko) : it.phonetic_ko);
-    card.appendChild(ph);
+    ph.textContent = (locked ? '🔊 ' : '') + (L.id === 'vi' ? window.malpopViTone(it.pattern, it.phonetic_ko) : it.phonetic_ko);
+    sayRow.appendChild(ph);
   }
+  if (sayRow.childNodes.length) card.appendChild(sayRow);
   const ko = document.createElement('p');
   ko.className = 'pat-ko'; ko.setAttribute('translate', 'no');
   ko.textContent = '“' + it.meaning + '”';
@@ -151,8 +174,16 @@ function buildPatternCard(L, it, i) {
   const exs = document.createElement('div');
   exs.className = 'pat-exs';
   exs.innerHTML = (it.examples || []).map((ex, k) =>
-    '<div class="pat-ex">' + patExInner(ex, L, k) + '</div>'
+    '<div class="pat-ex">' + patExInner(ex, L, k, !locked) + '</div>'
   ).join('');
+  if (!locked) {
+    exs.querySelectorAll('.pat-ex-say').forEach((b) => {
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        patSpeakExample(it, L, parseInt(b.dataset.exIdx, 10) || 0, b);
+      });
+    });
+  }
   card.appendChild(exs);
 
   if (locked) {
@@ -305,12 +336,61 @@ function renderPatterns() {
 /* 카드의 🔊 듣기 — 예문 두 개를 1.0x로 읽어 준다 */
 let patCardSeq = 0;
 let patPlaying = null; // { btn, seq }
+/* 🔉 제목·예문 단일 듣기 (v1.9): 클릭한 문장 하나만 즉시 재생 */
+let patSaySeq = 0;
+let patSayBtn = null;
+function resetPatSayBtn(btn) {
+  if (!btn) return;
+  btn.classList.remove('playing');
+  btn.setAttribute('aria-pressed', 'false');
+  const host = btn.closest('.pat-card, .rep-card');
+  if (host) host.querySelectorAll('.pat-ex.is-sounding').forEach((el) => el.classList.remove('is-sounding'));
+}
+function stopPatSay() {
+  patSaySeq++;
+  if (patSayBtn) { resetPatSayBtn(patSayBtn); patSayBtn = null; }
+}
+function patPlayOne(text, L, btn) {
+  patCardSeq++;
+  if (patPlaying) { resetPatListenBtn(patPlaying.btn); patPlaying = null; }
+  stopPatSay();
+  if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
+  const seq = ++patSaySeq;
+  patSayBtn = btn;
+  btn.classList.add('playing');
+  btn.setAttribute('aria-pressed', 'true');
+  if (btn.dataset.exIdx != null) {
+    const exEl = btn.closest('.pat-ex');
+    if (exEl) exEl.classList.add('is-sounding');
+  } else {
+    const card = btn.closest('.pat-card');
+    const firstEx = card ? card.querySelector('.pat-ex') : null;
+    if (firstEx) firstEx.classList.add('is-sounding');
+  }
+  speakPack(text, L.tts, (res) => {
+    if (seq !== patSaySeq) return;
+    stopPatSay();
+  }, 1.0);
+}
+/* 패턴 제목의 🔊 — 빈칸(___) 대신 첫 번째 원어민 예문을 즉시 재생 */
+function patSpeakFirst(it, L, btn) {
+  const ex0 = (it.examples || [])[0];
+  if (!ex0) return;
+  patPlayOne(ex0.text, L, btn);
+}
+/* 예문의 🔊 — 그 예문 하나만 즉시 재생 */
+function patSpeakExample(it, L, k, btn) {
+  const ex = (it.examples || [])[k];
+  if (!ex) return;
+  patPlayOne(ex.text, L, btn);
+}
 function resetPatListenBtn(btn) {
   if (!btn) return;
   btn.classList.remove('playing');
   btn.textContent = '🔊 듣기';
 }
 function patSpeakCard(it, L, btn) {
+  stopPatSay();
   const seq = ++patCardSeq;
   if (patPlaying && patPlaying.btn !== btn) resetPatListenBtn(patPlaying.btn);
   patPlaying = { btn: btn, seq: seq };
@@ -336,6 +416,7 @@ function openPatterns() {
   stopTimer(); stopSpeech(); stopListening(); stopPackRec();
   if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
   patCardSeq++;
+  stopPatSay();
   el.viewHome.hidden = true; el.viewChat.hidden = true;
   const vpk = document.getElementById('viewPack'); if (vpk) vpk.hidden = true;
   const vs = document.getElementById('viewSaved'); if (vs) vs.hidden = true;
@@ -347,6 +428,7 @@ function openPatterns() {
 function hidePatterns() {
   patView.hidden = true;
   patCardSeq++;
+  stopPatSay();
   patPlaying = null;
   if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
 }
@@ -369,6 +451,7 @@ function repExHtml(ex, L, k) {
 function openRepeat(langIdx, i) {
   stopPackRec();
   patCardSeq++;
+  stopPatSay();
   patPlaying = null;
   if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
   repCtx = { langIdx: langIdx, i: i, step: 1, done: false };

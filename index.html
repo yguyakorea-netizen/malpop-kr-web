@@ -738,6 +738,55 @@ body.phon-off .pat-phon{display:none !important}
   #ctabs > *, #tutorTabs > *, #moodTabs > *,
   .vocab-view.flash-mode #vocabLangTabs > *, .vocab-view.flash-mode #vocabCatTabs > * { scroll-snap-align: start; }
 }
+
+/* ───────── 🎯 패턴 카드 🔊 듣기 버튼 (v1.9 · 2027-01-02): 제목은 첫 예문(examples[0])을 즉시 재생 ───────── */
+.pat-say-row{display:flex;align-items:center;gap:7px;margin-top:4px;min-height:28px}
+.pat-say{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--coral-soft);border:1px solid var(--coral-line);color:var(--coral-d);font-size:13px;line-height:1;transition:transform .12s ease,background .15s ease}
+.pat-say:hover{background:#FFE4DB}
+.pat-say:active{transform:scale(.94)}
+.pat-say.playing{background:var(--coral-cta);border-color:var(--coral-cta);color:#fff;animation:patSayPulse 1s ease-in-out infinite}
+.pat-say-row .pat-phon{margin-top:0}
+.pat-ex-say{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:4px;border-radius:50%;background:var(--coral-soft);border:1px solid var(--coral-line);color:var(--coral-d);font-size:11px;line-height:1;vertical-align:-3px;transition:transform .12s ease,background .15s ease}
+.pat-ex-say:active{transform:scale(.94)}
+.pat-ex-say.playing{background:var(--coral-cta);border-color:var(--coral-cta);color:#fff}
+.pat-ex.is-sounding{box-shadow:0 0 0 1.5px var(--coral);background:#FFFAF5}
+body.phon-off .pat-ex-say{display:none}
+@keyframes patSayPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+
+/* ───────── 🔥 상황(스몰톡) 스크롤 UX — 2027-01-02: 단일 스크롤 + 슬림 sticky(스크롤 내리면 숨김) + ↑ 맨 위로 ───────── */
+#viewPack.pack{display:block;height:auto;min-height:100dvh;overflow:visible}
+#packSticky{position:sticky;top:0;z-index:25;background:var(--bg);transition:transform .24s ease;will-change:transform}
+#packSticky.is-hidden{transform:translateY(-100%);pointer-events:none}
+#packSticky.is-stuck{box-shadow:0 10px 22px -20px rgba(21,36,63,.55)}
+#viewPack .pack-top{padding:8px 14px 6px}
+#viewPack .modetabs{margin:0 14px 6px;padding:3px}
+#viewPack .mode-tab{height:32px}
+#viewPack #ctabs,#viewPack #moodTabs{display:flex;flex-wrap:nowrap;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;touch-action:pan-x pan-y}
+#viewPack #tutorTabs{overflow-y:hidden}
+#viewPack #ctabs::-webkit-scrollbar,#viewPack #moodTabs::-webkit-scrollbar{display:none}
+#viewPack #ctabs{padding:2px 30px 6px 14px}
+#viewPack #tutorTabs{padding:0 14px 6px}
+#viewPack #moodTabs{padding:0 30px 8px 14px;gap:5px}
+#viewPack #ctabs,#viewPack #moodTabs{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+#viewPack #ctabs.rail-end,#viewPack #moodTabs.rail-end{-webkit-mask-image:none;mask-image:none}
+#viewPack #ctabs .ctab,#viewPack #moodTabs .mtab{flex:none;width:auto}
+#viewPack #ctabs.dragging,#viewPack #moodTabs.dragging{cursor:grabbing;user-select:none}
+#packScroll.pack-scroll{overflow:visible;flex:none;padding-bottom:calc(var(--nav-h) + 34px + env(safe-area-inset-bottom))}
+body.admob-on #packScroll.pack-scroll{padding-bottom:calc(var(--nav-h) + 86px + env(safe-area-inset-bottom))}
+.pack-to-top{position:fixed;right:16px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);z-index:30;width:42px;height:42px;border-radius:50%;background:var(--card);color:var(--ink-2);border:1px solid var(--line);box-shadow:0 10px 22px -14px rgba(21,36,63,.45);font-size:17px;font-weight:800;line-height:1;display:grid;place-items:center;opacity:0;transform:translateY(8px) scale(.94);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.pack-to-top.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.pack-to-top:active{transform:scale(.94)}
+body.admob-on .pack-to-top{bottom:calc(var(--nav-h) + 52px + env(safe-area-inset-bottom) + 14px)}
+@media (min-width:900px){
+  #viewPack .pack-top{padding:8px 36px 6px}
+  #viewPack .modetabs{margin:0 36px 6px}
+  #viewPack #ctabs{padding:2px 36px 6px}
+  #viewPack #tutorTabs{padding:0 36px 6px}
+  #viewPack #moodTabs{padding:0 36px 6px}
+  .pack-to-top{right:calc((100vw - 1080px)/2 + 24px);bottom:calc(var(--nav-h) + 18px)}
+  body.admob-on .pack-to-top{bottom:calc(var(--nav-h) + 52px + 18px)}
+}
+@media (prefers-reduced-motion:reduce){#packSticky{transition:none}.pack-to-top{transition:none}.pat-say.playing{animation:none}}
 </style>
 <link rel="stylesheet" href="quiz.css">
 <link rel="stylesheet" href="stamp.css?v=20261231c">
@@ -909,7 +958,7 @@ body.phon-off .pat-phon{display:none !important}
           <audio id="whyAudio" preload="none"></audio>
         </div>
       </div>
-      <p class="hero-trust" id="heroTrust">24,270개 검색 · 원어민 AI MP3 31,531개 · by ONVIA</p>
+      <p class="hero-trust" id="heroTrust">24,270개 검색 · 원어민 AI MP3 31,567개 · by ONVIA</p>
     </div>
 
     <div class="meter">
@@ -1085,6 +1134,7 @@ body.phon-off .pat-phon{display:none !important}
 
   <!-- ════════ SMALL TALK PACK ════════ -->
   <section id="viewPack" class="pack" hidden aria-label="해외 스몰톡·작업멘트">
+    <div class="pack-sticky" id="packSticky">
     <header class="pack-top">
       <button class="icon-btn" id="packBackBtn" aria-label="뒤로">←</button>
       <div class="chat-title"><b>🔥 해외 스몰톡·작업멘트</b><span id="packSubtitle">MalPop · 10개 언어 센스 한마디 14,000개</span></div>
@@ -1097,7 +1147,9 @@ body.phon-off .pat-phon{display:none !important}
     <div class="ctabs" id="ctabs" role="tablist" aria-label="언어 선택"></div>
     <div class="ttabs" id="tutorTabs" role="tablist" aria-label="튜터 선택"></div>
     <div class="mtabs" id="moodTabs" role="tablist" aria-label="상황 필터"></div>
+    </div>
     <div class="pack-scroll" id="packScroll"></div>
+    <button type="button" class="pack-to-top" id="packToTop" aria-label="맨 위로">↑</button>
   </section>
 
   <!-- ════════ PATTERNS 3,000 ════════ -->
@@ -1389,7 +1441,7 @@ body.phon-off .pat-phon{display:none !important}
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="tts.js?v=20270102b2pro31531"></script>
+<script src="tts.js?v=20270102b2pro31567"></script>
 <script>
 'use strict';
 /* ─────────────────────────────────────────────────────────────
@@ -2392,8 +2444,8 @@ wireBackButton();
 <script src="patterns-pt.js"></script>
 <script src="saved.js"></script>
 <script src="malpop-phonetic.min.js?v=20270102v12"></script>
-<script src="smalltalk.js?v=20270102tones12"></script>
-<script src="patterns-ui.js?v=20270102tones12"></script>
+<script src="smalltalk.js?v=20270102scroll1"></script>
+<script src="patterns-ui.js?v=20270102patfix1"></script>
 <script src="vocab-ui.js?v=20270102tones12"></script>
 <script src="culture-humor-data.js?v=2.0"></script>
 <script src="culture-humor-ui.js?v=2.0"></script>
