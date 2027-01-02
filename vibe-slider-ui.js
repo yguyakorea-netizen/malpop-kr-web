@@ -1,7 +1,7 @@
 /* ═════════════════════════════════════════════════════════════
    말팝 MalPop (kr.malpop.com) — 🌡️ 말투 슬라이더(Vibe) · 말투 온도계 카드 (v1.0 · 2027-01-02)
    · 데이터: data-vibe-10lang.js (window.MALPOP_KR_VIBE) — 10개 언어 × 10세트 × 3단계 = 100세트 · 300문장
-   · 화면: 🔥 상황(viewPack) 각 언어 탭 상단(#packScroll 맨 위)에 #vibeSliderCard 를 끼운다
+   · 화면: 🔥 상황(viewPack) 각 언어 탭에서 검색·카테고리 아코디언 바로 아래(#packIntro 앞)에 #vibeSliderCard 를 끼운다 (2027-01-02 아코디언 개편)
        — smalltalk.js renderPack() 끝에서 window.__malpopVibe.onPackRender(c, packFlirt) 를 호출(1줄 훅)
        — 첫 화면(홈)은 그대로: 복잡도 +0 · 홈 배너 추가 0
    · 카드: 🌡️ 말투 온도계 · 상황(세트) 칩 10개 · 온도 슬라이더(range 0..2) + 1/2/3단계 칩
@@ -149,11 +149,13 @@
     else toastMsg('이 말투 세트는 Pro에서 열려요');
   }
 
-  /* ── 카드 마운트: #packScroll 맨 위(인트로 앞)에 끼운다 ── */
+  /* ── 카드 마운트: 검색·카테고리 아코디언(#sitAccordion) 아래 · 인트로(#packIntro) 바로 앞에 끼운다 (2027-01-02) ── */
   function mountCard() {
     var sc = $('packScroll');
     if (!sc) return null;
-    if (card && card.parentNode === sc && sc.firstChild === card) return card;
+    var anchor = document.getElementById('packIntro');
+    if (anchor && anchor.parentNode !== sc) anchor = null;
+    if (card && card.parentNode === sc && (anchor ? card.nextElementSibling === anchor : sc.firstChild === card)) return card;
     if (!card) {
       card = document.createElement('section');
       card.id = 'vibeSliderCard';
@@ -189,7 +191,8 @@
         '</div>' +
         '<p class="vb-foot" id="vbFoot"></p>';
     }
-    if (sc.firstChild !== card) sc.insertBefore(card, sc.firstChild);
+    if (anchor) { if (card.nextElementSibling !== anchor) sc.insertBefore(card, anchor); }
+    else if (sc.firstChild !== card) sc.insertBefore(card, sc.firstChild);
     if (!card.getAttribute('data-vb-wired')) {
       card.setAttribute('data-vb-wired', '1');
       wire();

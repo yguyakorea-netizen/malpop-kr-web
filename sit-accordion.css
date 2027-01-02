@@ -1,0 +1,89 @@
+/* ═════════════════════════════════════════════════════════════
+   MalPop kr (kr.malpop.com) — 🔥 상황 14,000 · 검색창 + 1줄 카테고리 아코디언 UX (v1.0 · 2027-01-02)
+   · 말팝 크림(#FBF5EA) · 아이보리 카드(#FFFFFF) · 딥네이비(#15243F) · 샌드골드(#FFF1D4/#94570B/#F2D79E) 토큰 그대로
+   · 상단 검색 입력창(#sitSearchInput) → 1줄 카테고리 아코디언(#sitAccordion) → 하위 상황 칩 → 문장 카드
+   · 기존 카드(.line-card)·오디오·Pro 잠금·말투 온도계 카드는 그대로 재사용
+   ═════════════════════════════════════════════════════════════ */
+
+/* ── 검색 입력창 (sticky 헤더 안 · 기존 상황 칩 레일 자리) ── */
+#viewPack #moodTabs{display:none !important}
+.sit-search{display:flex;padding:0 14px 8px;flex:none}
+.sit-search-box{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(21,36,63,.04);transition:border-color .15s ease,box-shadow .15s ease}
+.sit-search-box:focus-within{border-color:#E2C88F;box-shadow:0 0 0 3px rgba(242,215,158,.28)}
+.sit-search-ico{flex:none;width:18px;height:18px;color:var(--ink-3);display:block}
+.sit-search-in{flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);padding:0;letter-spacing:-.01em;-webkit-appearance:none;appearance:none}
+.sit-search-in::placeholder{color:var(--ink-3);font-weight:600;opacity:.92}
+.sit-search-in::-webkit-search-cancel-button,.sit-search-in::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.sit-search-in:focus-visible{outline:none}
+.sit-search-clear{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg-2);color:var(--ink-2);font-size:16px;font-weight:700;line-height:1;display:grid;place-items:center}
+.sit-search-clear:active{transform:scale(.94)}
+
+/* ── 1줄 카테고리 아코디언 ── */
+#sitAccordion{grid-column:1 / -1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.sit-item{position:relative}
+.sit-item + .sit-item{border-top:1px solid var(--line)}
+.sit-row{width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;min-height:60px;text-align:left;background:transparent;transition:background .15s ease}
+.sit-row:hover{background:#FFFBF4}
+.sit-row:active{background:var(--bg-2)}
+.sit-row:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+.sit-item.open > .sit-row{background:#FFFBF4}
+.sit-ico{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--sand);color:var(--sand-ink)}
+.sit-ico svg{width:20px;height:20px;display:block}
+.sit-ico.tint-1{background:var(--sand);color:var(--sand-ink)}
+.sit-ico.tint-2{background:var(--sky);color:var(--sky-ink)}
+.sit-ico.tint-3{background:var(--mint);color:var(--mint-ink)}
+.sit-ico.tint-4{background:var(--coral-soft);color:var(--coral-d)}
+.sit-ico.tint-5{background:#F0E9FC;color:#5A3CA8}
+.sit-ico.tint-6{background:#FFE7EE;color:#A62B54}
+.sit-row-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sit-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.25}
+.sit-sub{display:block;font-size:12px;font-weight:600;color:var(--ink-3);line-height:1.3;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sit-chev{flex:none;width:18px;height:18px;color:var(--ink-3);display:grid;place-items:center;transition:transform .26s ease,color .2s ease}
+.sit-chev svg{width:18px;height:18px;display:block}
+.sit-item.open .sit-chev{transform:rotate(180deg);color:var(--coral-d)}
+
+/* ── 펼침 패널 (grid-template-rows 0fr→1fr 부드러운 높이 애니메이션) ── */
+.sit-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.25,.8,.3,1)}
+.sit-item.open > .sit-panel{grid-template-rows:1fr}
+.sit-panel-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s linear .3s}
+.sit-item.open .sit-panel-in{visibility:visible;transition:visibility 0s}
+.sit-panel-body{display:flex;flex-direction:column;gap:10px;padding:2px 12px 14px;background:linear-gradient(180deg,#FFFBF4 0%,#FFFDF9 100%);border-top:1px solid var(--line)}
+
+/* 하위 상황 칩 */
+.sit-chips{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:10px 0 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sit-chips::-webkit-scrollbar{display:none}
+.sit-chip{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.sit-chip:active{transform:scale(.97)}
+.sit-chip .sit-chip-n{font-size:10.5px;font-weight:800;opacity:.65}
+.sit-chip.on{background:var(--coral-soft);border-color:var(--coral-line);color:var(--coral-d)}
+
+/* 문장 카드 목록 */
+.sit-cards{display:flex;flex-direction:column;gap:10px}
+.sit-cards .more-btn,.sit-res-cards .more-btn{width:100%}
+
+/* ── 검색 결과 ── */
+#sitSearchPanel{grid-column:1 / -1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.sit-res-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.sit-res-head b{min-width:0;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sit-res-n{flex:none;font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.sit-res-cats{display:flex;flex-wrap:wrap;gap:6px}
+.sit-chip-cat{min-height:34px}
+.sit-res-cards{display:flex;flex-direction:column;gap:10px}
+.sit-res-none{padding:2px 2px 0;font-size:12px;font-weight:600;color:var(--ink-3);line-height:1.45}
+.sit-empty{background:var(--card);border:1px dashed var(--sand-line);border-radius:20px;padding:22px 16px;text-align:center;box-shadow:var(--shadow)}
+.sit-empty-ico{display:block;font-size:22px;line-height:1;margin-bottom:6px}
+.sit-empty b{display:block;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.sit-empty p{margin-top:4px;font-size:12px;font-weight:600;color:var(--ink-3);line-height:1.5}
+.sit-empty p b{display:inline;font-size:12px;color:var(--ink-2)}
+
+/* ── 데스크톱(≥900px) — 같은 1080px 폭 · 문장 카드 2열 ── */
+@media (min-width:900px){
+  .sit-search{padding:0 36px 8px}
+  .sit-row{padding:11px 16px;min-height:62px}
+  .sit-panel-body{padding:2px 16px 16px}
+  .sit-cards,.sit-res-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .sit-cards > .more-btn,.sit-res-cards > .more-btn{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){
+  .sit-panel,.sit-chev{transition:none}
+}

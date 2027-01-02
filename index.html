@@ -794,6 +794,7 @@ body.admob-on .pack-to-top{bottom:calc(var(--nav-h) + 52px + env(safe-area-inset
 <link rel="stylesheet" href="taboos.css?v=20270102taboos">
 <link rel="stylesheet" href="roleplay.css?v=20270102roleplay">
 <link rel="stylesheet" href="vibe-slider.css?v=20270102vibe1">
+<link rel="stylesheet" href="sit-accordion.css?v=20270102acc1">
 <link rel="stylesheet" href="commute.css?v=20270102cm1">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
@@ -1151,6 +1152,13 @@ body.admob-on .pack-to-top{bottom:calc(var(--nav-h) + 52px + env(safe-area-inset
     </div>
     <div class="ctabs" id="ctabs" role="tablist" aria-label="언어 선택"></div>
     <div class="ttabs" id="tutorTabs" role="tablist" aria-label="튜터 선택"></div>
+    <div class="sit-search" role="search" aria-label="상황·표현 검색">
+      <div class="sit-search-box">
+        <svg class="sit-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5"/></svg>
+        <input id="sitSearchInput" class="sit-search-in" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="표현이나 상황을 검색해 보세요" aria-label="상황·표현 검색">
+        <button type="button" class="sit-search-clear" id="sitSearchClear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+    </div>
     <div class="mtabs" id="moodTabs" role="tablist" aria-label="상황 필터"></div>
     </div>
     <div class="pack-scroll" id="packScroll"></div>
@@ -2458,7 +2466,7 @@ wireBackButton();
 <script src="patterns-pt.js"></script>
 <script src="saved.js"></script>
 <script src="malpop-phonetic.min.js?v=20270102v13"></script>
-<script src="smalltalk.js?v=20270102vibe1"></script>
+<script src="smalltalk.js?v=20270102acc1"></script>
 <script src="patterns-ui.js?v=20270102patfix1"></script>
 <script src="vocab-ui.js?v=20270102tones12"></script>
 <script src="culture-humor-data.js?v=2.0"></script>
@@ -2491,7 +2499,7 @@ window.MALPOP_QUIZ_OPTIONS = {
 <script src="taboos-ui.js?v=20270102tones12"></script>
 <script src="roleplay-ui.js?v=20270102roleplay"></script>
 <script src="data-vibe-10lang.js?v=20270102vibe1"></script>
-<script src="vibe-slider-ui.js?v=20270102vibe1"></script>
+<script src="vibe-slider-ui.js?v=20270102acc1"></script>
 <script src="global-search.js?v=20270102tones12"></script>
 <script src="tone-quiz-data.js?v=1.0.0"></script>
 <script src="srs-review.js?v=1.1.0"></script>

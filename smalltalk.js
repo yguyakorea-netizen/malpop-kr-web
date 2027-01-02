@@ -59,6 +59,42 @@ const SITUATION_EMOJI = {};
 const SITUATION_CLASS = {};
 PACK_SITUATIONS.forEach(s => { SITUATION_EMOJI[s.name] = s.emoji; SITUATION_CLASS[s.name] = s.cls; });
 
+/* ═════════════════════════════════════════════════════════════
+   🔥 상황 14,000 · v4.0 (2027-01-02) — 검색 입력창 + 1줄 카테고리 아코디언 UX
+   · 최상단 검색(#sitSearchInput) → 일치하는 하위 상황 칩 + 문장 카드 즉시 표시
+   · 카테고리 9개(#sitAccordion) 1줄 접힘(기본 전체 접힘) → 누르면 하위 상황 칩 → 문장 카드
+   · 기존 line.tag 29개를 빠짐없이 한 번씩 묶음 (언어별로 있는 태그만 표시 · 문장 삭제 0건)
+   · 카드·오디오·Pro 잠금·즐겨찾기·말투 슬라이더·성조 표기는 buildPackCard 그대로 재사용
+   ═════════════════════════════════════════════════════════════ */
+const SIT_GROUPS = [
+  { key: 'daily',  name: '인사·일상', icon: 'chat',      tint: 'tint-1', sub: '아침 인사, 감사, 날씨, 가벼운 스몰톡…', tags: ['일상·인사', '인사', '스몰톡'] },
+  { key: 'cafe',   name: '카페·식당', icon: 'coffee',    tint: 'tint-2', sub: '자리 요청, 주문, 추천, 계산·포장…', tags: ['카페·식당', '카페', '음식'] },
+  { key: 'shop',   name: '쇼핑·직구', icon: 'bag',       tint: 'tint-3', sub: '가격·할인, 사이즈, 배송, 환불·교환…', tags: ['쇼핑', '직구·환불'] },
+  { key: 'travel', name: '여행·숙박', icon: 'plane',     tint: 'tint-4', sub: '공항·탑승구, 체크인, 길 찾기, 짐…', tags: ['여행·공항', '여행', '숙박', '길 찾기'] },
+  { key: 'move',   name: '이동·전화', icon: 'phone',     tint: 'tint-2', sub: '전화 연결, 받기, 렌트카·주유·주차…', tags: ['전화', '운전·렌트카'] },
+  { key: 'tour',   name: '관광·공연', icon: 'camera',    tint: 'tint-5', sub: '사진 부탁, 셀카, 팝업·티켓, 굿즈…', tags: ['관광·촬영', '팝업·공연'] },
+  { key: 'heart',  name: '감정·관계', icon: 'heart',     tint: 'tint-6', sub: '설렘 멘트, 칭찬, 고백·사과, 화해…', tags: ['감정 표현', '설렘 멘트', '고백·사과', '다정·화해', '웃긴 드립'] },
+  { key: 'work',   name: '일·생활',   icon: 'briefcase', tint: 'tint-1', sub: '회의·일정, AI·파일, SNS·DM, 집·반려…', tags: ['비즈니스', 'AI·업무', 'SNS·댓글', '집·부동산', '반려·육아'] },
+  { key: 'help',   name: '도움·긴급', icon: 'siren',     tint: 'tint-4', sub: '병원·약국, 구급차, 분실·도난, 대사관…', tags: ['병원·긴급', '긴급 상황', '응급·분실'] }
+];
+/* 카테고리 미니 아이콘 — 24px 라인 SVG (currentColor · tint 배경 위에서 상속) */
+const SIT_ICON_SVG = {
+  chat: '<path d="M4 5.5h16v10.5H10l-4.5 3.5v-3.5H4z"/><circle cx="8.4" cy="10.7" r=".95" fill="currentColor" stroke="none"/><circle cx="12" cy="10.7" r=".95" fill="currentColor" stroke="none"/><circle cx="15.6" cy="10.7" r=".95" fill="currentColor" stroke="none"/>',
+  coffee: '<path d="M5 9h11v5.4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.4h1.8a2.4 2.4 0 0 1 0 4.8H16"/><path d="M4.5 21h12"/><path d="M8.2 6.2c0-1 .8-1.3.8-2.4M11.8 6.2c0-1 .8-1.3.8-2.4"/>',
+  bag: '<path d="M5.6 8.5h12.8l-1 11.5H6.6z"/><path d="M9 8.5a3 3 0 0 1 6 0"/>',
+  plane: '<path d="M21 4L3.5 11l6.5 2.2L12.5 20z"/><path d="M10 13.2L21 4"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  camera: '<path d="M4 8.5h3.2L8.8 6h6.4l1.6 2.5H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.8" r="3.2"/>',
+  heart: '<path d="M12 20.2s-7.3-4.7-7.3-10A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 7.3 3.3c0 5.3-7.3 10-7.3 10z"/>',
+  briefcase: '<rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M9 7.5V5.6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.9"/><path d="M3 13h18"/>',
+  siren: '<path d="M6.5 17.5v-5.2a5.5 5.5 0 0 1 11 0v5.2z"/><path d="M4.5 17.5h15"/><path d="M5 19.8h14"/><path d="M12 2.8v2.2"/><path d="M5.4 6.2l1.4 1.4"/><path d="M18.6 6.2l-1.4 1.4"/>'
+};
+const SIT_CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg>';
+function sitIcon(name) {
+  const d = SIT_ICON_SVG[name] || SIT_ICON_SVG.chat;
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
+}
+
 /* data-{en,zh,ja,es,vi,th,fr,de,id,pt}.js 에서 조립 (영어 → 중국어 → 일본어 → 스페인어 → 베트남어 → 태국어 → 프랑스어 → 독일어 → 인도네시아어 → 포르투갈어) */
 const SMALLTALK_IDS = ['en', 'zh', 'ja', 'es', 'vi', 'th', 'fr', 'de', 'id', 'pt'];
 const SMALLTALK = SMALLTALK_IDS
@@ -336,9 +372,15 @@ function openPack(opts) {
   packIdx = 0;
   packFlirt = !!(opts && opts.flirt);
   packSituation = (opts && opts.situation) || (packFlirt ? FLIRT_TAG : '전체');
+  sitOpenGroup = null;
+  sitSubTag = '전체';
+  sitClearSearchInput();
+  sitQuery = '';
   renderPack();
   ensureSitExt790();
-  try { window.scrollTo(0, 0); } catch (e) {}
+  const gi = sitOpenGroup ? sitItemEl(sitOpenGroup) : null;
+  if (gi) requestAnimationFrame(() => sitScrollToItem(gi));
+  else { try { window.scrollTo(0, 0); } catch (e) {} }
 }
 
 /* 홈 💘 세계 작업·플러팅 멘트 카드 → 설렘 멘트 필터 + 10개 언어 합본으로 바로 열기 */
@@ -455,30 +497,392 @@ function buildPackCard(c, line, i, num) {
   return card;
 }
 
-/* 다음 30장을 붙이고, 남았으면 '더 보기' 버튼을 유지한다 (CTA 앞에) */
-function appendPackCards() {
-  const sc = document.getElementById('packScroll');
-  const c = packCur;
-  if (!sc || !c) return;
-  const cta = sc.querySelector('.pack-cta');
-  const oldMore = sc.querySelector('.more-btn');
-  if (oldMore) oldMore.remove();
-  const end = Math.min(packFiltered.length, packRendered + PACK_PAGE);
-  const frag = document.createDocumentFragment();
-  for (let k = packRendered; k < end; k++) {
-    const idx = packFiltered[k];
-    frag.appendChild(buildPackCard(c, c.lines[idx], idx, k));
+const SIT_PAGE = 30;
+let sitQuery = '';
+let sitOpenGroup = null;    // 열린 아코디언 카테고리 key (null = 전체 접힘)
+let sitSubTag = '전체';     // 열린 카테고리 안 선택된 하위 상황(태그) 또는 '전체'
+let sitGroupsCur = [];      // 현재 언어의 카테고리 목록
+let sitPanelState = null;   // { idxs, rendered, container, moreBtn, c }
+let sitSearchState = null;  // { hits, rendered, container, moreBtn, c }
+
+function sitFold(s) {
+  try { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+  catch (e) { return String(s == null ? '' : s).toLowerCase(); }
+}
+function sitReduceMotion() {
+  try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+}
+function sitStickyH() {
+  const st = document.getElementById('packSticky');
+  return st ? (st.getBoundingClientRect().height || 0) : 0;
+}
+function sitScrollToItem(item) {
+  if (!item) return;
+  const st = document.getElementById('packSticky');
+  if (st) st.classList.remove('is-hidden');
+  const y = Math.max(0, window.scrollY + item.getBoundingClientRect().top - sitStickyH() - 8);
+  try { window.scrollTo({ top: y, behavior: sitReduceMotion() ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+}
+function sitEnsureVisible(item) {
+  if (!item) return;
+  const st = document.getElementById('packSticky');
+  const r = item.getBoundingClientRect();
+  const topLimit = (st && !st.classList.contains('is-hidden')) ? st.getBoundingClientRect().bottom : 0;
+  if (r.top < topLimit - 2 || r.top > window.innerHeight - 170) sitScrollToItem(item);
+}
+function sitGroupForTag(groups, tag) {
+  for (let i = 0; i < groups.length; i++) if (groups[i].tags.indexOf(tag) >= 0) return groups[i];
+  return null;
+}
+function sitGroupsFor(c) {
+  if (packFlirt) {
+    return [{ key: 'flirt', name: '설렘 멘트', icon: 'heart', tint: 'tint-6', sub: '10개 언어 설렘·칭찬·DM 한마디…', tags: ['설렘 멘트'], counts: { '설렘 멘트': c.lines.length }, total: c.lines.length }];
   }
-  sc.insertBefore(frag, cta);
-  packRendered = end;
-  if (packRendered < packFiltered.length) {
+  const counts = {};
+  c.lines.forEach((l) => { counts[l.tag] = (counts[l.tag] || 0) + 1; });
+  const out = [];
+  SIT_GROUPS.forEach((g) => {
+    const tags = g.tags.filter((t) => counts[t]);
+    if (!tags.length) return;
+    const gm = { key: g.key, name: g.name, icon: g.icon, tint: g.tint, sub: g.sub, tags: tags, counts: {}, total: 0 };
+    tags.forEach((t) => { gm.counts[t] = counts[t]; gm.total += counts[t]; });
+    out.push(gm);
+  });
+  return out;
+}
+function sitSyncMoodTabs(val) {
+  const mt = document.getElementById('moodTabs');
+  if (!mt) return;
+  mt.querySelectorAll('.mtab').forEach((b) => {
+    const on = b.dataset.mood === val;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function sitSetSituation(val) {
+  packSituation = val;
+  sitSyncMoodTabs(val);
+}
+function sitAccordionEl() { return document.getElementById('sitAccordion'); }
+function sitItemEl(key) {
+  const acc = sitAccordionEl();
+  if (!acc || !key) return null;
+  return acc.querySelector('.sit-item[data-group="' + String(key).replace(/"/g, '') + '"]');
+}
+function sitCloseItem(item) {
+  if (!item) return;
+  item.classList.remove('open');
+  const panel = item.querySelector('.sit-panel');
+  const row = item.querySelector('.sit-row');
+  if (panel) { panel.inert = true; panel.setAttribute('aria-hidden', 'true'); }
+  if (row) row.setAttribute('aria-expanded', 'false');
+}
+
+/* 열린 카테고리 안 문장 카드 — 30장씩 붙이고 '더 보기' 유지 */
+function sitAppendPanelPage() {
+  const st = sitPanelState;
+  if (!st) return;
+  if (st.moreBtn && st.moreBtn.parentNode) st.moreBtn.remove();
+  const end = Math.min(st.idxs.length, st.rendered + SIT_PAGE);
+  const frag = document.createDocumentFragment();
+  for (let k = st.rendered; k < end; k++) {
+    const idx = st.idxs[k];
+    frag.appendChild(buildPackCard(st.c, st.c.lines[idx], idx, k));
+  }
+  st.container.appendChild(frag);
+  st.rendered = end;
+  if (st.rendered < st.idxs.length) {
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'more-btn';
-    more.textContent = '더 보기 · ' + fmtCount(packFiltered.length - packRendered) + '개 남음';
-    more.addEventListener('click', appendPackCards);
-    sc.insertBefore(more, cta);
+    more.textContent = '더 보기 · ' + fmtCount(st.idxs.length - st.rendered) + '개 남음';
+    more.addEventListener('click', sitAppendPanelPage);
+    st.container.appendChild(more);
+    st.moreBtn = more;
+  } else st.moreBtn = null;
+}
+
+function sitRenderPanel(c, g) {
+  const item = sitItemEl(g.key);
+  if (!item) return;
+  const cards = item.querySelector('.sit-cards');
+  if (!cards) return;
+  let sub = sitSubTag || '전체';
+  if (sub !== '전체' && g.tags.indexOf(sub) < 0) sub = '전체';
+  sitSubTag = sub;
+  const idxs = [];
+  c.lines.forEach((line, i) => {
+    if (g.tags.indexOf(line.tag) < 0) return;
+    if (sub !== '전체' && line.tag !== sub) return;
+    idxs.push(i);
+  });
+  cards.innerHTML = '';
+  sitPanelState = { idxs: idxs, rendered: 0, container: cards, moreBtn: null, c: c };
+  sitAppendPanelPage();
+  item.querySelectorAll('.sit-chip').forEach((b) => {
+    const on = (b.dataset.tag || '전체') === sub;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function sitOpenItem(c, g, subTag) {
+  const acc = sitAccordionEl();
+  if (!acc) return;
+  acc.querySelectorAll('.sit-item.open').forEach((it) => { if (it.dataset.group !== g.key) sitCloseItem(it); });
+  const item = sitItemEl(g.key);
+  if (!item) return;
+  const sub = subTag || '전체';
+  sitSubTag = sub;
+  sitSetSituation(sub !== '전체' ? sub : (g.tags.length === 1 ? g.tags[0] : '전체'));
+  sitRenderPanel(c, g);
+  const panel = item.querySelector('.sit-panel');
+  const row = item.querySelector('.sit-row');
+  if (panel) { panel.inert = false; panel.removeAttribute('aria-hidden'); }
+  if (row) row.setAttribute('aria-expanded', 'true');
+  item.classList.add('open');
+}
+
+function sitCollapseOpen() {
+  const acc = sitAccordionEl();
+  if (acc) acc.querySelectorAll('.sit-item.open').forEach((it) => sitCloseItem(it));
+  sitOpenGroup = null;
+  sitSubTag = '전체';
+  sitSetSituation('전체');
+}
+
+function buildSitAccordion(c, groups) {
+  const wrap = document.createElement('div');
+  wrap.id = 'sitAccordion';
+  wrap.className = 'sit-acc';
+  wrap.setAttribute('aria-label', '상황 카테고리');
+  groups.forEach((g) => {
+    const item = document.createElement('section');
+    item.className = 'sit-item';
+    item.dataset.group = g.key;
+    const pid = 'sitPanel_' + g.key;
+
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'sit-row';
+    row.dataset.group = g.key;
+    row.setAttribute('aria-expanded', 'false');
+    row.setAttribute('aria-controls', pid);
+    row.innerHTML =
+      '<span class="sit-ico ' + escHtml(g.tint || 'tint-1') + '" aria-hidden="true">' + sitIcon(g.icon) + '</span>' +
+      '<span class="sit-row-txt">' +
+        '<b class="sit-name">' + escHtml(g.name) + '</b>' +
+        '<small class="sit-sub">' + escHtml(g.sub) + '</small>' +
+      '</span>' +
+      '<span class="sit-chev" aria-hidden="true">' + SIT_CHEV_SVG + '</span>';
+    row.addEventListener('click', () => {
+      stopPackRec();
+      if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
+      if (sitOpenGroup === g.key) { sitCollapseOpen(); return; }
+      sitOpenGroup = g.key;
+      sitOpenItem(packCur, g, '전체');
+      sitEnsureVisible(sitItemEl(g.key));
+    });
+
+    const panel = document.createElement('div');
+    panel.className = 'sit-panel';
+    panel.id = pid;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', g.name + ' 문장');
+    panel.inert = true;
+    panel.setAttribute('aria-hidden', 'true');
+
+    const pin = document.createElement('div');
+    pin.className = 'sit-panel-in';
+    const body = document.createElement('div');
+    body.className = 'sit-panel-body';
+
+    if (g.tags.length > 1) {
+      const chips = document.createElement('div');
+      chips.className = 'sit-chips';
+      chips.setAttribute('role', 'group');
+      chips.setAttribute('aria-label', g.name + ' 하위 상황');
+      const addChip = (tag, label, n) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sit-chip';
+        b.dataset.tag = tag;
+        b.setAttribute('aria-pressed', 'false');
+        b.innerHTML = escHtml(label) + ' <span class="sit-chip-n">' + fmtCount(n) + '</span>';
+        b.addEventListener('click', () => {
+          stopPackRec();
+          if (window.MalPopTTS) { try { window.MalPopTTS.stop(); } catch (e) {} }
+          sitSubTag = tag;
+          sitSetSituation(tag !== '전체' ? tag : (g.tags.length === 1 ? g.tags[0] : '전체'));
+          sitRenderPanel(packCur, g);
+        });
+        chips.appendChild(b);
+      };
+      addChip('전체', '전체', g.total);
+      g.tags.forEach((tg) => { addChip(tg, (SITUATION_EMOJI[tg] || '') + ' ' + tg, g.counts[tg]); });
+      body.appendChild(chips);
+    }
+
+    const cards = document.createElement('div');
+    cards.className = 'sit-cards';
+    body.appendChild(cards);
+    pin.appendChild(body);
+    panel.appendChild(pin);
+    item.appendChild(row);
+    item.appendChild(panel);
+    wrap.appendChild(item);
+  });
+  return wrap;
+}
+
+/* ── 검색: 하위 상황(카테고리·태그) + 문장(text·ko·발음·팁) 즉시 매칭 ── */
+function sitSearchCats(groups, Q) {
+  const out = [];
+  const seen = {};
+  if (!Q) return out;
+  groups.forEach((g) => {
+    const gName = sitFold(g.name);
+    const gSub = sitFold(g.sub || '');
+    const gHit = gName.indexOf(Q) >= 0 || gSub.indexOf(Q) >= 0;
+    g.tags.forEach((tg) => {
+      if (seen[tg]) return;
+      if (gHit || sitFold(tg).indexOf(Q) >= 0) {
+        seen[tg] = 1;
+        out.push({ group: g.key, groupName: g.name, tag: tg, n: g.counts[tg], emoji: SITUATION_EMOJI[tg] || '' });
+      }
+    });
+  });
+  return out;
+}
+function sitSearchLines(c, raw) {
+  const tokens = sitFold(raw).trim().split(/\s+/).filter(Boolean);
+  const hits = [];
+  if (!tokens.length) return hits;
+  c.lines.forEach((line, i) => {
+    const hay = sitFold([line.text, line.ko, line.tip, line.tag, line.pinyin, line.reading, line.romaji, line.phonetic_ko].filter(Boolean).join(' '));
+    for (let k = 0; k < tokens.length; k++) if (hay.indexOf(tokens[k]) < 0) return;
+    hits.push(i);
+  });
+  return hits;
+}
+function sitAppendSearchPage() {
+  const st = sitSearchState;
+  if (!st) return;
+  if (st.moreBtn && st.moreBtn.parentNode) st.moreBtn.remove();
+  const end = Math.min(st.hits.length, st.rendered + SIT_PAGE);
+  const frag = document.createDocumentFragment();
+  for (let k = st.rendered; k < end; k++) {
+    const idx = st.hits[k];
+    frag.appendChild(buildPackCard(st.c, st.c.lines[idx], idx, k));
   }
+  st.container.appendChild(frag);
+  st.rendered = end;
+  if (st.rendered < st.hits.length) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more-btn';
+    more.textContent = '더 보기 · ' + fmtCount(st.hits.length - st.rendered) + '개 남음';
+    more.addEventListener('click', sitAppendSearchPage);
+    st.container.appendChild(more);
+    st.moreBtn = more;
+  } else st.moreBtn = null;
+}
+
+function sitRenderSearch(c) {
+  const panel = document.getElementById('sitSearchPanel');
+  if (!panel) return;
+  const acc = sitAccordionEl();
+  if (acc) acc.hidden = true;
+  panel.hidden = false;
+  panel.innerHTML = '';
+  sitSearchState = null;
+  const raw = sitQuery;
+  const Q = sitFold(raw).trim();
+  const groups = sitGroupsFor(c);
+  const cats = sitSearchCats(groups, Q);
+  const hits = sitSearchLines(c, raw);
+
+  const head = document.createElement('div');
+  head.className = 'sit-res-head';
+  head.innerHTML = '<b>‘' + escHtml(raw) + '’ 검색 결과</b>' +
+    '<span class="sit-res-n">상황 ' + fmtCount(cats.length) + ' · 문장 ' + fmtCount(hits.length) + '</span>';
+  panel.appendChild(head);
+
+  if (cats.length) {
+    const catsEl = document.createElement('div');
+    catsEl.className = 'sit-res-cats';
+    catsEl.setAttribute('role', 'group');
+    catsEl.setAttribute('aria-label', '일치하는 상황');
+    cats.forEach((ct) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sit-chip sit-chip-cat';
+      b.dataset.group = ct.group;
+      b.dataset.tag = ct.tag;
+      b.innerHTML = escHtml(ct.emoji + ' ' + ct.tag) + ' <span class="sit-chip-n">' + fmtCount(ct.n) + '</span>';
+      b.addEventListener('click', () => {
+        stopPackRec();
+        sitClearSearchInput();
+        sitQuery = '';
+        packSituation = ct.tag;
+        sitOpenGroup = ct.group;
+        sitSubTag = ct.tag;
+        renderPack({ keepScroll: true });
+        const it = sitItemEl(ct.group);
+        if (it) sitScrollToItem(it); else { try { window.scrollTo(0, 0); } catch (e) {} }
+      });
+      catsEl.appendChild(b);
+    });
+    panel.appendChild(catsEl);
+  }
+
+  if (hits.length) {
+    const cards = document.createElement('div');
+    cards.className = 'sit-res-cards';
+    panel.appendChild(cards);
+    sitSearchState = { hits: hits, rendered: 0, container: cards, moreBtn: null, c: c };
+    sitAppendSearchPage();
+  } else if (!cats.length) {
+    const empty = document.createElement('div');
+    empty.className = 'sit-empty';
+    empty.innerHTML = '<span class="sit-empty-ico" aria-hidden="true">🔍</span>' +
+      '<b>‘' + escHtml(raw) + '’와 일치하는 표현이 없어요</b>' +
+      '<p>다른 표현이나 상황 이름으로 검색해 보세요.<br><b>×</b>를 누르면 카테고리 목록으로 돌아가요.</p>';
+    panel.appendChild(empty);
+  } else {
+    const none = document.createElement('p');
+    none.className = 'sit-res-none';
+    none.textContent = '일치하는 문장은 없지만, 위 상황을 눌러 바로 열어 볼 수 있어요.';
+    panel.appendChild(none);
+  }
+}
+
+function applySitSearch(c) {
+  const panel = document.getElementById('sitSearchPanel');
+  if (!panel) return;
+  if (!sitQuery) {
+    panel.hidden = true;
+    panel.innerHTML = '';
+    sitSearchState = null;
+    const acc = sitAccordionEl();
+    if (acc) acc.hidden = false;
+    return;
+  }
+  sitRenderSearch(c);
+}
+
+function sitClearSearchInput() {
+  sitQuery = '';
+  const inp = document.getElementById('sitSearchInput');
+  const clr = document.getElementById('sitSearchClear');
+  if (inp) inp.value = '';
+  if (clr) clr.hidden = true;
+}
+
+/* 다음 30장을 붙인다 — 열린 카테고리 또는 검색 결과 (기존 공개 API 유지) */
+function appendPackCards() {
+  if (sitQuery) { sitAppendSearchPage(); return; }
+  if (sitPanelState) sitAppendPanelPage();
 }
 
 function renderPack(opts) {
@@ -495,7 +899,8 @@ function renderPack(opts) {
   };
   /* 💘 10개 언어 설렘 멘트 합본 탭 (v1.4) */
   addLangTab('flirt', '💘', '플러팅', FLIRT_TOTAL, packFlirt, () => {
-    stopPackRec(); packFlirt = true; packSituation = FLIRT_TAG; renderPack();
+    stopPackRec(); packFlirt = true; packSituation = FLIRT_TAG;
+    sitOpenGroup = null; sitSubTag = '전체'; renderPack();
   });
   SMALLTALK.forEach((lg, i) => {
     addLangTab(lg.id, lg.flag, lg.name, lg.lines.length, !packFlirt && i === packIdx, () => {
@@ -503,6 +908,7 @@ function renderPack(opts) {
       const wasFlirt = packFlirt;
       packFlirt = false; packIdx = i;
       packSituation = wasFlirt ? FLIRT_TAG : '전체';
+      sitOpenGroup = null; sitSubTag = '전체';
       renderPack();
     });
   });
@@ -527,13 +933,13 @@ function renderPack(opts) {
       b.addEventListener('click', () => {
         stopPackRec();
         packTutorIdx[c.id] = i;
-        renderPack();
+        renderPack({ keepScroll: true });
       });
       tutorTabs.appendChild(b);
     });
   }
 
-  /* ── 상황 필터 칩 (전체 + 13개 상황) ── */
+  /* ── 상황 상태 동기화용 칩 (화면에서는 숨김 — 통합검색 점프·핸즈프리 목록이 이 버튼을 읽는다) ── */
   const counts = {};
   c.lines.forEach(l => { counts[l.tag] = (counts[l.tag] || 0) + 1; });
   const moodTabs = document.getElementById('moodTabs');
@@ -548,25 +954,51 @@ function renderPack(opts) {
       b.setAttribute('aria-selected', packSituation === m ? 'true' : 'false');
       b.dataset.mood = m;
       b.innerHTML = (m === '전체' ? '전체' : SITUATION_EMOJI[m] + ' ' + escHtml(m)) + ' <span class="mt-n">' + fmtCount(n) + '</span>';
-      b.addEventListener('click', () => { stopPackRec(); packSituation = m; renderPack(); });
+      b.addEventListener('click', () => {
+        stopPackRec();
+        packSituation = m;
+        sitOpenGroup = null;
+        sitSubTag = (m === '전체') ? '전체' : m;
+        sitClearSearchInput();
+        renderPack({ keepScroll: true });
+        const it = sitOpenGroup ? sitItemEl(sitOpenGroup) : null;
+        if (it) sitScrollToItem(it);
+        else { try { window.scrollTo(0, 0); } catch (e) {} }
+      });
       moodTabs.appendChild(b);
     });
-    const onMood = moodTabs.querySelector('.on');
-    centerPackChip(moodTabs, onMood);
+    centerPackChip(moodTabs, moodTabs.querySelector('.on'));
   }
 
   const sc = document.getElementById('packScroll');
   sc.innerHTML = '';
   if (!(opts && opts.keepScroll)) { try { window.scrollTo(0, 0); } catch (e) {} }
-
   packCur = c;
+
+  /* ── 카테고리(아코디언) + 검색 결과 영역 ── */
+  sitGroupsCur = sitGroupsFor(c);
+  if (packSituation !== '전체') {
+    const g = sitGroupForTag(sitGroupsCur, packSituation);
+    if (g) { sitOpenGroup = g.key; sitSubTag = packSituation; }
+    else { packSituation = '전체'; sitOpenGroup = null; sitSubTag = '전체'; }
+  } else if (sitOpenGroup && !sitGroupsCur.some(g => g.key === sitOpenGroup)) {
+    sitOpenGroup = null; sitSubTag = '전체';
+  }
+
+  sc.appendChild(buildSitAccordion(c, sitGroupsCur));
+  const searchPanel = document.createElement('div');
+  searchPanel.id = 'sitSearchPanel';
+  searchPanel.className = 'sit-search-res';
+  searchPanel.hidden = true;
+  sc.appendChild(searchPanel);
+
   packFiltered = [];
-  c.lines.forEach((line, i) => { if (packSituation === '전체' || line.tag === packSituation) packFiltered.push(i); });
   packRendered = 0;
 
   const freeCount = c.lines.filter(l => l.free).length;
   const intro = document.createElement('div');
   intro.className = 'pack-intro';
+  intro.id = 'packIntro';
   intro.innerHTML =
     '<div class="pack-intro-top">' +
       '<img class="tutor-face" src="' + escHtml(tutor.img) + '" alt="' + escHtml(tutor.name) + ' 튜터" width="48" height="48">' +
@@ -577,7 +1009,7 @@ function renderPack(opts) {
       '</div>' +
       '<span class="pack-intro-cnt">' + (packSituation === '전체'
         ? fmtCount(c.lines.length) + '개 중 ' + freeCount + '개 맛보기'
-        : SITUATION_EMOJI[packSituation] + ' ' + escHtml(packSituation) + ' ' + fmtCount(packFiltered.length) + '개') + '</span>' +
+        : SITUATION_EMOJI[packSituation] + ' ' + escHtml(packSituation) + ' ' + fmtCount(counts[packSituation] || 0) + '개') + '</span>' +
     '</div>' +
     '<p class="pack-intro-desc">' + c.flag + ' ' + escHtml(c.name) + ' · ' + escHtml(String(c.intro || '').replace('13가지 상황 × 100문장 = 1,300개', '21가지 상황 · 1,400개').replace('13가지 상황별', '21가지 상황별').replace('1,300개', '1,400개')) + '</p>' +
     ((c.id === 'zh' || c.id === 'vi') && toneLegendFor(c.id) ? '<p class="tone-legend" translate="no">' + (c.id === 'zh' ? '중국어 성조 ' : '베트남어 성조 ') + toneLegendFor(c.id) + '</p>' : '');
@@ -595,9 +1027,58 @@ function renderPack(opts) {
   cta.querySelector('#packCtaBtn').addEventListener('click', () => openPaywall('pack'));
 
   try { ['ctabs', 'moodTabs'].forEach((id) => { const r = document.getElementById(id); if (r) r.dispatchEvent(new Event('scroll')); }); } catch (e) {}
+  /* 말투 온도계 카드 마운트(#packIntro 바로 앞) */
   try { if (window.__malpopVibe && typeof window.__malpopVibe.onPackRender === 'function') window.__malpopVibe.onPackRender(c, packFlirt, packSituation); } catch (e) {}
-  appendPackCards();
+
+  /* 검색 중이면 결과, 아니면 열린 카테고리 복원 */
+  if (sitQuery) {
+    applySitSearch(c);
+  } else if (sitOpenGroup) {
+    const gg = sitGroupsCur.find(x => x.key === sitOpenGroup);
+    if (gg) {
+      if (sitSubTag !== '전체' && gg.tags.indexOf(sitSubTag) < 0) sitSubTag = '전체';
+      sitOpenItem(c, gg, sitSubTag);
+    } else { sitOpenGroup = null; sitSubTag = '전체'; }
+  }
 }
+
+/* ── 검색 입력창 이벤트 ── */
+(function initSitSearch() {
+  const inp = document.getElementById('sitSearchInput');
+  const clr = document.getElementById('sitSearchClear');
+  if (!inp) return;
+  let tmr = null;
+  const run = () => {
+    const q = String(inp.value || '').replace(/\s+/g, ' ').trim();
+    const prev = sitQuery;
+    sitQuery = q;
+    if (clr) clr.hidden = !inp.value;
+    if (prev === q || !packCur) return;
+    const acc = sitAccordionEl();
+    if ((q && !prev) || (!q && prev)) {
+      if (acc && !acc.hidden) sitScrollToItem(acc);
+    }
+    applySitSearch(packCur);
+  };
+  inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(run, 110); });
+  inp.addEventListener('search', () => { clearTimeout(tmr); run(); });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && inp.value) {
+      e.preventDefault();
+      sitClearSearchInput();
+      if (packCur) applySitSearch(packCur);
+      const acc = sitAccordionEl();
+      if (acc) sitScrollToItem(acc);
+    }
+  });
+  if (clr) clr.addEventListener('click', () => {
+    sitClearSearchInput();
+    if (packCur) applySitSearch(packCur);
+    const acc = sitAccordionEl();
+    if (acc && !acc.hidden) sitScrollToItem(acc);
+    try { inp.focus(); } catch (e) {}
+  });
+})();
 
 document.getElementById('packBackBtn').addEventListener('click', () => {
   stopPackRec();
@@ -618,8 +1099,10 @@ document.getElementById('packBackBtn').addEventListener('click', () => {
     ticking = false;
     const y = window.scrollY || window.pageYOffset || 0;
     if (view.hidden) return;
+    const typing = (() => { try { return !!(document.activeElement && document.activeElement.id === 'sitSearchInput'); } catch (e) { return false; } })();
     sticky.classList.toggle('is-stuck', y > 4);
-    if (y <= 4) sticky.classList.remove('is-hidden');
+    if (typing) sticky.classList.remove('is-hidden');
+    else if (y <= 4) sticky.classList.remove('is-hidden');
     else if (y > lastY + 4 && y > 120) sticky.classList.add('is-hidden');
     else if (y < lastY - 4) sticky.classList.remove('is-hidden');
     toTop.classList.toggle('show', y > 480);
@@ -674,5 +1157,6 @@ refreshPackLabels();
 window.__malpop = Object.assign({}, window.__malpop || {}, {
   state, SMALLTALK, FLIRT_PACK, FLIRT_TOTAL, FLIRT_TAG, PACK_SITUATIONS, packTutorIdx, openPack, openFlirtPack, renderPack,
   openPaywall, closePaywall, showHome, speakPack, similarity, packTotals, refreshPackLabels, appendPackCards,
-  ensureSitExt790, SIT_EXT_TAGS, getSitExtState: () => sitExtState
+  ensureSitExt790, SIT_EXT_TAGS, getSitExtState: () => sitExtState,
+  SIT_GROUPS, sitGroupsFor, getSitUi: () => ({ openGroup: sitOpenGroup, subTag: sitSubTag, query: sitQuery })
 });
