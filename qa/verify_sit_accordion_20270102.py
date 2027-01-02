@@ -261,7 +261,13 @@ def run_playwright():
             check('pw.%s.open.chips' % tag, len(o['chips']) == 4 and o['chips'][0].startswith('전체 300'), o['chips'])
             check('pw.%s.open.cards30' % tag, o['cards'] == 30 and '더 보기' in o['more'] and '70개' in o['more'], o['more'])
             check('pw.%s.open.no_overflow_x' % tag, o['overflowX'] == 0, o['overflowX'])
+            if tag == 'm390':
+                # 콜라주용: 펼친 카테고리(행·칩·카드 버튼)가 한 화면에 보이도록 스크롤
+                pg.evaluate("() => { const it = document.querySelector('.sit-item.open'); const st = document.getElementById('packSticky'); if (it && st) window.scrollTo(0, Math.max(0, window.scrollY + it.getBoundingClientRect().top - st.getBoundingClientRect().height - 8)); }")
+                pg.wait_for_timeout(450)
             pg.screenshot(path=os.path.join(SHOTS, 'after_%s_open_heart.png' % tag))
+            pg.evaluate("() => window.scrollTo(0, 0)")
+            pg.wait_for_timeout(200)
 
             # 다른 카테고리 열면 기존 닫힘
             pg.evaluate("() => window.scrollTo(0, 0)")
@@ -483,7 +489,7 @@ def make_collage():
     H = head + max(im.height for _, im in shots) + 40
     canvas = Image.new('RGB', (W, H), '#FBF5EA')
     d = ImageDraw.Draw(canvas)
-    d.text((40, 22), 'kr.malpop.com · 🔥 상황 14,000 — 검색창 + 1줄 아코디언 카테고리 UX (2027-01-02)', fill='#15243F', font=font)
+    d.text((40, 22), 'kr.malpop.com · 상황 14,000 — 검색창 + 1줄 아코디언 카테고리 UX (2027-01-02)', fill='#15243F', font=font)
     x = 40
     for t, im in shots:
         d.text((x, 70), t, fill='#94570B', font=fs)
